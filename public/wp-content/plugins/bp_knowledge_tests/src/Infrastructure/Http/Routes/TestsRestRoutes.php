@@ -53,6 +53,12 @@ final class TestsRestRoutes
                 'permission_callback' => static fn (): bool => RestPermission::canManageCatalog(),
             ],
         ]);
+
+        register_rest_route(self::NS, '/tests/(?P<id>\d+)/record-saved-version', [
+            'methods' => WP_REST_Server::CREATABLE,
+            'callback' => [$this, 'recordSavedVersion'],
+            'permission_callback' => static fn (): bool => RestPermission::canManageCatalog(),
+        ]);
     }
 
     public function listTests(): WP_REST_Response
@@ -95,6 +101,17 @@ final class TestsRestRoutes
         }
         $area = $request->get_param('achievementArea');
         if (!$this->plugin->catalog()->tests->update($id, $title, is_string($area) ? $area : null)) {
+            return RestError::notFound('Test not found.');
+        }
+        $test = $this->plugin->catalog()->tests->find($id);
+
+        return new WP_REST_Response(['test' => ResourcePresenter::test($test)], 200);
+    }
+
+    public function recordSavedVersion(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $id = (int) $request['id'];
+        if (!$this->plugin->catalog()->tests->recordSavedVersion($id)) {
             return RestError::notFound('Test not found.');
         }
         $test = $this->plugin->catalog()->tests->find($id);

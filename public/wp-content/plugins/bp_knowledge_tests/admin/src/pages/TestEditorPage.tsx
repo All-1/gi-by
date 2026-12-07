@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { Question, Test } from '../api/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Test } from '../api/types';
 import {
-  createQuestion,
   createTest,
   criticalUpdateTest,
   deleteTest,
   getTest,
-  listQuestions,
+  recordSavedVersion,
   updateTest,
 } from '../api/catalog';
-import { CriticalUpdateConfirmDialog, CriticalUpdateDialog } from '../components/CriticalUpdateDialog';
+import {
+  emptyDraftQuestion,
+  loadDraftQuestions,
+  reuseClientKeys,
+  syncDraftQuestions,
+  type DraftQuestion,
+} from '../api/draft';
+import { SaveConfirmDialog } from '../components/SaveConfirmDialog';
 import { QuestionEditor } from '../components/QuestionEditor';
 
 type Props = {
@@ -20,58 +26,124 @@ type Props = {
 
 export function TestEditorPage({ testId, onBack, onCreated }: Props) {
   const isNew = testId === null;
+  const [persistedId, setPersistedId] = useState<number | null>(testId);
   const [test, setTest] = useState<Test | null>(null);
   const [title, setTitle] = useState('');
   const [achievementArea, setAchievementArea] = useState('');
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [questions, setQuestions] = useState<DraftQuestion[]>([]);
+  const [baseline, setBaseline] = useState<DraftQuestion[]>([]);
+  const [savedTitle, setSavedTitle] = useState('');
+  const [savedArea, setSavedArea] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [criticalStep, setCriticalStep] = useState<0 | 1 | 2>(0);
+  const [confirmSave, setConfirmSave] = useState(false);
+  const [confirmCritical, setConfirmCritical] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [openKeys, setOpenKeys] = useState<Set<string>>(new Set());
+  const skipNextLoad = useRef(false);
+  const questionsRef = useRef<DraftQuestion[]>([]);
+  questionsRef.current = questions;
 
-  const load = useCallback(async () => {
-    if (testId === null) {
+  const applyLoaded = useCallback((loaded: Test, drafts: DraftQuestion[]) => {
+    const stable = reuseClientKeys(questionsRef.current, drafts);
+    const previous = questionsRef.current;
+    setTest(loaded);
+    setTitle(loaded.title);
+    setAchievementArea(loaded.achievementArea ?? '');
+    setSavedTitle(loaded.title);
+    setSavedArea(loaded.achievementArea ?? '');
+    setQuestions(stable);
+    setBaseline(stable.map((row) => ({ ...row, answers: row.answers.map((answer) => ({ ...answer })) })));
+    setOpenKeys((current) => {
+      if (previous.length === 0) {
+        return new Set(stable.map((row) => row.clientKey));
+      }
+      const next = new Set<string>();
+      for (const row of stable) {
+        if (current.has(row.clientKey)) {
+          next.add(row.clientKey);
+        }
+      }
+      return next;
+    });
+  }, []);
+
+  const load = useCallback(async (id: number | null) => {
+    if (id === null) {
       setTest(null);
       setTitle('');
       setAchievementArea('');
+      setSavedTitle('');
+      setSavedArea('');
       setQuestions([]);
+      setBaseline([]);
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      const loaded = await getTest(testId);
-      setTest(loaded);
-      setTitle(loaded.title);
-      setAchievementArea(loaded.achievementArea ?? '');
-      setQuestions(await listQuestions(testId));
+      applyLoaded(await getTest(id), await loadDraftQuestions(id));
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Не удалось загрузить тест.');
     } finally {
       setBusy(false);
     }
-  }, [testId]);
+  }, [applyLoaded]);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    if (skipNextLoad.current) {
+      skipNextLoad.current = false;
+      return;
+    }
+    setPersistedId(testId);
+    load(testId);
+  }, [testId, load]);
 
-  const saveTest = async () => {
-    const trimmed = title.trim();
-    if (trimmed === '') {
+  const persistContent = async (
+    id: number,
+    knownTitle: string,
+    knownArea: string,
+    recordVersion: boolean,
+  ) => {
+    const area = achievementArea.trim();
+    if (title.trim() !== knownTitle || area !== knownArea) {
+      await updateTest(id, title.trim(), area || null);
+    }
+    await syncDraftQuestions(id, questions, baseline);
+    if (recordVersion) {
+      await recordSavedVersion(id);
+    }
+    applyLoaded(await getTest(id), await loadDraftQuestions(id));
+  };
+
+  const requestSaveTest = () => {
+    if (title.trim() === '') {
       setError('Укажите название.');
       return;
     }
+    setError(null);
+    setConfirmSave(true);
+  };
+
+  const saveTest = async () => {
+    setConfirmSave(false);
     setBusy(true);
     setError(null);
     try {
-      if (isNew) {
-        const created = await createTest(trimmed, achievementArea.trim() || undefined);
-        setTest(created);
-        onCreated(created.id);
-      } else if (testId !== null) {
-        const updated = await updateTest(testId, trimmed, achievementArea.trim() || null);
-        setTest(updated);
+      let id = persistedId;
+      let knownTitle = savedTitle;
+      let knownArea = savedArea;
+      const alreadySaved = id !== null;
+      if (id === null) {
+        const created = await createTest(title.trim(), achievementArea.trim() || undefined);
+        id = created.id;
+        knownTitle = created.title;
+        knownArea = created.achievementArea ?? '';
+        setPersistedId(id);
+        skipNextLoad.current = true;
+        onCreated(id);
       }
+      await persistContent(id, knownTitle, knownArea, alreadySaved);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Не удалось сохранить.');
     } finally {
@@ -79,37 +151,35 @@ export function TestEditorPage({ testId, onBack, onCreated }: Props) {
     }
   };
 
-  const addQuestion = async () => {
-    if (testId === null) {
-      setError('Сначала сохраните тест, затем добавляйте вопросы.');
+  const runCriticalUpdate = async () => {
+    if (persistedId === null) {
+      setConfirmCritical(false);
+      setError('Сначала сохраните тест.');
       return;
     }
+    setConfirmCritical(false);
     setBusy(true);
+    setError(null);
     try {
-      const question = await createQuestion(testId, {
-        question: 'Новый вопрос',
-        explanation: '',
-        reference: '',
-      });
-      setQuestions((prev) => [...prev, question]);
+      await persistContent(persistedId, savedTitle, savedArea, false);
+      const updated = await criticalUpdateTest(persistedId);
+      setTest(updated);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Не удалось добавить вопрос.');
+      setError(err instanceof Error ? err.message : 'Не удалось выполнить критическое обновление.');
     } finally {
       setBusy(false);
     }
   };
 
   const removeTest = async () => {
-    if (testId === null) {
+    setConfirmDelete(false);
+    if (persistedId === null) {
       onBack();
-      return;
-    }
-    if (!window.confirm('Удалить этот тест и всё связанное содержимое?')) {
       return;
     }
     setBusy(true);
     try {
-      await deleteTest(testId);
+      await deleteTest(persistedId);
       onBack();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Не удалось удалить.');
@@ -117,21 +187,8 @@ export function TestEditorPage({ testId, onBack, onCreated }: Props) {
     }
   };
 
-  const runCriticalUpdate = async () => {
-    if (testId === null) {
-      return;
-    }
-    setBusy(true);
-    setError(null);
-    try {
-      const updated = await criticalUpdateTest(testId);
-      setTest(updated);
-      setCriticalStep(0);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Не удалось выполнить критическое обновление.');
-    } finally {
-      setBusy(false);
-    }
+  const replaceQuestion = (next: DraftQuestion) => {
+    setQuestions((prev) => prev.map((row) => (row.clientKey === next.clientKey ? next : row)));
   };
 
   return (
@@ -153,7 +210,7 @@ export function TestEditorPage({ testId, onBack, onCreated }: Props) {
             type="text"
             className="regular-text"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(event) => setTitle(event.target.value)}
           />
         </label>
         <label>
@@ -163,73 +220,106 @@ export function TestEditorPage({ testId, onBack, onCreated }: Props) {
             className="regular-text"
             placeholder="например, PostgreSQL"
             value={achievementArea}
-            onChange={(e) => setAchievementArea(e.target.value)}
+            onChange={(event) => setAchievementArea(event.target.value)}
           />
         </label>
-        {isNew && (
-          <p className="bp-kt-muted">
-            Введите название и нажмите «Сохранить тест». Вопросы можно добавить после создания теста.
-          </p>
-        )}
+        <p className="bp-kt-muted">
+          Вопросы и ответы сохраняются на сервере только по кнопкам под списком вопросов.
+        </p>
+      </section>
+
+      <section className="bp-kt-card">
+        <header className="bp-kt-page__header">
+          <h2>Вопросы</h2>
+        </header>
+        {questions.length === 0 && <p className="bp-kt-muted">Вопросов пока нет.</p>}
+        {questions.map((question, index) => (
+          <details
+            key={question.clientKey}
+            className="bp-kt-question-panel"
+            open={openKeys.has(question.clientKey)}
+            onToggle={(event) => {
+              const isOpen = event.currentTarget.open;
+              const key = question.clientKey;
+              setOpenKeys((current) => {
+                if (current.has(key) === isOpen) {
+                  return current;
+                }
+                const next = new Set(current);
+                if (isOpen) {
+                  next.add(key);
+                } else {
+                  next.delete(key);
+                }
+                return next;
+              });
+            }}
+          >
+            <summary>Вопрос {index + 1}</summary>
+            <QuestionEditor
+              question={question}
+              onChange={replaceQuestion}
+              onRemove={() =>
+                setQuestions((prev) => prev.filter((row) => row.clientKey !== question.clientKey))
+              }
+            />
+          </details>
+        ))}
         <div className="bp-kt-actions">
-          <button type="button" className="button button-primary" onClick={saveTest} disabled={busy}>
-            {isNew ? 'Создать тест' : 'Сохранить тест'}
+          <button
+            type="button"
+            className="bp-kt-btn-save"
+            onClick={() => {
+              const draft = emptyDraftQuestion();
+              setOpenKeys((current) => new Set(current).add(draft.clientKey));
+              setQuestions((prev) => [...prev, draft]);
+            }}
+            disabled={busy}
+          >
+            Добавить вопрос
           </button>
-          {!isNew && (
-            <>
-              <button
-                type="button"
-                className="button"
-                onClick={() => setCriticalStep(1)}
-                disabled={busy}
-              >
-                Критическое обновление
-              </button>
-              <button type="button" className="button button-link-delete" onClick={removeTest} disabled={busy}>
-                Удалить тест
-              </button>
-            </>
-          )}
         </div>
       </section>
 
-      {!isNew && testId !== null && (
-        <section className="bp-kt-card">
-          <header className="bp-kt-page__header">
-            <h2>Вопросы</h2>
-            <button type="button" className="button" onClick={addQuestion} disabled={busy}>
-              Добавить вопрос
-            </button>
-          </header>
-          {questions.length === 0 && <p className="bp-kt-muted">Вопросов пока нет.</p>}
-          {questions.map((question, index) => (
-            <details key={question.id} className="bp-kt-question-panel" open={index === 0}>
-              <summary>Вопрос {index + 1}</summary>
-              <QuestionEditor
-                question={question}
-                onRemoved={() => setQuestions((prev) => prev.filter((q) => q.id !== question.id))}
-                onUpdated={(updated) =>
-                  setQuestions((prev) => prev.map((q) => (q.id === updated.id ? updated : q)))
-                }
-              />
-            </details>
-          ))}
-        </section>
-      )}
+      <div className="bp-kt-actions">
+        <button type="button" className="bp-kt-btn-save" onClick={requestSaveTest} disabled={busy}>
+          Сохранить тест
+        </button>
+        <button
+          type="button"
+          className="button button-primary"
+          onClick={() => setConfirmCritical(true)}
+          disabled={busy || persistedId === null}
+        >
+          Критическое обновление
+        </button>
+        <button type="button" className="bp-kt-btn-delete" onClick={() => setConfirmDelete(true)} disabled={busy}>
+          Удалить тест
+        </button>
+      </div>
 
       {error !== null && <p className="bp-kt-error">{error}</p>}
 
-      <CriticalUpdateDialog
-        open={criticalStep === 1}
-        testTitle={title}
-        onCancel={() => setCriticalStep(0)}
-        onConfirm={() => setCriticalStep(2)}
-      />
-      <CriticalUpdateConfirmDialog
-        open={criticalStep === 2}
-        onCancel={() => setCriticalStep(1)}
-        onConfirm={runCriticalUpdate}
+      <SaveConfirmDialog
+        open={confirmSave}
+        description="Вы уверены, что хотите сохранить тест?"
         busy={busy}
+        onConfirm={saveTest}
+        onCancel={() => setConfirmSave(false)}
+      />
+      <SaveConfirmDialog
+        open={confirmCritical}
+        description="Сданные результаты станут недействительными, медали будут сняты, версия теста увеличится. Несохранённые вопросы и ответы тоже будут записаны. Это действие нельзя отменить."
+        busy={busy}
+        onConfirm={runCriticalUpdate}
+        onCancel={() => setConfirmCritical(false)}
+      />
+      <SaveConfirmDialog
+        open={confirmDelete}
+        description="Вы уверены, что хотите удалить тест и всё связанное содержимое?"
+        busy={busy}
+        onConfirm={removeTest}
+        onCancel={() => setConfirmDelete(false)}
       />
     </div>
   );

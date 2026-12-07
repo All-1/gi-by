@@ -1,6 +1,6 @@
 # Component Context: bp_knowledge_tests/src/Services/Catalog
 
-Test-factory CRUD — bumps `gi_new_tests.version` when the test record, a question, or an answer changes, and on critical update.
+Test-factory CRUD. `gi_new_tests.version` starts at 1. `TestCatalog::recordSavedVersion` adds 1 after **Сохранить тест** on an existing test. Critical update adds 1 in `CriticalUpdateTest`. Question and answer writes do not add their own increment.
 
 **Parent:** [../PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md)
 

@@ -6,7 +6,7 @@ Shared React UI for the test factory.
 
 | Component | Role |
 |-----------|------|
-| `QuestionEditor` | Question text, explanation, reference, answers |
-| `CriticalUpdateDialog` | Two-step §15.3 confirm |
+| `QuestionEditor` | Local question and answer editing. Nothing is sent until the test is saved. «Новый вопрос» is a placeholder. |
+| `SaveConfirmDialog` | Two-button confirm (Фасады new style) before save, critical update, and delete |
 | `AdminSubnav` | Catalog / Settings / Results / Analytics |
 | `AdminErrorBoundary` | Runtime error surface |

@@ -55,7 +55,8 @@ Unauthorized requests must not leak catalog data.
 | PUT/PATCH | `/questions/{questionId}/correct-answer-ids` | `{ answerIds: number[] }` | `{ correctAnswerIds }` |
 | GET | `/config` | — | `{ settings: Record<string,string> }` |
 | PUT/PATCH | `/config` | `{ name, value }` or `{ settings: {…} }` | `{ settings, achievementsRecalculated? }` |
-| POST | `/tests/{id}/critical-update` | — | `{ test }` |
+| POST | `/tests/{id}/record-saved-version` | — | `{ test }` — `version` + 1 |
+| POST | `/tests/{id}/critical-update` | — | `{ test }` — `version` + 1 |
 | GET | `/results` | Query: `testId?`, `userId?`, `status?`, `page?`, `perPage?` | `{ items, total, page, perPage }` |
 | GET | `/analytics/tests` | — | `{ tests: TestAnalyticsSummary[] }` |
 | GET | `/analytics/tests/{id}` | — | `{ analytics: TestAnalyticsDetail }` |

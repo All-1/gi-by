@@ -6,16 +6,11 @@ namespace BpKnowledgeTests\Services\Catalog;
 
 use BpKnowledgeTests\Domain\Record\AnswerRecord;
 use BpKnowledgeTests\Infrastructure\Repository\AnswerRepository;
-use BpKnowledgeTests\Infrastructure\Repository\QuestionRepository;
-use BpKnowledgeTests\Infrastructure\Repository\TestRepository;
 
 final class AnswerCatalog
 {
-    public function __construct(
-        private AnswerRepository $answers,
-        private QuestionRepository $questions,
-        private TestRepository $tests,
-    ) {
+    public function __construct(private AnswerRepository $answers)
+    {
     }
 
     public function find(int $id): ?AnswerRecord
@@ -61,29 +56,17 @@ final class AnswerCatalog
 
     public function create(int $questionId, string $answerText, bool $isCorrect = false): int
     {
-        $id = $this->answers->create($questionId, $answerText, $isCorrect);
-        $this->bumpTestForQuestion($questionId);
-
-        return $id;
+        return $this->answers->create($questionId, $answerText, $isCorrect);
     }
 
     public function update(int $answerId, string $answerText): bool
     {
-        $updated = $this->answers->update($answerId, $answerText);
-        if ($updated) {
-            $this->bumpTestForAnswer($answerId);
-        }
-
-        return $updated;
+        return $this->answers->update($answerId, $answerText);
     }
 
     public function setIsCorrect(int $answerId, bool $isCorrect): bool
     {
-        $updated = $this->answers->setIsCorrect($answerId, $isCorrect);
-        if ($updated) {
-            $this->bumpTestForAnswer($answerId);
-        }
-        return $updated;
+        return $this->answers->setIsCorrect($answerId, $isCorrect);
     }
 
     /**
@@ -96,18 +79,11 @@ final class AnswerCatalog
         foreach ($answerIds as $answerId) {
             $this->answers->setIsCorrect((int) $answerId, true);
         }
-        $this->bumpTestForQuestion($questionId);
     }
 
     public function delete(int $answerId): bool
     {
-        $questionId = $this->answers->questionIdForAnswer($answerId);
-        $deleted = $this->answers->delete($answerId);
-        if ($deleted && $questionId !== null) {
-            $this->bumpTestForQuestion($questionId);
-        }
-
-        return $deleted;
+        return $this->answers->delete($answerId);
     }
 
     /**
@@ -125,19 +101,4 @@ final class AnswerCatalog
         }
     }
 
-    private function bumpTestForAnswer(int $answerId): void
-    {
-        $questionId = $this->answers->questionIdForAnswer($answerId);
-        if ($questionId !== null) {
-            $this->bumpTestForQuestion($questionId);
-        }
-    }
-
-    private function bumpTestForQuestion(int $questionId): void
-    {
-        $testId = $this->questions->testIdForQuestion($questionId);
-        if ($testId !== null) {
-            $this->tests->bumpVersionAfterContentChange($testId);
-        }
-    }
 }
