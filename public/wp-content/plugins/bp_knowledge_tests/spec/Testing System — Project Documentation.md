@@ -270,7 +270,7 @@ date_creation
 date_modified
 ```
 
-When the test is changed in a way that creates a new version, its version number is increased.
+Creating a test sets `version` to **1**. A later **Сохранить тест** increases that number by **1**, once per click. **Критическое обновление** also increases it by **1**, once per click. Writing a question or an answer does not increase it by itself.
 
 Historical attempts record the version number under which the attempt was completed.
 
@@ -1068,7 +1068,7 @@ date_modified
 
 The `version` field identifies the current version of the logical test.
 
-When questions are added/deleted or answers are changed, the test version is increased.
+`version` increases by **1** when the author confirms **Сохранить тест** on a test that already exists, and by **1** on **Критическое обновление**. A new test starts at **1** and that first save does not add another increment.
 
 ---
 

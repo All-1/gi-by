@@ -38,8 +38,8 @@ final class CatalogServices
         $configRepository = new ConfigRepository($db, $dbUtilities);
 
         $this->tests = new TestCatalog($testRepository);
-        $this->questions = new QuestionCatalog($questionRepository, $testRepository);
-        $this->answers = new AnswerCatalog($answerRepository, $questionRepository, $testRepository);
+        $this->questions = new QuestionCatalog($questionRepository);
+        $this->answers = new AnswerCatalog($answerRepository);
         $this->config = new ConfigCatalog($configRepository);
     }
 }

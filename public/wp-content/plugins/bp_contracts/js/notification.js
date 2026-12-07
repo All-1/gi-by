@@ -117,7 +117,7 @@ class NotificationWorker {
     let boxEnableNotification = createTagHtml('div', 'enable-notification', '');
     let innerEnableBox = createTagHtml('div', 'inner-enable-notification');
     let textEnableNotification = createTagHtml('div', 'text-enable-notification');
-    let text = "<span class='name-enable-notification'>" + name + "</span> для полноценной работы веб-приложения подтвердите своё согласие на получение уведомлений, использование файлов cookie и обработкой персональных данных в соответствии с <a href='/'>Политикой обработки персональных данных.</a>";
+    let text = "<span class='name-enable-notification'>" + name + "</span> для полноценной работы веб-приложения подтвердите своё согласие на получение уведомлений, использование файлов cookie и обработкой персональных данных в соответствии с <a href='/privacy-policy/'>Политикой обработки персональных данных.</a>";
     let buttonAccept = createTagHtml('div', 'button-accept', 'Я согласен', 'enable-notifications');
 
     massAppendChild(

@@ -219,7 +219,7 @@ This section lists **every proposed column** in one place for migrations and cod
 |--------|------|-------------------|--------|
 | `id` | ✓ | `INT UNSIGNED PK AI` | |
 | `title` | ✓ | `VARCHAR(255)` | Display name |
-| `version` | ✓ | `INT UNSIGNED` | Increment when questions/answers change |
+| `version` | ✓ | `INT UNSIGNED` | Starts at 1. **+1** on **Сохранить тест** (existing test) and on **Критическое обновление** only |
 | `achievement_area` | UI only (§15.2) | `VARCHAR(255) NULL` |
 | `date_creation` | ✓ | `DATETIME` | |
 | `date_modified` | ✓ | `DATETIME` | Used in outdated logic (§2.15) |

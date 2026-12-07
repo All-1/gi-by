@@ -49,7 +49,7 @@ Dealer test-taking UI is **not** this package — it lives in `bp_contracts` (`k
 | Results | `ResultsPage` | §17 |
 | Analytics | `AnalyticsPage` | §18 |
 
-`CriticalUpdateDialog` — double confirm before `POST /tests/{id}/critical-update`.
+`SaveConfirmDialog` — confirm before save, critical update, and delete. Question and answer edits stay in the browser until **Сохранить тест** or **Критическое обновление**.
 
 ---
 

@@ -6,6 +6,61 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-07] Knowledge tests: keep a new question open after save
+**Author**: AI Assistant
+**Logic**:
+- Saving replaced a new question's key with the database id, so React mounted a new closed `<details>`.
+- The editor keeps that key and the open flag across **Сохранить тест** and **Критическое обновление**.
+**Changes**:
+- `admin/src/api/draft.ts`: reuse the question key after reload
+- `admin/src/pages/TestEditorPage.tsx`: remember which question panels are open
+
+### [2026-12-07] Knowledge tests: version increases by one
+**Author**: AI Assistant
+**Logic**:
+- Saving a question or an answer increased `gi_new_tests.version` on its own. One **Сохранить тест** could add several.
+- Question and answer writes no longer change the version. Creating a test sets it to 1. Each later **Сохранить тест**, and each **Критическое обновление**, adds 1.
+**Changes**:
+- `QuestionCatalog.php`, `AnswerCatalog.php`, `TestCatalog.php`: version bump removed from row writes; `recordSavedVersion` adds 1
+- `TestsRestRoutes.php`: `POST /tests/{id}/record-saved-version`
+- `admin/src/api/catalog.ts`, `TestEditorPage.tsx`: one bump after saving an existing test; critical update keeps its own single bump
+
+### [2026-12-07] Knowledge tests: save the whole test at once
+**Author**: AI Assistant
+**Logic**:
+- Adding an answer, marking it correct, or editing its text wrote to the server immediately. Those edits now stay in the browser until **Сохранить тест** or **Критическое обновление**. **Удалить тест** is the other action that talks to the server, and it only deletes.
+- **Сохранить вопрос** is gone. The three test actions sit under the questions list.
+- The critical-update dialog uses the same two-button confirmation as save and delete. The critical-update button itself stays a WordPress primary button.
+**Changes**:
+- `admin/src/api/draft.ts`: [NEW] local draft and one-shot sync
+- `QuestionEditor.tsx`, `TestEditorPage.tsx`: no per-change requests; buttons moved
+- `CriticalUpdateDialog.tsx`: removed; confirm uses `SaveConfirmDialog`
+- `assets/admin`: rebuilt admin bundle
+
+### [2026-12-07] Knowledge tests: save confirm like facades
+**Author**: AI Assistant
+**Logic**:
+- Saving a question showed a one-button notice after the write. **Сохранить вопрос** and **Сохранить тест** now ask first, with **Подтвердить** and **Отмена**, the same step **Изменить** uses in Фасады new.
+- Editor save and delete buttons use that plugin's green and dark-red button styles.
+**Changes**:
+- `admin/src/components/SaveConfirmDialog.tsx`: [NEW] confirm before save
+- `QuestionEditor.tsx`, `TestEditorPage.tsx`, `admin.css`: confirm step and button styles
+- `QuestionSavedDialog.tsx`: removed
+- `assets/admin`: rebuilt admin bundle
+
+### [2026-12-07] Knowledge tests: question editor layout
+**Author**: AI Assistant
+**Logic**:
+- Save and delete sat above the answers, and «Добавить вопрос» sat in the section header. Both actions now sit at the end of the block they change.
+- A new question stored the words «Новый вопрос» in the field. That phrase is only the placeholder until the author types the real text.
+- The correct-answer checkbox and the answer field stay on one line below 900px.
+- A successful «Сохранить вопрос» opens a confirmation dialog.
+**Changes**:
+- `admin/src/components/QuestionEditor.tsx`, `QuestionSavedDialog.tsx`: button placement, placeholder, save dialog
+- `admin/src/pages/TestEditorPage.tsx`: «Добавить вопрос» at the end of «Вопросы»
+- `admin/src/styles/admin.css`: answer row stays one line
+- `assets/admin`: rebuilt admin bundle
+
 ### [2026-11-13] Knowledge tests: materials link and question counter
 **Author**: AI Assistant
 **Logic**:

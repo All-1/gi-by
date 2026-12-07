@@ -33,12 +33,17 @@ final class TestCatalog
 
     public function update(int $id, string $title, ?string $achievementArea = null): bool
     {
-        $updated = $this->tests->update($id, $title, $achievementArea);
-        if ($updated) {
-            $this->tests->bumpVersionAfterContentChange($id);
-        }
+        return $this->tests->update($id, $title, $achievementArea);
+    }
 
-        return $updated;
+    public function recordSavedVersion(int $id): bool
+    {
+        if ($this->tests->findById($id) === null) {
+            return false;
+        }
+        $this->tests->bumpVersionAfterContentChange($id);
+
+        return true;
     }
 
     public function delete(int $id): bool

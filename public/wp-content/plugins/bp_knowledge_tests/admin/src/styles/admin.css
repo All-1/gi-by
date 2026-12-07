@@ -45,6 +45,66 @@
   margin-top: 0.5rem;
 }
 
+#bp-knowledge-tests-admin-root .bp-kt-btn-save,
+#bp-knowledge-tests-admin-root .bp-kt-confirmation-button-confirm {
+  background: green;
+  color: #fff;
+  border: none;
+  padding: 8px 24px;
+  cursor: pointer;
+}
+
+#bp-knowledge-tests-admin-root .bp-kt-btn-delete,
+#bp-knowledge-tests-admin-root .bp-kt-confirmation-button-cancel {
+  background: darkred;
+  color: #fff;
+  border: none;
+  padding: 8px 24px;
+  cursor: pointer;
+}
+
+#bp-knowledge-tests-admin-root .bp-kt-btn-save:disabled,
+#bp-knowledge-tests-admin-root .bp-kt-btn-delete:disabled,
+#bp-knowledge-tests-admin-root .bp-kt-confirmation-button-confirm:disabled,
+#bp-knowledge-tests-admin-root .bp-kt-confirmation-button-cancel:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bp-kt-confirmation-block {
+  position: fixed;
+  display: block;
+  top: 230px;
+  left: 40%;
+  width: 30%;
+  min-width: 280px;
+  background: #fff;
+  text-align: center;
+  padding: 20px 10px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);
+  z-index: 100000;
+}
+
+.bp-kt-confirmation-title {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+
+.bp-kt-confirmation-description {
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+
+.bp-kt-confirmation-button-confirm {
+  margin-right: 4px;
+}
+
+.bp-kt-confirmation-button-cancel {
+  margin-left: 4px;
+}
+
 .bp-kt-table .bp-kt-col-expand {
   width: 3rem;
 }
@@ -132,6 +192,39 @@
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
+}
+
+.bp-kt-answers__line {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.bp-kt-card .bp-kt-answers__correct {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.bp-kt-card .bp-kt-answers__line input.regular-text {
+  width: auto;
+  max-width: none;
+  flex: 1 1 auto;
+  min-width: 8rem;
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .bp-kt-answers__line {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
 }
 
 .bp-kt-answers__add {

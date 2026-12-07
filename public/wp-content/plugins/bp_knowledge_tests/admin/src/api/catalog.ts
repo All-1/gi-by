@@ -19,6 +19,13 @@ export async function createTest(title: string, achievementArea?: string): Promi
   return body.test;
 }
 
+export async function recordSavedVersion(id: number): Promise<Test> {
+  const body = await apiRequest<{ test: Test }>(`/tests/${id}/record-saved-version`, {
+    method: 'POST',
+  });
+  return body.test;
+}
+
 export async function updateTest(
   id: number,
   title: string,
