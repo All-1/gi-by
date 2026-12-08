@@ -26,10 +26,29 @@ if (is_readable($autoload)) {
     });
 }
 
+$contractsRoot = dirname($root) . '/bp_contracts';
+$contractsAutoload = $contractsRoot . '/vendor/autoload.php';
+if (is_readable($contractsAutoload)) {
+    require $contractsAutoload;
+} else {
+    spl_autoload_register(static function (string $class) use ($contractsRoot): void {
+        $prefix = 'PersonalAccount\\';
+        if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
+            return;
+        }
+        $relative = substr($class, strlen($prefix));
+        $path = $contractsRoot . '/src/' . str_replace('\\', '/', $relative) . '.php';
+        if (is_readable($path)) {
+            require $path;
+        }
+    });
+}
+
 require $root . '/tests/support/MemoryDBWorker.php';
 
 use BpKnowledgeTests\Infrastructure\Repository\AchievementRepository;
 use BpKnowledgeTests\Tests\Support\MemoryDBWorker;
+use PersonalAccount\Core\Container;
 use PersonalAccount\Utilities\DBUtilities;
 use PersonalAccount\Utilities\SimpleUtilities;
 
@@ -41,8 +60,9 @@ $assert = static function (bool $condition, string $message) use (&$failures): v
     }
 };
 
-$dbUtilities = new DBUtilities(new SimpleUtilities());
-$db = new MemoryDBWorker($dbUtilities);
+$container = new Container();
+$container->set('SimpleUtilities', new SimpleUtilities($container));
+$db = new MemoryDBWorker(new DBUtilities($container));
 $db->seedRow('KnowledgeTestAchievements', ['name' => 'Bronze', 'value' => 'bronze']);
 $repo = new AchievementRepository($db);
 

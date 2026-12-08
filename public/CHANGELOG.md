@@ -6,6 +6,77 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] GitHub CLI tests find support classes on Linux
+**Author**: AI Assistant
+**Logic**:
+- The job exited 255 on `run_complete_attempt_tests.php`. Linux could not load `Tests\Support\...` from `tests/support/` because the path case did not match.
+- `actions/checkout@v4` also warned that Node.js 20 is deprecated on the runner.
+**Changes**:
+- `bp_knowledge_tests/tests/run_complete_attempt_tests.php`, `run_outcome_maximum_scope_tests.php`: fall back to the lowercase `support/` directory
+- `.github/workflows/tests.yml`: `actions/checkout@v5`
+
+### [2026-12-08] GitHub runs the CLI test scripts
+**Author**: AI Assistant
+**Logic**:
+- Pull requests had no automated check. The repo already has CLI scripts that do not load WordPress.
+- GitHub Actions runs those scripts on PHP 8.3. It does not deploy; there is no production target in the repo.
+- The achievement-repository script failed before `PersonalAccount` classes were loaded, and it constructed `DBUtilities` with the wrong argument. It now loads those classes and uses a `Container`, same as the complete-attempt fixture.
+**Changes**:
+- `.github/workflows/tests.yml`: [NEW] push and pull request CLI tests
+- `DEVELOPMENT_RULES.md`: §4.2
+- `bp_knowledge_tests/tests/PROJECT_CONTEXT.md`: link to the workflow
+- `bp_knowledge_tests/tests/run_achievement_repository_tests.php`: load `bp_contracts` classes and pass a `Container` into `DBUtilities`
+
+### [2026-12-08] Materials docs point at the rules instead of repeating them
+**Author**: AI Assistant
+**Logic**:
+- Precedence, the entry file, test shape, and ownership were copied into the plugin context after §2.10 and §2.11 became the canonical text.
+- Those copies now link to the rules. §2.11 no longer repeats User Rules §8.3 or §2.8.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: shorter §2.11; product-spec row is an index again
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`, `bp_contracts/PROJECT_CONTEXT.md`: links to §2.10–§2.11
+
+### [2026-12-08] Test harness rule applies to every feature
+**Author**: AI Assistant
+**Logic**:
+- The CLI test shape was written only for Materials. The same harness is how this repo tests every feature.
+- User Rules §8.3 still decide when a test is required. DEVELOPMENT_RULES §2.11 decides the script shape.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: §2.11 for every feature; §2.10 points at it
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`: test precedence is §2.11
+
+### [2026-12-08] Materials execution rules in DEVELOPMENT_RULES
+**Author**: AI Assistant
+**Logic**:
+- The Materials spec assumes PHPUnit, a WordPress test suite, and `bp-materials.php`. This repo has CLI test scripts and an `index.php` entry.
+- §2.10 records which document wins, and that a new harness is added only with the feature that needs it.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: [§2.10](./DEVELOPMENT_RULES.md) for `bp_materials_for_dealers`; product-spec row points at it
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`: same precedence
+
+### [2026-12-08] Materials plugin slug is bp_materials_for_dealers
+**Author**: AI Assistant
+**Logic**:
+- The specs called the new educational Materials plugin `bp_materials`. That directory is already the kitchen accessories plugin.
+- The agreed directory and slug are `bp_materials_for_dealers`. The kitchen plugin stays `bp_materials`. Table names `gi_new_material_*` stay proposed.
+**Changes**:
+- `bp_materials_for_dealers/spec/Materials Plugin — PRD (updated 2026-12-03).md`: product slug
+- `bp_materials_for_dealers/spec/Materials Plugin — Architecture (updated 2026-12-03).md`: §2 naming, system diagram, AD-01
+- `bp_materials_for_dealers/spec/Materials Plugin — Code Architecture (updated 2026-12-03).md`: plugin directory and dependency references
+- `bp_materials_for_dealers/spec/Materials_Plugin_Implementation_Plan_2026-12-03_v1.2.md`: scope, invariants, Phase 0.1
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`: name boundary
+
+### [2026-12-08] Materials specs linked into project docs
+**Author**: AI Assistant
+**Logic**:
+- The four Materials Plugin documents sat in `bp_materials_for_dealers/spec` with no project index. Code Architecture still pointed at November filenames and a Testing System copy that is not in this repo.
+- The plugin and site context now index those files. Cross-links use the December 2026 documents and the knowledge-tests spec. No plugin code was added. The kitchen plugin `bp_materials` is unchanged.
+**Changes**:
+- `wp-content/plugins/bp_materials_for_dealers/PROJECT_CONTEXT.md`: [NEW] spec-only status and name boundary with kitchen `bp_materials`
+- `wp-content/plugins/bp_materials_for_dealers/spec/PROJECT_CONTEXT.md`: [NEW] document map and source-of-truth order
+- `PROJECT_CONTEXT.md`, `bp_contracts/PROJECT_CONTEXT.md`, `DEVELOPMENT_RULES.md`: links to the spec
+- `bp_materials_for_dealers/spec/*`: relative links between PRD, Architecture, Code Architecture, and Implementation Plan v1.2
+
 ### [2026-12-07] Knowledge tests: keep a new question open after save
 **Author**: AI Assistant
 **Logic**:
