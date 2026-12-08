@@ -164,7 +164,7 @@ Global documentation principles are in User Rules. **Paths and canonical files h
 | **Strategy** | [ARCHITECTURE_PROPOSAL.md](./ARCHITECTURE_PROPOSAL.md), [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md), [REBUILD_ESTIMATE_AND_RISKS.md](./REBUILD_ESTIMATE_AND_RISKS.md) | Roadmap and estimates (not duplicated in plugins) |
 | **Component** | `wp-content/plugins/<plugin>/PROJECT_CONTEXT.md` | Plugin-specific design |
 | **Nested** | e.g. `bp_contracts/src/Workers/Analytics/PROJECT_CONTEXT.md` | Deep dives |
-| **Product spec** | e.g. `bp_knowledge_tests/spec/*.md` | Requirements and engineering plans |
+| **Product spec** | `bp_knowledge_tests/spec/*.md`, `bp_materials_for_dealers/spec/*.md` | Requirements and engineering plans |
 
 **Rules**
 

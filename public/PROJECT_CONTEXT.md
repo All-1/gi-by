@@ -31,6 +31,7 @@ Detailed architectural documentation is available in the `PROJECT_CONTEXT.md` fi
 - **[bp_dealer_files](./public/wp-content/plugins/bp_dealer_files/PROJECT_CONTEXT.md)**: File sharing/resources for dealers.
 - **[bp_booking](./public/wp-content/plugins/bp_booking/PROJECT_CONTEXT.md)**: Reservation/Booking system.
 - **[bp_knowledge_tests](./wp-content/plugins/bp_knowledge_tests/PROJECT_CONTEXT.md)**: Dealer knowledge tests (V1 in progress; [implementation plan](./wp-content/plugins/bp_knowledge_tests/spec/IMPLEMENTATION_PLAN.md)).
+- **[bp_materials_for_dealers](./wp-content/plugins/bp_materials_for_dealers/PROJECT_CONTEXT.md)**: Educational Materials and PDF importer (**specs only**; [PRD](./wp-content/plugins/bp_materials_for_dealers/spec/Materials%20Plugin%20%E2%80%94%20PRD%20%28updated%202026-12-03%29.md)). Not the kitchen plugin [bp_materials](./wp-content/plugins/bp_materials/PROJECT_CONTEXT.md).
 
 ### Marketing & Content
 - **[bp_homepage](./public/wp-content/plugins/bp_homepage/PROJECT_CONTEXT.md)**: Custom homepage content builder.

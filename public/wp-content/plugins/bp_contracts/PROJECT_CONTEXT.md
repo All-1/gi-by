@@ -80,6 +80,10 @@ Domain (scoring, DB, admin) lives in **[bp_knowledge_tests](../bp_knowledge_test
 
 **Hard rule:** No scoring, pass/fail, validity, or achievement rules in `bp_contracts` — session + presentation only.
 
+### 7. Materials reader (specified, not built)
+
+End-user reading of educational Materials is specified for this personal account and is not in the tree yet. Specs: [bp_materials_for_dealers](../bp_materials_for_dealers/PROJECT_CONTEXT.md). This plugin would own the reader and the existing account check. The Materials plugin must not call into `bp_contracts` or copy that check.
+
 
 ## Component Breakdown
 

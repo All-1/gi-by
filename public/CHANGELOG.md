@@ -6,6 +6,29 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] Materials plugin slug is bp_materials_for_dealers
+**Author**: AI Assistant
+**Logic**:
+- The specs called the new educational Materials plugin `bp_materials`. That directory is already the kitchen accessories plugin.
+- The agreed directory and slug are `bp_materials_for_dealers`. The kitchen plugin stays `bp_materials`. Table names `gi_new_material_*` stay proposed.
+**Changes**:
+- `bp_materials_for_dealers/spec/Materials Plugin — PRD (updated 2026-12-03).md`: product slug
+- `bp_materials_for_dealers/spec/Materials Plugin — Architecture (updated 2026-12-03).md`: §2 naming, system diagram, AD-01
+- `bp_materials_for_dealers/spec/Materials Plugin — Code Architecture (updated 2026-12-03).md`: plugin directory and dependency references
+- `bp_materials_for_dealers/spec/Materials_Plugin_Implementation_Plan_2026-12-03_v1.2.md`: scope, invariants, Phase 0.1
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`: name boundary
+
+### [2026-12-08] Materials specs linked into project docs
+**Author**: AI Assistant
+**Logic**:
+- The four Materials Plugin documents sat in `bp_materials_for_dealers/spec` with no project index. Code Architecture still pointed at November filenames and a Testing System copy that is not in this repo.
+- The plugin and site context now index those files. Cross-links use the December 2026 documents and the knowledge-tests spec. No plugin code was added. The kitchen plugin `bp_materials` is unchanged.
+**Changes**:
+- `wp-content/plugins/bp_materials_for_dealers/PROJECT_CONTEXT.md`: [NEW] spec-only status and name boundary with kitchen `bp_materials`
+- `wp-content/plugins/bp_materials_for_dealers/spec/PROJECT_CONTEXT.md`: [NEW] document map and source-of-truth order
+- `PROJECT_CONTEXT.md`, `bp_contracts/PROJECT_CONTEXT.md`, `DEVELOPMENT_RULES.md`: links to the spec
+- `bp_materials_for_dealers/spec/*`: relative links between PRD, Architecture, Code Architecture, and Implementation Plan v1.2
+
 ### [2026-12-07] Knowledge tests: keep a new question open after save
 **Author**: AI Assistant
 **Logic**:
