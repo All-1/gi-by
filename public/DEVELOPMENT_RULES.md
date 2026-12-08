@@ -1,6 +1,6 @@
 # Development Rules (GeoS Ideal WordPress `public/`)
 
-**Version**: 2.6 | **Last Updated**: 2026-10-23
+**Version**: 2.7 | **Last Updated**: 2026-12-08
 
 Global rules — security baseline, precedence, GRASP, SOLID, composition, documentation principles, CHANGELOG format, debugging workflow, code size limits, git/PR conduct — live in **Cursor Settings → Rules** only. **This file is not a copy of Settings**; it adds WordPress and this repository.
 
@@ -22,7 +22,7 @@ Global rules — security baseline, precedence, GRASP, SOLID, composition, docum
 | § | Topic (this repo) |
 |---|-------------------|
 | **§1** | Uploads, `security_hook`, high-risk endpoints |
-| **§2** | Plugins, framework, DB, legacy, new-plugin bootstrap (§2.8–§2.9) |
+| **§2** | Plugins, framework, DB, legacy, new-plugin bootstrap (§2.8–§2.10) |
 | **§3** | PROJECT_CONTEXT hierarchy |
 | **§4** | WP workflow, WebSocket server |
 | **§5** | WS debugging addendum |
@@ -151,6 +151,19 @@ Large **DDL/FK catalog** classes may exceed the usual line cap; note in CHANGELO
 
 **Cross-plugin domain** (example: knowledge tests): business rules stay in the owning plugin (`bp_knowledge_tests`); `bp_contracts` remains shell + transport—see that plugin’s spec / `PROJECT_CONTEXT.md`.
 
+### 2.10 `bp_materials_for_dealers`
+
+Educational Materials specs live in [bp_materials_for_dealers/spec/](./wp-content/plugins/bp_materials_for_dealers/spec/PROJECT_CONTEXT.md). There is no PHPUnit config, WordPress test suite, or browser end-to-end project under `public/`. The existing PHP harness is the knowledge-tests pattern: `php tests/run_*.php`, without `wp-load.php`.
+
+| Topic | Rule |
+|-------|------|
+| **Directory** | `wp-content/plugins/bp_materials_for_dealers`. `bp_materials` is the kitchen accessories plugin and stays untouched. |
+| **Precedence** | User Rules and this file win on bootstrap, class size, and test tooling. The Materials spec wins on product behavior, the account-access boundary, and the data model. |
+| **Entry** | `index.php`, as in §2.8. The spec’s `bp-materials.php` is a proposal. |
+| **Ownership** | This plugin owns the `material` type, the importer, and the server-side content provider. `bp_contracts` owns the reader and the existing account check. This plugin must not call into `bp_contracts`. |
+| **Step size** | A step’s 800–1,000 line budget is a review limit. It does not raise the method and class limits in User Rules §11. |
+| **Tests** | Follow User Rules §8.3. When a test is required, add a CLI script in the plugin’s `tests/` folder, same pattern as [bp_knowledge_tests/tests](./wp-content/plugins/bp_knowledge_tests/tests/PROJECT_CONTEXT.md). Add PHPUnit, a WordPress test library, or `tests/phpunit`, `tests/e2e`, and `tests/pdf-corpus` only in the step that needs that harness. |
+
 ---
 
 ## 3. Documentation architecture (this repository)
@@ -164,7 +177,7 @@ Global documentation principles are in User Rules. **Paths and canonical files h
 | **Strategy** | [ARCHITECTURE_PROPOSAL.md](./ARCHITECTURE_PROPOSAL.md), [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md), [REBUILD_ESTIMATE_AND_RISKS.md](./REBUILD_ESTIMATE_AND_RISKS.md) | Roadmap and estimates (not duplicated in plugins) |
 | **Component** | `wp-content/plugins/<plugin>/PROJECT_CONTEXT.md` | Plugin-specific design |
 | **Nested** | e.g. `bp_contracts/src/Workers/Analytics/PROJECT_CONTEXT.md` | Deep dives |
-| **Product spec** | `bp_knowledge_tests/spec/*.md`, `bp_materials_for_dealers/spec/*.md` | Requirements and engineering plans |
+| **Product spec** | `bp_knowledge_tests/spec/*.md`, `bp_materials_for_dealers/spec/*.md` | Requirements and engineering plans. Materials execution rules: §2.10 |
 
 **Rules**
 
@@ -198,7 +211,7 @@ Record ongoing debt in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) (Critical Issu
 
 ### 4.1 Pull request checklist (this repo)
 
-- [ ] §1–§2 respected (including §2.8–§2.9 for new plugin work)
+- [ ] §1–§2 respected (including §2.8–§2.10 for new plugin work)
 - [ ] New tables / WS commands / shortcodes documented in PROJECT_CONTEXT
 - [ ] `public/CHANGELOG.md` updated when significant (User Rules CHANGELOG section)
 - [ ] Global PR checklist (User Rules) satisfied

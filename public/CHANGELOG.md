@@ -6,6 +6,15 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] Materials execution rules in DEVELOPMENT_RULES
+**Author**: AI Assistant
+**Logic**:
+- The Materials spec assumes PHPUnit, a WordPress test suite, and `bp-materials.php`. This repo has CLI test scripts and an `index.php` entry.
+- §2.10 records which document wins, and that a new harness is added only with the feature that needs it.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: [§2.10](./DEVELOPMENT_RULES.md) for `bp_materials_for_dealers`; product-spec row points at it
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`: same precedence
+
 ### [2026-12-08] Materials plugin slug is bp_materials_for_dealers
 **Author**: AI Assistant
 **Logic**:

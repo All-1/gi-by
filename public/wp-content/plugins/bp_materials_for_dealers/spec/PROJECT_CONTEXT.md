@@ -25,7 +25,7 @@ Source-of-truth order is top to bottom. A lower document must not silently chang
 
 ## Where the work lands
 
-Nothing in this folder is implemented. When a phase starts, code follows [DEVELOPMENT_RULES.md](../../../../DEVELOPMENT_RULES.md) §2.8–§2.9 and the code architecture — not a copy of `bp_contracts`’s container.
+Nothing in this folder is implemented. When a phase starts, code follows [DEVELOPMENT_RULES.md](../../../../DEVELOPMENT_RULES.md) §2.8–§2.10 and the code architecture. §2.10 wins on bootstrap, class size, and test tooling. The spec wins on product behavior, the account-access boundary, and the data model.
 
 | Spec area | Intended location |
 |-----------|-------------------|
