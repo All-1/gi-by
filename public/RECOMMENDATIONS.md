@@ -6,16 +6,18 @@
 ## High Priority (Security & Stability)
 
 ### 1. Automated Test Suite
-- **Status**: Not implemented
+- **Status**: Partially implemented — `bp_knowledge_tests` has CLI scripts wired into GitHub CI ([DEVELOPMENT_RULES.md](./DEVELOPMENT_RULES.md) §2.11, §4.2).
 - **Why**: Risk #8 in PROJECT_CONTEXT.md — refactoring is high-risk without tests.
-- **Scope**:
-  - Integration tests for `bp_contracts` (contract creation, WebSocket events)
-  - Integration tests for `bp_zakazi` (order sync with `temporary_*` tables)
-  - Unit tests for `wordpress_framework` Workers
-- **Tooling**: PHPUnit + WP Test Framework
+- **Scope** (extend the existing CLI harness, not PHPUnit):
+  - `bp_contracts` WS titles: start from `KnowledgeTestsWsWorker` flows (start → answer → finish), in-memory session, no `wp-load.php`
+  - `bp_contracts` contract creation WebSocket events
+  - `bp_zakazi` order sync against `temporary_*` tables (read-only characterization tests before any change there)
+  - `wordpress_framework` Workers
+- **Tooling**: CLI scripts per §2.11. PHPUnit + WP Test Framework stays deferred until a step needs a real WordPress/database boundary.
 - **Estimate**: 1-2 Weeks for critical paths
 
 ### 2. ERP Integration Documentation
+
 - **Status**: Undocumented
 - **Why**: Risk #9 — `UPWorker` syncs with external ERP silently; failures go unnoticed.
 - **Deliverable**: `ERP_INTEGRATION.md` documenting:
