@@ -2,12 +2,12 @@
 # This file is distributed under the same license as the Plugins - Clearfy Cache – WordPress optimization plugin, Minify HTML, CSS &amp; JS, Defer - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-04-08 06:10:18+0000\n"
+"PO-Revision-Date: 2026-07-25 17:05:07+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
-"X-Generator: GlotPress/4.0.1\n"
+"X-Generator: GlotPress/4.0.3\n"
 "Language: ru\n"
 "Project-Id-Version: Plugins - Clearfy Cache – WordPress optimization plugin, Minify HTML, CSS &amp; JS, Defer - Stable (latest release)\n"
 
@@ -23,6 +23,10 @@ msgstr "Введите название опции для поиска..."
 msgid "Subscribe"
 msgstr "Подписаться"
 
+#: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:509
+msgid "I confirm to subscribe to the CreativeMotion newsletter to receive the latest news. You can find how we use your information on our %s Privacy Policy %s"
+msgstr "Я подтверждаю подписку на новостную рассылку CreativeMotion, чтобы получать последние новости. Вы можете узнать, как мы используем вашу информацию, в нашей %s Политике конфиденциальности %s"
+
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:506
 #: libs/factory/clearfy/pages/class-pages.php:505
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:506
@@ -30,7 +34,6 @@ msgid "Enter your email address"
 msgstr "Введите свой адрес электронной почты"
 
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:501
-#: libs/factory/clearfy/pages/class-pages.php:500
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:501
 msgid "Thank you for your subscription, a confirmation email has been sent to you. You need to confirm your subscription to complete this process."
 msgstr "Спасибо за подписку, вам было отправлено письмо с подтверждением. Вам необходимо подтвердить подписку, чтобы завершить этот процесс."
@@ -46,12 +49,6 @@ msgstr "Спасибо, вы успешно подписались!"
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:493
 msgid "Subscribe to plugin’s newsletter"
 msgstr "Подпишитесь на новостную рассылку плагина"
-
-#: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:509
-#: libs/factory/clearfy/pages/class-pages.php:508
-#: libs/factory/templates/pages/templates/impressive/class-pages.php:509
-msgid "I confirm to subscribe to the CreativeMotion newsletter to receive the latest news. You can find how we use your information on our %s Privacy Policy %s"
-msgstr "Я подтверждаю подписку на новостную рассылку CreativeMotion, чтобы получать последние новости. Вы можете узнать, как мы используем вашу информацию, в нашей %s Политике конфиденциальности %s"
 
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:550
 #: libs/factory/clearfy/pages/class-pages.php:549
@@ -368,7 +365,6 @@ msgstr "Вы не можете активировать этот компоне�
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:66
 #: libs/factory/clearfy/includes/ajax-handlers.php:66
-#: libs/factory/templates/includes/ajax-handlers.php:66
 msgid "Unknown error while trying to subscribe to newsletter."
 msgstr "Неизвестная ошибка при попытке подписаться на новостную рассылку."
 
@@ -422,10 +418,6 @@ msgstr "Начать"
 #: admin/pages/class-pages-quick-start.php:236
 msgid "Configuration wizard"
 msgstr "Мастер настройки"
-
-#: admin/pages/setup/steps/class-step-congratulation.php:172
-msgid "Go Pro"
-msgstr "Перейти на Pro"
 
 #: admin/pages/setup/steps/class-step-congratulation.php:61
 msgid "Congratulations, the plugin configuration is complete!"
@@ -570,6 +562,10 @@ msgstr ""
 msgid "No plugin specified."
 msgstr "Не указан плагин."
 
+#: components/assets-manager/includes/classes/class-assets-manager-global.php:1230
+msgid "An URL of the current page where a user who views your website is located. If you use the equals operator, paste in field the request url without the query string. For example: \"/my-page\" or \"/my-page/subpage\". If you use the \"Contains\" operator, use the request url part. For example: \"page\" will match 2 in the pages \"/my-page/subpage\" and \"/my-page\"."
+msgstr "URL-адрес текущей страницы, на которой находится пользователь, просматривающий ваш сайт. Если вы используете оператор равенства, вставьте в поле URL-адрес запроса без строки запроса. Например: «/my-page» или «/my-page/subpage». Если вы используете оператор «Содержит», используйте часть URL-адреса запроса. Например: «page» будет соответствовать 2 на страницам «/my-page/subpage» и «/my-page»."
+
 #: admin/pages/class-pages-components-license.php:195
 msgid "Activate Premium License"
 msgstr "Активировать Премиум-лицензию"
@@ -581,10 +577,6 @@ msgstr "Сведения о лицензии"
 #: admin/pages/class-pages-components-license.php:180
 msgid "days remained"
 msgstr "осталось дней"
-
-#: components/assets-manager/includes/classes/class-assets-manager-global.php:1230
-msgid "An URL of the current page where a user who views your website is located. If you use the equals operator, paste in field the request url without the query string. For example: \"/my-page\" or \"/my-page/subpage\". If you use the \"Contains\" operator, use the request url part. For example: \"page\" will match 2 in the pages \"/my-page/subpage\" and \"/my-page\"."
-msgstr "URL-адрес текущей страницы, на которой находится пользователь, просматривающий ваш сайт. Если вы используете оператор равенства, вставьте в поле URL-адрес запроса без строки запроса. Например: «/my-page» или «/my-page/subpage». Если вы используете оператор «Содержит», используйте часть URL-адреса запроса. Например: «page» будет соответствовать 2 на страницам «/my-page/subpage» и «/my-page»."
 
 #: admin/pages/class-pages-components-license.php:179
 msgid "Expired"
@@ -755,16 +747,6 @@ msgstr "Автоматически устанавливает alt и title дл�
 msgid "Seo friendly images"
 msgstr "SEO для изображений"
 
-#: components/disable-admin-notices/libs/factory/core/includes/updates/class-factory-premium-upgrader.php:812
-#: libs/factory/core/includes/updates/class-factory-premium-upgrader.php:812
-msgid "Your license has expired. You can no longer get premium plugin updates, premium support and your access to Webcraftic services has been suspended."
-msgstr "Срок действия вашей лицензии истек. Вы больше не можете получать обновления премиум плагинов и поддержку, а ваш доступ к сервисам Webcraftic был приостановлен."
-
-#: components/disable-admin-notices/libs/factory/core/includes/updates/class-factory-premium-upgrader.php:811
-#: libs/factory/core/includes/updates/class-factory-premium-upgrader.php:811
-msgid "License activation required. A license is required to get premium plugin updates, as well as to get additional services."
-msgstr "Требуется активация лицензии. Лицензия необходима для получения обновлений плагинов премиум-класса, а также для получения дополнительных услуг."
-
 #: components/disable-admin-notices/libs/factory/core/includes/updates/class-factory-premium-upgrader.php:815
 #: libs/factory/core/includes/updates/class-factory-premium-upgrader.php:815
 msgid ""
@@ -782,6 +764,16 @@ msgid ""
 msgstr ""
 "Поздравляем, вы активировали премиум лицензию! Пожалуйста, установите премиум дополнение, чтобы начать использовать про функции.\n"
 "       <a href=\"%s\">Установить</a> премиум дополнение или <a href=\"%s\">отменить</a> лицензию."
+
+#: components/disable-admin-notices/libs/factory/core/includes/updates/class-factory-premium-upgrader.php:812
+#: libs/factory/core/includes/updates/class-factory-premium-upgrader.php:812
+msgid "Your license has expired. You can no longer get premium plugin updates, premium support and your access to Webcraftic services has been suspended."
+msgstr "Срок действия вашей лицензии истек. Вы больше не можете получать обновления премиум плагинов и поддержку, а ваш доступ к сервисам Webcraftic был приостановлен."
+
+#: components/disable-admin-notices/libs/factory/core/includes/updates/class-factory-premium-upgrader.php:811
+#: libs/factory/core/includes/updates/class-factory-premium-upgrader.php:811
+msgid "License activation required. A license is required to get premium plugin updates, as well as to get additional services."
+msgstr "Требуется активация лицензии. Лицензия необходима для получения обновлений плагинов премиум-класса, а также для получения дополнительных услуг."
 
 #: components/disable-admin-notices/libs/factory/core/includes/class-factory-migrations.php:508
 #: libs/factory/core/includes/class-factory-migrations.php:508
@@ -866,17 +858,6 @@ msgstr "Не загружать ресурсы плагина"
 msgid "Load plugin and its assets"
 msgstr "Загрузить плагин и его ресурсы"
 
-#: components/assets-manager/views/part-tab-content-assets-plugins-settings.php:98
-#: components/assets-manager/views/tab-content-assets.php:76
-msgid ""
-"<strong> You must set rules to disable the resource.</strong>\n"
-"                            For example, if you select Page -> Equals -> All posts, then the script or style will not\n"
-"                            loaded on all pages of type post."
-msgstr ""
-"<strong> Вы должны установить правила для отключения ресурса.</strong>\n"
-"                            Например, если вы выберете Страница -> Равно -> Все записи, тогда скрипт или стиль не будут\n"
-"                           загружается на все страницы с типом запись."
-
 #: components/assets-manager/views/part-tab-content-assets-plugins-settings.php:94
 #: components/assets-manager/views/tab-content-assets.php:72
 msgid "Don't remove query string (version)"
@@ -902,6 +883,29 @@ msgstr "тип"
 msgid "Actions"
 msgstr "Действия"
 
+#: components/assets-manager/views/conditions-logic-editor-template.php:109
+msgid "Add new group"
+msgstr "Добавить новую группу"
+
+#: components/assets-manager/views/conditions-logic-editor-template.php:103
+msgid "X"
+msgstr "X"
+
+#: components/assets-manager/views/conditions-logic-editor-template.php:98
+msgid "Between"
+msgstr "Между"
+
+#: components/assets-manager/views/part-tab-content-assets-plugins-settings.php:98
+#: components/assets-manager/views/tab-content-assets.php:76
+msgid ""
+"<strong> You must set rules to disable the resource.</strong>\n"
+"                            For example, if you select Page -> Equals -> All posts, then the script or style will not\n"
+"                            loaded on all pages of type post."
+msgstr ""
+"<strong> Вы должны установить правила для отключения ресурса.</strong>\n"
+"                            Например, если вы выберете Страница -> Равно -> Все записи, тогда скрипт или стиль не будут\n"
+"                           загружается на все страницы с типом запись."
+
 #: components/assets-manager/views/part-assets-manager-info-bar.php:18
 msgid ""
 "Use this feature to disable unwanted scripts and styles by setting up the logic for\n"
@@ -915,18 +919,6 @@ msgstr ""
 "                        системных файлов скриптов может навредить сайту. Все изменения, сделанные в безопасном режиме, доступны только\n"
 "                        для администратора. Таким образом, только вы, как администратор, можете видеть результат оптимизации.\n"
 "                        Чтобы разрешить изменения для других пользователей, снимите флажок Безопасный режим."
-
-#: components/assets-manager/views/conditions-logic-editor-template.php:109
-msgid "Add new group"
-msgstr "Добавить новую группу"
-
-#: components/assets-manager/views/conditions-logic-editor-template.php:103
-msgid "X"
-msgstr "X"
-
-#: components/assets-manager/views/conditions-logic-editor-template.php:98
-msgid "Between"
-msgstr "Между"
 
 #: components/assets-manager/views/conditions-logic-editor-template.php:97
 msgid "Doesn't Сontain"
@@ -1109,23 +1101,6 @@ msgstr "Пользователь"
 msgid "Guest"
 msgstr "Гость"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:144
-#: components/updates-manager/admin/pages/class-page-plugins.php:171
-#: components/updates-manager/admin/pages/class-page-plugins.php:192
-#: components/updates-manager/admin/pages/class-page-plugins.php:217
-#: components/updates-manager/admin/pages/class-page-plugins.php:237
-#: components/updates-manager/admin/pages/class-page-plugins.php:256
-#: components/updates-manager/admin/pages/class-page-plugins.php:278
-#: components/updates-manager/admin/pages/class-page-themes.php:146
-#: components/updates-manager/admin/pages/class-page-themes.php:173
-#: components/updates-manager/admin/pages/class-page-themes.php:194
-#: components/updates-manager/admin/pages/class-page-themes.php:219
-#: components/updates-manager/admin/pages/class-page-themes.php:239
-#: components/updates-manager/admin/pages/class-page-themes.php:258
-#: components/updates-manager/admin/pages/class-page-themes.php:277
-msgid "Sorry, you are not allowed to access this page."
-msgstr "Извините, у вас нет доступа к этой странице."
-
 #: admin/pages/class-pages-advanced.php:170
 msgid "By activating this option autosave feature in the Gutenberg editor will be disabled. Alternatively it also provides options in the editor to select a longer autosave interval time than the default 10 seconds."
 msgstr ""
@@ -1139,6 +1114,23 @@ msgstr "Автосохранение в Gutenberg"
 #: admin/pages/class-pages-advanced.php:123
 msgid "Classic editor and Gutenberg"
 msgstr "Классический редактор и Gutenberg"
+
+#: components/updates-manager/admin/pages/class-page-plugins.php:150
+#: components/updates-manager/admin/pages/class-page-plugins.php:177
+#: components/updates-manager/admin/pages/class-page-plugins.php:198
+#: components/updates-manager/admin/pages/class-page-plugins.php:223
+#: components/updates-manager/admin/pages/class-page-plugins.php:243
+#: components/updates-manager/admin/pages/class-page-plugins.php:262
+#: components/updates-manager/admin/pages/class-page-plugins.php:284
+#: components/updates-manager/admin/pages/class-page-themes.php:146
+#: components/updates-manager/admin/pages/class-page-themes.php:173
+#: components/updates-manager/admin/pages/class-page-themes.php:194
+#: components/updates-manager/admin/pages/class-page-themes.php:219
+#: components/updates-manager/admin/pages/class-page-themes.php:239
+#: components/updates-manager/admin/pages/class-page-themes.php:258
+#: components/updates-manager/admin/pages/class-page-themes.php:277
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Извините, у вас нет доступа к этой странице."
 
 #: includes/classes/class.configurate-performance.php:134
 msgid "No interval specified"
@@ -1178,28 +1170,28 @@ msgstr "<b>Используйте эту опцию с осторожность�
 msgid "<b>Use this option carefully!</b><br> Plugins like jetpack may have problems using this option."
 msgstr "<b>Используйте эту опцию с осторожностью!</b><br> Плагинам типа Jetpack'а может не понравиться."
 
-#: admin/includes/sidebar-widgets.php:70
+#: admin/includes/sidebar-widgets.php:71
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:478
 #: libs/factory/clearfy/pages/class-pages.php:477
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:478
 msgid "If you find a php error or a vulnerability in plugin, you can <a href=\"%s\" target=\"_blank\" rel=\"noopener\">create ticket</a> in hot support that we responded instantly."
 msgstr "Если вы обнаружили PHP-ошибку или уязвимость плагина, срочно <a href=\"%s\" target=\"_blank\" rel=\"noopener\">создайте тикет</a>, на который мы ответим в срочном порядке."
 
-#: admin/includes/sidebar-widgets.php:66
+#: admin/includes/sidebar-widgets.php:67
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:474
 #: libs/factory/clearfy/pages/class-pages.php:473
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:474
 msgid "Get starting free support"
 msgstr "Получить бесплатную поддержку"
 
-#: admin/includes/sidebar-widgets.php:61
+#: admin/includes/sidebar-widgets.php:62
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:469
 #: libs/factory/clearfy/pages/class-pages.php:468
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:469
 msgid "We provide free support for this plugin. If you are pushed with a problem, just create a new ticket. We will definitely help you!"
 msgstr "Мы обеспечиваем бесплатную поддержку пользователям этого плагина. Если вы столкнулись с проблемами, просто создайте соответствующий тикет. Мы обязательно вам поможем!"
 
-#: admin/includes/sidebar-widgets.php:58
+#: admin/includes/sidebar-widgets.php:59
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:466
 #: libs/factory/clearfy/pages/class-pages.php:465
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:466
@@ -1309,7 +1301,7 @@ msgstr "Полная поддержка мультисайтов доступн�
 msgid "Oops... Sorry for the inconvenience caused!"
 msgstr "Упс... Простите за доставленные неудобства!"
 
-#: admin/includes/sidebar-widgets.php:30 admin/pages/class-page.php:63
+#: admin/includes/sidebar-widgets.php:31 admin/pages/class-page.php:63
 #: admin/pages/class-page.php:69
 msgid "Upgrade to Clearfy Business"
 msgstr "Обновится до Clearfy Бизнес"
@@ -1412,31 +1404,31 @@ msgstr "Чтобы индивидуально отключить обновле�
 msgid "Themes"
 msgstr "Темы"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:403
+#: components/updates-manager/admin/pages/class-page-plugins.php:409
 #: components/updates-manager/admin/pages/class-page-themes.php:384
 msgid "Translation updates"
 msgstr "Обновления переводов"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:400
+#: components/updates-manager/admin/pages/class-page-plugins.php:406
 #: components/updates-manager/admin/pages/class-page-themes.php:381
 msgid "Auto-updates"
 msgstr "Авто-обновления"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:384
+#: components/updates-manager/admin/pages/class-page-plugins.php:390
 msgid "Show plugin"
 msgstr "Показать плагин"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:383
-#: components/updates-manager/admin/pages/class-page-plugins.php:406
+#: components/updates-manager/admin/pages/class-page-plugins.php:389
+#: components/updates-manager/admin/pages/class-page-plugins.php:412
 msgid "Hide plugin"
 msgstr "Скрыть плагин"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:382
+#: components/updates-manager/admin/pages/class-page-plugins.php:388
 #: components/updates-manager/admin/pages/class-page-themes.php:365
 msgid "Enable translation updates"
 msgstr "Включить обновления переводов"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:381
+#: components/updates-manager/admin/pages/class-page-plugins.php:387
 #: components/updates-manager/admin/pages/class-page-themes.php:364
 msgid "Disable translation updates"
 msgstr "Отключить обновления переводов"
@@ -1472,11 +1464,11 @@ msgstr "Уведомлять когда обновления установле�
 msgid "Core notifications"
 msgstr "Оповещения ядра WP"
 
-#: components/updates-manager/admin/ajax/change-flag.php:43
+#: components/updates-manager/admin/ajax/change-flag.php:45
 msgid "Method %s is not found!"
 msgstr "Метод %s не найден!"
 
-#: components/updates-manager/admin/ajax/change-flag.php:31
+#: components/updates-manager/admin/ajax/change-flag.php:33
 msgid "Required arguments of slug, flag is empty!"
 msgstr "Не переданы обязательные аругменты slug, flag!"
 
@@ -1496,10 +1488,6 @@ msgstr "текущий пользователь"
 msgid "This will make persistent changes to your database &mdash; comments will remain closed even if you later disable the plugin! You should not use it if you only want to disable comments temporarily."
 msgstr "Это приведет к постоянным изменениям базы данных & mdash; Комментарии останутся закрытыми, даже если вы позже отключите подключаемый модуль! Не следует использовать его, если требуется временно отключить комментарии."
 
-#: components/comments-plus/admin/pages/class-page-comments.php:171
-msgid "Only the built-in post types appear above. If you want to disable comments on other custom post types on the entire network, you can supply a comma-separated list of post types below (use the slug that identifies the post type)."
-msgstr "Только встроенные типы записей отображаются выше. Если вы хотите отключить комментарии к другим пользовательским типам записей во всей сети, вы можете предоставить список типов сообщений, разделенных запятыми (используйте имя, которое идентифицирует тип записей)."
-
 #: components/comments-plus/admin/pages/class-page-comments.php:59
 msgid "Manage site comments"
 msgstr "Упр. комментариями"
@@ -1514,13 +1502,26 @@ msgstr "Использовать постоянный режим"
 msgid "Custom post types"
 msgstr "Пользовательские типы записей"
 
+#: components/assets-manager/includes/classes/class-assets-manager-global.php:1510
+msgid "Yes"
+msgstr "Да"
+
+#: components/comments-plus/admin/pages/class-page-comments.php:171
+msgid "Only the built-in post types appear above. If you want to disable comments on other custom post types on the entire network, you can supply a comma-separated list of post types below (use the slug that identifies the post type)."
+msgstr "Только встроенные типы записей отображаются выше. Если вы хотите отключить комментарии к другим пользовательским типам записей во всей сети, вы можете предоставить список типов сообщений, разделенных запятыми (используйте имя, которое идентифицирует тип записей)."
+
 #: components/assets-manager/views/part-tab-content-assets-plugins-settings.php:90
 msgid "You’ve enabled the &#34;Optimize js scripts?&#34; and &#34;Optimize CSS options&#34; in the &#34;Minify & Combine plugin&#34;. These settings exclude scripts and styles that you don’t want to optimize. Press No to add a file to the excluded list."
 msgstr "Вы включили &#34;Оптимизировать скрипты js?&#34; и &#34;Оптимизировать параметры CSS&#34; в плагине &#34;Minify & Combine plugin&#34;. Эти настройки исключают скрипты и стили, которые вы не хотите оптимизировать. Нажмите Нет, чтобы добавить файл в список исключенных."
 
-#: components/assets-manager/includes/classes/class-assets-manager-global.php:1510
-msgid "Yes"
-msgstr "Да"
+#: components/assets-manager/views/part-tab-content-assets-plugins-settings.php:95
+#: components/assets-manager/views/tab-content-assets.php:73
+msgid "You’ve enabled &#34;Remove query strings&#34; from static resources in the &#34;Clearfy&#34; plugin. This list of settings helps you to exclude the necessary scripts and styles with remaining query strings. Press No to add a file to the excluded list."
+msgstr "Вы включили &#34;Удалить строки запроса&#34; из статических ресурсов в плагине &#34;Clearfy&#34;. Этот список настроек поможет вам исключить необходимые скрипты и стили с оставшимися строками запроса. Нажмите Нет, чтобы добавить файл в список исключенных."
+
+#: components/assets-manager/includes/classes/class-assets-manager-global.php:1238
+msgid "Regular expressions can be used by experts. This tool creates flexible conditions to disable the resource. For example, if you specify this expression: ^([A-z0-9]+-)?gifts? then the resource will be disabled at the following pages http://yoursite.test/get-gift/, http://yoursite.test/gift/, http://yoursite.test/get-gifts/, http://yoursite.test/gifts/. The plugin ignores the backslash at the beginning of the query string, so you can dismiss it. Check your regular expressions in here: https://regex101.com, this will prevent you from the mistakes. This feature is available at the paid version."
+msgstr "Регулярные выражения могут использоваться экспертами. Этот инструмент создает гибкие условия для отключения ресурса. Например, если вы укажете это выражение: ^([A-z0-9]+-)?gifts?, то ресурс будет отключен на следующих страницах http://yoursite.test/get-gift/, http://yoursite.test/gift/, http://yoursite.test/get-gifts/, http://yoursite.test/gifts/. Плагин игнорирует обратный слеш в начале строки запроса, поэтому вы можете его опустить. Проверьте свои регулярные выражения здесь: https://regex101.com, это убережет вас от ошибок. Эта функция доступна в платной версии."
 
 #: components/assets-manager/includes/classes/class-assets-manager-global.php:1511
 msgid "No"
@@ -1560,15 +1561,6 @@ msgstr "Условия по шаблону ссылки"
 #: components/assets-manager/views/part-assets-manager-info-bar.php:37
 msgid "Disable plugins (groups of scripts)"
 msgstr "Отключенные плагины (группы скриптов)"
-
-#: components/assets-manager/views/part-tab-content-assets-plugins-settings.php:95
-#: components/assets-manager/views/tab-content-assets.php:73
-msgid "You’ve enabled &#34;Remove query strings&#34; from static resources in the &#34;Clearfy&#34; plugin. This list of settings helps you to exclude the necessary scripts and styles with remaining query strings. Press No to add a file to the excluded list."
-msgstr "Вы включили &#34;Удалить строки запроса&#34; из статических ресурсов в плагине &#34;Clearfy&#34;. Этот список настроек поможет вам исключить необходимые скрипты и стили с оставшимися строками запроса. Нажмите Нет, чтобы добавить файл в список исключенных."
-
-#: components/assets-manager/includes/classes/class-assets-manager-global.php:1238
-msgid "Regular expressions can be used by experts. This tool creates flexible conditions to disable the resource. For example, if you specify this expression: ^([A-z0-9]+-)?gifts? then the resource will be disabled at the following pages http://yoursite.test/get-gift/, http://yoursite.test/gift/, http://yoursite.test/get-gifts/, http://yoursite.test/gifts/. The plugin ignores the backslash at the beginning of the query string, so you can dismiss it. Check your regular expressions in here: https://regex101.com, this will prevent you from the mistakes. This feature is available at the paid version."
-msgstr "Регулярные выражения могут использоваться экспертами. Этот инструмент создает гибкие условия для отключения ресурса. Например, если вы укажете это выражение: ^([A-z0-9]+-)?gifts?, то ресурс будет отключен на следующих страницах http://yoursite.test/get-gift/, http://yoursite.test/gift/, http://yoursite.test/get-gifts/, http://yoursite.test/gifts/. Плагин игнорирует обратный слеш в начале строки запроса, поэтому вы можете его опустить. Проверьте свои регулярные выражения здесь: https://regex101.com, это убережет вас от ошибок. Эта функция доступна в платной версии."
 
 #: components/assets-manager/views/part-assets-manager-info-bar.php:34
 msgid "MORE IN CLEARFY BUSINESS"
@@ -1755,19 +1747,19 @@ msgstr "Настройки Clearfy"
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:121
 #: libs/factory/clearfy/includes/ajax-handlers.php:121
-#: libs/factory/templates/includes/ajax-handlers.php:121
+#: libs/factory/templates/includes/ajax-handlers.php:124
 msgid "Subscription success cancelled"
 msgstr "Подписка отменена"
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:105
 #: libs/factory/clearfy/includes/ajax-handlers.php:105
-#: libs/factory/templates/includes/ajax-handlers.php:105
+#: libs/factory/templates/includes/ajax-handlers.php:108
 msgid "License key is empty or license key too long (license key is 32 characters long)"
 msgstr "Лицензионный ключ пуст или лицензионный ключ слишком длинный (лицензионный ключ состоит из 32 символов)"
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:94
 #: libs/factory/clearfy/includes/ajax-handlers.php:94
-#: libs/factory/templates/includes/ajax-handlers.php:94
+#: libs/factory/templates/includes/ajax-handlers.php:97
 msgid "Licensing action not passed or this action is prohibited!"
 msgstr "Активация лицензии не удалась или действие запрещено!"
 
@@ -1848,19 +1840,19 @@ msgstr "https://clearfy.pro"
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:108
 #: libs/factory/clearfy/includes/ajax-handlers.php:108
-#: libs/factory/templates/includes/ajax-handlers.php:108
+#: libs/factory/templates/includes/ajax-handlers.php:111
 msgid "Your license has been successfully activated"
 msgstr "Ваша лицензия успешно активирована."
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:117
 #: libs/factory/clearfy/includes/ajax-handlers.php:117
-#: libs/factory/templates/includes/ajax-handlers.php:117
+#: libs/factory/templates/includes/ajax-handlers.php:120
 msgid "The license has been updated"
 msgstr "Лицензия обновлена."
 
 #: components/disable-admin-notices/libs/factory/templates/includes/ajax-handlers.php:113
 #: libs/factory/clearfy/includes/ajax-handlers.php:113
-#: libs/factory/templates/includes/ajax-handlers.php:113
+#: libs/factory/templates/includes/ajax-handlers.php:116
 msgid "The license is deactivated"
 msgstr "Лицензия деактивирована."
 
@@ -2161,6 +2153,13 @@ msgstr "Срок действия вашей лицензии истек, пож
 msgid "You use a paid subscription for the plugin updates. In case you don’t want to receive paid updates, please, click <a data-action=\"unsubscribe\" class=\"wcl-control-btn\" href=\"#\">cancel subscription</a>"
 msgstr "Вы используете платную подписку на обновления плагина, нажмите <a data-action=\"unsubscribe\" class=\"wcl-control-btn\" href=\"#\">отменить подписку</a>, если вы не хотите больше получать платные обновления"
 
+#: admin/pages/class-pages-license.php:82
+#: components/disable-admin-notices/libs/factory/templates/pages/class-page-license.php:335
+#: libs/factory/clearfy/pages/class-page-license.php:333
+#: libs/factory/templates/pages/class-page-license.php:335
+msgid "Public License is a GPLv3 compatible license allowing you to change and use this version of the plugin for free. Please keep in mind this license covers only free edition of the plugin. Premium versions are distributed with other type of a license."
+msgstr "Общественная лицензия - это лицензия, совместимая с GPLv3, которая позволяет вам изменять и использовать эту версию плагина бесплатно. Имейте в виду, что эта лицензия распространяется только на бесплатную версию плагина. Премиум версии распространяются с другим типом лицензии."
+
 #: components/disable-admin-notices/libs/factory/templates/pages/class-page-license.php:316
 #: libs/factory/clearfy/pages/class-page-license.php:314
 #: libs/factory/templates/pages/class-page-license.php:316
@@ -2188,13 +2187,6 @@ msgstr "Лицензия"
 #: admin/pages/class-pages-defence.php:104
 msgid "<strong>Hide WordPress versions</strong>"
 msgstr "<strong>Скрыть версии WordPress</strong>"
-
-#: admin/pages/class-pages-license.php:82
-#: components/disable-admin-notices/libs/factory/templates/pages/class-page-license.php:335
-#: libs/factory/clearfy/pages/class-page-license.php:333
-#: libs/factory/templates/pages/class-page-license.php:335
-msgid "Public License is a GPLv3 compatible license allowing you to change and use this version of the plugin for free. Please keep in mind this license covers only free edition of the plugin. Premium versions are distributed with other type of a license."
-msgstr "Общественная лицензия - это лицензия, совместимая с GPLv3, которая позволяет вам изменять и использовать эту версию плагина бесплатно. Имейте в виду, что эта лицензия распространяется только на бесплатную версию плагина. Премиум версии распространяются с другим типом лицензии."
 
 #: admin/pages/class-pages-components.php:117
 msgid "To improve Google Page Speed indicators Analytics caching is needed. However, it can also slightly increase your website loading speed, because Analytics js files will load locally."
@@ -2249,15 +2241,15 @@ msgstr "Удалить"
 msgid "Install"
 msgstr "Установить"
 
-#: admin/includes/sidebar-widgets.php:27 admin/pages/class-pages-license.php:99
+#: admin/includes/sidebar-widgets.php:28 admin/pages/class-pages-license.php:99
 msgid "Paid license guarantees that you can download and update existing and future paid components of the plugin."
 msgstr "После покупки лицензии, вы имеете возможность скачивать и обновлять все платные компоненты плагина, которые существуют на момент покупки и которые будут выпущены в будущем. "
 
-#: admin/includes/sidebar-widgets.php:26 admin/pages/class-pages-license.php:98
+#: admin/includes/sidebar-widgets.php:27 admin/pages/class-pages-license.php:98
 msgid "<b>Clearfy Business</b> is a paid package of components for the popular free WordPress plugin named Clearfy. You get access to all paid components at one price."
 msgstr "<b>Clearfy Bussines</b> это платный пакет компонентов для популярного WordPress плагина Clearfy, который поставляется бесплатно. Вы покупаете доступ ко всем платным компонентам плагина по одной цене."
 
-#: admin/includes/sidebar-widgets.php:23
+#: admin/includes/sidebar-widgets.php:24
 msgid "Activation Clearfy Business"
 msgstr "Активировать Clearfy Бизнес"
 
@@ -2381,7 +2373,7 @@ msgstr "На этой странице можете включить или от
 msgid "General settings for WordPress, plugins and themes updates"
 msgstr "Общие настройки для обновлений WordPress, плагинов и тем"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:358
+#: components/updates-manager/admin/pages/class-page-plugins.php:364
 msgid "Plugins list"
 msgstr "Ваш список плагинов"
 
@@ -2402,6 +2394,10 @@ msgid "This option works only for new media library files. All Cyrillic names of
 msgstr "Эта опция работает только для новых файлов медиа библиотеки. Все кириллические имена загружаемых файлов, будут преобразованы в имена с латинскими символами."
 
 #: components/cyrlitera/admin/pages/class-page-cyrlitera.php:120
+msgid "Converts Cyrillic permalinks of post, pages, taxonomies and media files to the Latin alphabet. Supports Russian, Ukrainian, Georgian, Bulgarian languages. Example: http://site.dev/последние-новости -> http://site.dev/poslednie-novosti"
+msgstr "Конвертирует кириллические постоянные ссылки записей, страниц, таксономий и медиафайлов в латиницу. Поддерживает Русский, Украинский, Грузинский, Болгарский языки. Пример: http://site.dev/последние-новости -> http://site.dev/poslednie-novosti"
+
+#: components/cyrlitera/admin/pages/class-page-cyrlitera.php:120
 msgid "Transliteration of Cyrillic alphabet."
 msgstr "Транслитерация кириллицы."
 
@@ -2414,10 +2410,6 @@ msgstr "Конвертировать имена файлов"
 #: components/cyrlitera/admin/pages/class-page-cyrlitera.php:127
 msgid "Use transliteration"
 msgstr "Использовать транслитерацию"
-
-#: components/cyrlitera/admin/pages/class-page-cyrlitera.php:120
-msgid "Converts Cyrillic permalinks of post, pages, taxonomies and media files to the Latin alphabet. Supports Russian, Ukrainian, Georgian, Bulgarian languages. Example: http://site.dev/последние-новости -> http://site.dev/poslednie-novosti"
-msgstr "Конвертирует кириллические постоянные ссылки записей, страниц, таксономий и медиафайлов в латиницу. Поддерживает Русский, Украинский, Грузинский, Болгарский языки. Пример: http://site.dev/последние-новости -> http://site.dev/poslednie-novosti"
 
 #: components/comments-plus/admin/pages/class-page-delete-comments.php:259
 msgid "These functions can be useful for global disabling comments or bulk cleaning spam comments."
@@ -2442,10 +2434,6 @@ msgstr "Чем отличается эти функции от нативных 
 #: components/comments-plus/admin/pages/class-page-comments.php:96
 msgid "Global disabling of comments"
 msgstr "Глобальное отключение комментариев"
-
-#: components/assets-manager/admin/pages/class-pages-settings.php:98
-msgid "There is a button in the adminbar called \"Script Manager\". If you click on it you will see a list of loaded scripts, styles and fonts on the current page of your site. If you think that one of the assets is superfluous on this page, you can disable it individually, so that it does not create unnecessary queries when page loading. Use the script manager very carefull to non-corrupt your website. We recommend to test this function at a local server."
-msgstr "В админбаре есть кнопка под названием “Менеджер скриптов”, если на нее нажать вы увидите список загружаемых скриптов, стилей и шрифтов на текущей странице вашего сайта. Если вы считаете, что какой-то из ресурсов лишний на этой странице, вы можете индивидуально его отключить, чтобы он не создавал лишних запросов при загрузке. Используйте менеджер скриптов аккуратно, чтобы не нарушить работу вашего сайта. Мы рекомендуем вам использовать локальный сервер для тестирования этой функции."
 
 #: components/assets-manager/admin/pages/class-pages-settings.php:98
 msgid "Disable unused scripts, styles, and fonts"
@@ -2476,6 +2464,10 @@ msgstr "Переслать все запросы на страницу 404 ил�
 msgid "Redirect feed requests"
 msgstr "Перенаправлять запросы с rss лент"
 
+#: components/assets-manager/admin/pages/class-pages-settings.php:98
+msgid "There is a button in the adminbar called \"Script Manager\". If you click on it you will see a list of loaded scripts, styles and fonts on the current page of your site. If you think that one of the assets is superfluous on this page, you can disable it individually, so that it does not create unnecessary queries when page loading. Use the script manager very carefull to non-corrupt your website. We recommend to test this function at a local server."
+msgstr "В админбаре есть кнопка под названием “Менеджер скриптов”, если на нее нажать вы увидите список загружаемых скриптов, стилей и шрифтов на текущей странице вашего сайта. Если вы считаете, что какой-то из ресурсов лишний на этой странице, вы можете индивидуально его отключить, чтобы он не создавал лишних запросов при загрузке. Используйте менеджер скриптов аккуратно, чтобы не нарушить работу вашего сайта. Мы рекомендуем вам использовать локальный сервер для тестирования этой функции."
+
 #: admin/pages/class-pages-widgets.php:57
 msgid "Some widgets, such as the Calendar or Tag Cloud, create an extra query to the database, even if they are not displayed on the website. Of course, a couple of hits to the database will not do much harm to the whole site. However, if the resource contains a huge amount of content, and the speed of its work above all else, disabling unused functionality is the first step to optimizing and accelerating it."
 msgstr "Некоторые виджеты, например, Календарь или Облако меток, создают по лишнему запросу к базе данных, даже если не выводятся на сайте. Конечно, пару обращений к базе данных не принесут особого вреда целому сайту. Однако, если ресурс содержит огромное количество контента, и скорость его работы превыше всего, то отключение неиспользуемого функционала — первый шаг к его оптимизации и ускорению."
@@ -2490,14 +2482,6 @@ msgid ""
 "\t\t\tIf you’re using Identicons or any other generated default avatar, the user should keep a consistent avatar unless they change their registered email.\n"
 "\t\t\t"
 msgstr "Эта функция, которая предотвращает автоматическое получение пользователем граваторов от gravatar.com на основе зарегистрированного email адреса. Это было бы полезно для сайтов, где пользователям нужен дополнительный уровень конфиденциальности, или если вы просто хотите предотвратить потенциально глупые или неловкие аватары."
-
-#: admin/pages/class-pages-performance.php:253
-msgid "Dashicons is the official icon font of the WordPress admin as of 3.8. Some of you have requested that we add a feature to remove Dashicons. Some themes and developers utilize this (dashicons.min.css) on the front-end of their sites."
-msgstr "Dashicons является официальным шрифтом в панели администратора WordPress от 3,8. Некоторые пользователи попросили добавить функцию удаления Dashicons, так как некоторые разработчики не используют (dashicons.min.css) на фронтенде своих сайтов. Опция отключает иконки только для фронтенда!"
-
-#: admin/pages/class-pages-performance.php:243
-msgid "By default, WordPress loads Font Awesome icons synchronously, that is, your page will not be fully loaded until Font Awesome icons are loaded. This algorithm slows down the loading of your page and leads to errors when checking the site in Google Page Speed. Using this option, your Font Awesome icons will be loaded after your page is fully loaded. This method has a negative — you and visitors of your site will see changes while loading a page, from the placeholders to icons."
-msgstr "По умолчанию WordPress загружает иконки Font Awesome синхронно, то есть, ваша страница не будет полностью загружена, пока не будут загружены иконки Font Awesome. Такой алгоритм работы замедляет загрузку вашей страницы и приводит к появлению ошибок при проверке сайта в Google Page Speed. Используя эту опцию, ваши иконки Font Awesome, будут загружаться после полной загрузки вашей страницы. У этого метода есть и минус — вы и посетители сайта будете видеть изменения в процессе загрузки страницы с «кракозябр» вместо иконок на иконки."
 
 #: admin/pages/class-pages-advanced.php:84
 msgid "Page 404"
@@ -2526,6 +2510,14 @@ msgstr "Вы когда-нибудь видели HTML разметку на с�
 #: admin/pages/class-pages-components.php:94
 msgid "Html minify"
 msgstr "Html сжатие"
+
+#: admin/pages/class-pages-performance.php:253
+msgid "Dashicons is the official icon font of the WordPress admin as of 3.8. Some of you have requested that we add a feature to remove Dashicons. Some themes and developers utilize this (dashicons.min.css) on the front-end of their sites."
+msgstr "Dashicons является официальным шрифтом в панели администратора WordPress от 3,8. Некоторые пользователи попросили добавить функцию удаления Dashicons, так как некоторые разработчики не используют (dashicons.min.css) на фронтенде своих сайтов. Опция отключает иконки только для фронтенда!"
+
+#: admin/pages/class-pages-performance.php:243
+msgid "By default, WordPress loads Font Awesome icons synchronously, that is, your page will not be fully loaded until Font Awesome icons are loaded. This algorithm slows down the loading of your page and leads to errors when checking the site in Google Page Speed. Using this option, your Font Awesome icons will be loaded after your page is fully loaded. This method has a negative — you and visitors of your site will see changes while loading a page, from the placeholders to icons."
+msgstr "По умолчанию WordPress загружает иконки Font Awesome синхронно, то есть, ваша страница не будет полностью загружена, пока не будут загружены иконки Font Awesome. Такой алгоритм работы замедляет загрузку вашей страницы и приводит к появлению ошибок при проверке сайта в Google Page Speed. Используя эту опцию, ваши иконки Font Awesome, будут загружаться после полной загрузки вашей страницы. У этого метода есть и минус — вы и посетители сайта будете видеть изменения в процессе загрузки страницы с «кракозябр» вместо иконок на иконки."
 
 #: components/ga-cache/admin/options.php:134
 msgid "Use <a href=\"%s\">Anonymize IP?</a> (Required by law for some countries)"
@@ -2559,18 +2551,6 @@ msgstr "Установите код отслеживания Google Analytics."
 msgid "ATTENTION! Before using this option, remove the previously installed Google Analytics code inside your theme or plugins associated with this feature!"
 msgstr "ВНИМАНИЕ! Перед использованием этой опции, удалите ранее установленный код Google Analytics в вашей теме или плагины, связанные с этой функцией!"
 
-#: admin/pages/class-pages-performance.php:310
-msgid "Posts or Pages IDs separated by a ,"
-msgstr "ID записей или страниц, разделенные запятой ,"
-
-#: admin/pages/class-pages-performance.php:301
-msgid "By default, the \"Disable Google Maps\" option removes maps inserted with the SCRIPT tag from the page source code. However, you can also cut out all maps inserted via the iframe by enabling this option."
-msgstr "По умолчанию, опция \"Отключить карты Google \" удаляет карты с тегом script из исходного кода страницы. Однако, вы также можете вырезать все карты, вставленные через iframe, включив эту опцию."
-
-#: admin/pages/class-pages-performance.php:234
-msgid "Google Fonts and Maps strongly affect your website loading speed. Use settings below to disable or optimize Google fonts and Maps."
-msgstr "Google шрифты и карты сильно влияют на скорость загрузки вашего сайта. Используйте настройки ниже, чтобы отключить или оптимизировать Google шрифты и карты."
-
 #: components/ga-cache/admin/options.php:64
 msgid "If you enable this option, the plugin will begin to save a local copy of Google Analytics to speed up the loading of your website and improve Google Page Speed."
 msgstr "Если включить эту опцию, плагин начнет сохранять локальную копию Google Analytics, чтобы ускорить загрузку вашего сайта и улучшить показатели Google Page speed. ВНИМАНИЕ! Перед использованием этой опции, удалите ранее установленный код Google Analytics в вашей теме или плагины, связанные с этой функцией!"
@@ -2578,6 +2558,14 @@ msgstr "Если включить эту опцию, плагин начнет �
 #: components/ga-cache/admin/options.php:24
 msgid "To improve Google Page Speed indicators Analytics caching is needed. However, it can also slightly increase your website loading speed, because Analytics js files will load locally. The second case that you might need these settings is the usual Google Analytics connection to your website. You do not need to do this with other plugins or insert the tracking code into your theme."
 msgstr "Кеширование Analytics нужно для улучшения показателей Google Page Speed, но это также может незначительно повысить скорость загрузки вашего сайта, потому что js файлы Analytics будут подгружаться локально. Второй случай, когда вам могут понадобиться эти настройки — обычное подключение Google Analytics к сайту. Вам не нужно делать это с помощью других плагинов или просто вставлять код отслеживания в вашу тему."
+
+#: admin/pages/class-pages-performance.php:310
+msgid "Posts or Pages IDs separated by a ,"
+msgstr "ID записей или страниц, разделенные запятой ,"
+
+#: admin/pages/class-pages-performance.php:301
+msgid "By default, the \"Disable Google Maps\" option removes maps inserted with the SCRIPT tag from the page source code. However, you can also cut out all maps inserted via the iframe by enabling this option."
+msgstr "По умолчанию, опция \"Отключить карты Google \" удаляет карты с тегом script из исходного кода страницы. Однако, вы также можете вырезать все карты, вставленные через iframe, включив эту опцию."
 
 #: admin/pages/class-pages-performance.php:284
 msgid ""
@@ -2595,9 +2583,9 @@ msgstr ""
 "Эта функция останавливает загрузку Open Sans и других шрифтов, используемых WordPress, и связанных с ним тем  (Twenty Twelve, Twenty Thirteen, Twenty Fourteen, Twenty Fifteen, Twenty Sixteen, Twenty Seventeen)  из сервиса Google шрифты.\n"
 "Причинами не использовать Google шрифты могут быть конфиденциальность и безопасность, локальная разработка или отладка, блокировка серверов Google, символы, не поддерживаемые шрифтом, производительность."
 
-#: admin/pages/class-pages-performance.php:263
-msgid "By default, WordPress loads Google fonts synchronously, that is, your page will not be fully loaded until Google Fonts are loaded. This algorithm slows down the loading of your page and leads to errors when checking the site in Google Page Speed. Using this option, your Google Fonts will be loaded after your page is fully loaded. This method has a negative — you and visitors of your site will see how the font changes while loading a page, from the system to the downloadable one."
-msgstr "По умолчанию WordPress загружает шрифты Google синхронно, то есть, ваша страница не будет полностью загружена, пока не будут загружены шрифты Google. Такой алгоритм работы замедляет загрузку вашей страницы и приводит к появлению ошибок при проверке сайта в Google Page Speed. Используя эту опцию, ваши шрифты Google будут загружаться после полной загрузки вашей страницы. У этого метода есть и минус — вы и посетители сайта будете видеть, как меняется шрифт в процессе загрузки страницы с системного на загружаемый."
+#: admin/pages/class-pages-performance.php:234
+msgid "Google Fonts and Maps strongly affect your website loading speed. Use settings below to disable or optimize Google fonts and Maps."
+msgstr "Google шрифты и карты сильно влияют на скорость загрузки вашего сайта. Используйте настройки ниже, чтобы отключить или оптимизировать Google шрифты и карты."
 
 #: admin/pages/class-pages-performance.php:234
 msgid "<strong>Fonts and Maps</strong>."
@@ -2618,6 +2606,10 @@ msgstr "<strong>Базовый настройки</strong>."
 #: admin/pages/class-pages-defence.php:104
 msgid "WordPress itself and many plugins shows their version at the public areas of your site. An attacker received this information may be aware of the vulnerabilities found in the version of the WordPress core or plugins."
 msgstr "Сам WordPress и многие плагины, публикуют свою версию в публичных областях вашего сайта. Получив эту информацию, злоумышленник может знать об уязвимостях обнаруженных в полученной им версии ядра WordPress или плагинов."
+
+#: admin/pages/class-pages-performance.php:263
+msgid "By default, WordPress loads Google fonts synchronously, that is, your page will not be fully loaded until Google Fonts are loaded. This algorithm slows down the loading of your page and leads to errors when checking the site in Google Page Speed. Using this option, your Google Fonts will be loaded after your page is fully loaded. This method has a negative — you and visitors of your site will see how the font changes while loading a page, from the system to the downloadable one."
+msgstr "По умолчанию WordPress загружает шрифты Google синхронно, то есть, ваша страница не будет полностью загружена, пока не будут загружены шрифты Google. Такой алгоритм работы замедляет загрузку вашей страницы и приводит к появлению ошибок при проверке сайта в Google Page Speed. Используя эту опцию, ваши шрифты Google будут загружаться после полной загрузки вашей страницы. У этого метода есть и минус — вы и посетители сайта будете видеть, как меняется шрифт в процессе загрузки страницы с системного на загружаемый."
 
 #: components/disable-admin-notices/libs/factory/templates/pages/class-pages-components.php:176
 #: libs/factory/clearfy/pages/class-pages-components.php:176
@@ -2709,11 +2701,6 @@ msgstr "Если по какой-то причине вы не хотите де
 msgid "We found that you have the plugin %s installed. The functions of this plugin already exist in %s. Please deactivate plugin %s to avoid conflicts between plugins functions."
 msgstr "Мы обнаружили, что у вас установлен плагин %s, функции этого плагина уже есть в %s. Пожалуйста, деактивируйте плагин %s во избежание конфликтов между функциями плагинов."
 
-#. Plugin Name of the plugin
-#: clearfy.php
-msgid "Webcraftic Clearfy – WordPress optimization plugin"
-msgstr "Webcraftic Clearfy - плагин оптимизации для WordPress"
-
 #: components/disable-admin-notices/includes/classes/class-configurate-notices.php:105
 msgid "Restore notice"
 msgstr "Восстановить уведомление"
@@ -2776,13 +2763,6 @@ msgstr "Вы уверены, что вы хотите удалить комме�
 msgid "Comments cleaner"
 msgstr "Очистка комментариев"
 
-#: admin/pages/class-pages-components-license.php:130
-#: components/disable-admin-notices/libs/factory/templates/pages/class-pages-components.php:178
-#: libs/factory/clearfy/pages/class-pages-components.php:178
-#: libs/factory/templates/pages/class-pages-components.php:178
-msgid "These are components of the plugin bundle. When you activate the plugin, all the components turned on by default. If you don’t need some function, you can easily turn it off on this page."
-msgstr "Это компоненты, входящие в загрузочный пакет плагина. При активации плагина все компоненты включены по умолчанию. Если какая-то функция вам не нужна, вы можете легко отключить её на этой странице."
-
 #: admin/pages/class-pages-components.php:171
 msgid "Set of optimization functions for the popular Yoast SEO plugin."
 msgstr "Набор функций для оптимизации популярного плагина Yoast Seo."
@@ -2812,6 +2792,13 @@ msgstr "Выборочно отключает неиспользуемые ск�
 #: admin/pages/class-pages-components.php:188
 msgid "Asset manager"
 msgstr "Скрипты"
+
+#: admin/pages/class-pages-components-license.php:130
+#: components/disable-admin-notices/libs/factory/templates/pages/class-pages-components.php:178
+#: libs/factory/clearfy/pages/class-pages-components.php:178
+#: libs/factory/templates/pages/class-pages-components.php:178
+msgid "These are components of the plugin bundle. When you activate the plugin, all the components turned on by default. If you don’t need some function, you can easily turn it off on this page."
+msgstr "Это компоненты, входящие в загрузочный пакет плагина. При активации плагина все компоненты включены по умолчанию. Если какая-то функция вам не нужна, вы можете легко отключить её на этой странице."
 
 #: admin/pages/class-pages-components.php:144
 msgid "Disable unused widgets such as tag cloud, links, calendar etc."
@@ -2849,32 +2836,32 @@ msgstr ""
 "\n"
 "Если у вас несколько пользователей, это означает, что те, кто не являются админами, не должны видеть уведомления об обновлениях."
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:471
+#: components/updates-manager/admin/pages/class-page-plugins.php:477
 #: components/updates-manager/admin/pages/class-page-themes.php:434
 msgid "Select"
 msgstr "Выбор"
 
 #: admin/pages/setup/steps/class-step-plugins.php:61
-#: components/updates-manager/admin/pages/class-page-plugins.php:395
+#: components/updates-manager/admin/pages/class-page-plugins.php:401
 msgid "Plugin"
 msgstr "Плагин"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:386
+#: components/updates-manager/admin/pages/class-page-plugins.php:392
 #: components/updates-manager/admin/pages/class-page-themes.php:367
 msgid "Apply"
 msgstr "Применить"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:379
+#: components/updates-manager/admin/pages/class-page-plugins.php:385
 #: components/updates-manager/admin/pages/class-page-themes.php:362
 msgid "Enable auto-updates"
 msgstr "Включить авто-обновления"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:378
+#: components/updates-manager/admin/pages/class-page-plugins.php:384
 #: components/updates-manager/admin/pages/class-page-themes.php:361
 msgid "Enable updates"
 msgstr "Включить обновления"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:376
+#: components/updates-manager/admin/pages/class-page-plugins.php:382
 #: components/updates-manager/admin/pages/class-page-themes.php:359
 msgid "Bulk actions"
 msgstr "Массовые действия"
@@ -2887,7 +2874,7 @@ msgstr "Чтобы индивидуально настроить автомат�
 msgid "- To disable updates individually choose the “Manual or automatic plugin updates” option then save settings and comeback to this page."
 msgstr "Чтобы индивидуально отключить обновления, выберите опцию “Ручные или автоматические обновления плагинов”, сохраните настройки и вернитесь на эту страницу."
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:360
+#: components/updates-manager/admin/pages/class-page-plugins.php:366
 msgid "This page you can individually disable plugin updates and auto updates."
 msgstr "На этой странице вы можете индивидуально отключить обновления и автообновления плагинов."
 
@@ -3155,15 +3142,15 @@ msgstr "Включить"
 msgid "Disable Yoast Structured Data"
 msgstr "Отключить структурирование данных"
 
-#: admin/pages/class-pages-seo.php:193
-#: admin/pages/setup/steps/class-step-setting-seo-optimize.php:117
-msgid "If you’re not familiar with Search Action it’s the mark-up that helps search engines add a shiny Sitelinks Search Box below your search engine results. For the majority of webmasters the extra search box is an absolutely fantastic feature but for many it’s not required or wanted, especially if a site only has a few pages or if the site uses a customised search platform that only searches blog posts and not pages."
-msgstr "Эта функция позволяет поисковым системам добавлять дополнительные ссылки и поле поиска в поисковый блок (сниппет) в поисковой выдаче. Для многих вебмастеров — это просто находка, но в то же время, многим эта функция не нужна. Особенно, если на сайте всего несколько страниц или есть собственный поиск, который ищет только записи блога, но не страницы."
-
 #: admin/includes/options.php:124 admin/pages/class-pages-seo.php:191
 #: admin/pages/setup/steps/class-step-setting-seo-optimize.php:115
 msgid "Disable JSON-LD sitelinks searchbox"
 msgstr "Отключить ссылки JSON-LD"
+
+#: admin/pages/class-pages-seo.php:193
+#: admin/pages/setup/steps/class-step-setting-seo-optimize.php:117
+msgid "If you’re not familiar with Search Action it’s the mark-up that helps search engines add a shiny Sitelinks Search Box below your search engine results. For the majority of webmasters the extra search box is an absolutely fantastic feature but for many it’s not required or wanted, especially if a site only has a few pages or if the site uses a customised search platform that only searches blog posts and not pages."
+msgstr "Эта функция позволяет поисковым системам добавлять дополнительные ссылки и поле поиска в поисковый блок (сниппет) в поисковой выдаче. Для многих вебмастеров — это просто находка, но в то же время, многим эта функция не нужна. Особенно, если на сайте всего несколько страниц или есть собственный поиск, который ищет только записи блога, но не страницы."
 
 #: components/assets-manager/includes/classes/class-assets-manager-global.php:1246
 #: components/assets-manager/includes/classes/class-assets-manager-global.php:1338
@@ -3337,13 +3324,13 @@ msgstr "Выберите типы записей, для которых комм
 msgid "Everywhere - Warning: This option is global and will affect your entire site. Use it only if you want to disable comments everywhere. A complete description of what this option does is available here"
 msgstr "Повсюду - предупреждение: этот параметр является глобальным и повлияет на весь ваш сайт. Используйте его только в том случае, если вы хотите отключить комментарии повсюду. "
 
-#: components/comments-plus/admin/pages/class-page-comments.php:136
-msgid "On certain post types - Disabling comments will also disable trackbacks and pingbacks. All comment-related fields will also be hidden from the edit/quick-edit screens of the affected posts. These settings cannot be overridden for individual posts."
-msgstr "В некоторых типах сообщений - отключение комментариев также отключает трекбэки и pingback. Все поля, связанные с комментариями, также будут скрыты от экранов редактирования / быстрого редактирования затронутых сообщений. Эти настройки нельзя переопределять для отдельных сообщений."
-
 #: components/comments-plus/admin/pages/class-page-comments.php:132
 msgid "You can delete all comments for the selected post types. Select the post types below and save the settings. After that, click the link (<a href=\"%s\">delete all comments for the selected post types in database</a>)."
 msgstr "Вы можете удалить все комментарии для выбранных типов записей. Выберите типы записей ниже и сохраните настройки. После этого нажмите ссылку ( <a href=\"%s\">удалите все комментарии для выбранных типов записей в базе данных</a> )."
+
+#: components/comments-plus/admin/pages/class-page-comments.php:136
+msgid "On certain post types - Disabling comments will also disable trackbacks and pingbacks. All comment-related fields will also be hidden from the edit/quick-edit screens of the affected posts. These settings cannot be overridden for individual posts."
+msgstr "В некоторых типах сообщений - отключение комментариев также отключает трекбэки и pingback. Все поля, связанные с комментариями, также будут скрыты от экранов редактирования / быстрого редактирования затронутых сообщений. Эти настройки нельзя переопределять для отдельных сообщений."
 
 #: components/comments-plus/admin/pages/class-page-comments.php:131
 msgid "On certain post types"
@@ -3423,6 +3410,23 @@ msgstr "Эта функция удалит все html-комментарии в
 msgid "Only allow when editing Posts/Pages"
 msgstr "Когда редактируете записи/страницы"
 
+#: admin/pages/class-pages-performance.php:376
+#: components/comments-plus/admin/pages/class-page-comments.php:126
+msgid "Everywhere"
+msgstr "Повсюду"
+
+#: admin/pages/class-pages-performance.php:375
+msgid "Default"
+msgstr "По умолчанию"
+
+#: admin/pages/class-pages-performance.php:366
+msgid "Heartbeat"
+msgstr "Пульсация"
+
+#: admin/pages/class-pages-advanced.php:180
+msgid "Disables automatic saving of drafts."
+msgstr "Отключает автоматическое сохранение черновиков."
+
 #: admin/pages/class-pages-performance.php:405
 #: admin/pages/class-pages-performance.php:406
 #: admin/pages/class-pages-performance.php:407
@@ -3443,26 +3447,9 @@ msgstr "Когда редактируете записи/страницы"
 msgid "seconds"
 msgstr "секунды"
 
-#: admin/pages/class-pages-performance.php:376
-#: components/comments-plus/admin/pages/class-page-comments.php:126
-msgid "Everywhere"
-msgstr "Повсюду"
-
-#: admin/pages/class-pages-performance.php:375
-msgid "Default"
-msgstr "По умолчанию"
-
 #: admin/pages/class-pages-performance.php:366
 msgid "The WordPress Heartbeat API uses /wp-admin/admin-ajax.php to run AJAX calls from the web-browser. While this is great and all it can also cause high CPU usage and crazy amounts of PHP calls. For example, if you leave your dashboard open it will keep sending POST requests to this file on a regular interval, every 15 seconds. Here is an example below of it happening."
 msgstr "API WordPress использует пульсацию в /wp-admin/admin-ajax.php для запуска вызовов AJAX из веб-браузера. Хотя это очень полезно, но все же это может также вызвать высокую загрузку процессора и большое количество обращений к серверу. Например, если вы оставите свою панель управления открытой, она будет регулярно отправлять POST-запросы в этот файл через каждые 15 секунд. Ниже приведен пример ниже."
-
-#: admin/pages/class-pages-performance.php:366
-msgid "Heartbeat"
-msgstr "Пульсация"
-
-#: admin/pages/class-pages-advanced.php:180
-msgid "Disables automatic saving of drafts."
-msgstr "Отключает автоматическое сохранение черновиков."
 
 #: admin/pages/class-pages-advanced.php:180
 msgid "WordPress by default automatically saves a draft every 60 seconds (1 minute). There are reasons why you might want to change this."
@@ -3663,10 +3650,10 @@ msgid "The list is empty."
 msgstr "Список пуст."
 
 #: components/disable-admin-notices/libs/factory/forms/controls/checkbox.php:136
-#: components/updates-manager/admin/pages/class-page-plugins.php:499
-#: components/updates-manager/admin/pages/class-page-plugins.php:516
-#: components/updates-manager/admin/pages/class-page-plugins.php:532
-#: components/updates-manager/admin/pages/class-page-plugins.php:548
+#: components/updates-manager/admin/pages/class-page-plugins.php:505
+#: components/updates-manager/admin/pages/class-page-plugins.php:522
+#: components/updates-manager/admin/pages/class-page-plugins.php:538
+#: components/updates-manager/admin/pages/class-page-plugins.php:554
 #: components/updates-manager/admin/pages/class-page-themes.php:458
 #: components/updates-manager/admin/pages/class-page-themes.php:477
 #: components/updates-manager/admin/pages/class-page-themes.php:496
@@ -3675,10 +3662,10 @@ msgid "Off"
 msgstr "Выкл"
 
 #: components/disable-admin-notices/libs/factory/forms/controls/checkbox.php:133
-#: components/updates-manager/admin/pages/class-page-plugins.php:498
-#: components/updates-manager/admin/pages/class-page-plugins.php:515
-#: components/updates-manager/admin/pages/class-page-plugins.php:531
-#: components/updates-manager/admin/pages/class-page-plugins.php:547
+#: components/updates-manager/admin/pages/class-page-plugins.php:504
+#: components/updates-manager/admin/pages/class-page-plugins.php:521
+#: components/updates-manager/admin/pages/class-page-plugins.php:537
+#: components/updates-manager/admin/pages/class-page-plugins.php:553
 #: components/updates-manager/admin/pages/class-page-themes.php:457
 #: components/updates-manager/admin/pages/class-page-themes.php:476
 #: components/updates-manager/admin/pages/class-page-themes.php:495
@@ -3746,8 +3733,8 @@ msgstr "Обновления тем"
 msgid "You can disable all plugin updates or choose manual or automatic update mode."
 msgstr "Вы можете отключить все обновления плагинов или выбрать режим ручного или автоматического обновления."
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:377
-#: components/updates-manager/admin/pages/class-page-plugins.php:397
+#: components/updates-manager/admin/pages/class-page-plugins.php:383
+#: components/updates-manager/admin/pages/class-page-plugins.php:403
 #: components/updates-manager/admin/pages/class-page-themes.php:360
 #: components/updates-manager/admin/pages/class-page-themes.php:378
 #: components/updates-manager/admin/pages/class-page-updates.php:124
@@ -3925,7 +3912,7 @@ msgstr "Вы действительно хотите включить эти н�
 msgid "Reset all settings"
 msgstr "Сбросить все настройки"
 
-#: components/updates-manager/admin/pages/class-page-plugins.php:380
+#: components/updates-manager/admin/pages/class-page-plugins.php:386
 #: components/updates-manager/admin/pages/class-page-themes.php:363
 msgid "Disable auto-updates"
 msgstr "Отключить авто-обновления"
@@ -3971,6 +3958,10 @@ msgstr "WordPress добавляет %s к ссылке «Ответ» в ком
 msgid "Removes the pagination from the post and puts a redirect. Example: %s"
 msgstr "Удаление постраничную навигацию из записи и устанавливет перенаправление. Пример: %s"
 
+#: admin/pages/class-pages-seo-double-pages.php:123
+msgid "In WordPress, any post can be divided into parts (pages), each part will have its own address. But this functionality is rarely used, but it can create trouble for you. For example, you can add a number to the address of any entry of your blog, %s - the post itself will open, which will be a duplicate. You can substitute any number."
+msgstr "В WordPress любое содержание можно разделить на части (страницы), каждая часть будет иметь свой собственный адрес. Эта функциональность используется редко, но это может создать проблемы для вас. Например вы можете добавить номер в адрес любой записи вашего блога, %s - откроет текущую страницу, которая будет дублироваться."
+
 #: admin/pages/class-pages-seo-double-pages.php:113
 #: admin/pages/setup/steps/class-step-setting-seo-optimize.php:69
 #: admin/pages/setup/steps/class-step-setting-seo-optimize.php:84
@@ -3982,10 +3973,6 @@ msgstr "Удаляет страницы вложений и ставит ред�
 #: admin/pages/setup/steps/class-step-setting-seo-optimize.php:170
 msgid "Every of the pictures has its own page on the site. Such pages are successfully indexed and create duplicates. The site can have thousands of same-type attachment pages."
 msgstr "Каждая загруженная картинка имеет свою страничку на сайте, состоящую только из одной картинки. Такие страницы успешно индексируются и создают дубли. На сайте могут быть тысячи однотипных страниц вложений."
-
-#: admin/pages/class-pages-seo-double-pages.php:123
-msgid "In WordPress, any post can be divided into parts (pages), each part will have its own address. But this functionality is rarely used, but it can create trouble for you. For example, you can add a number to the address of any entry of your blog, %s - the post itself will open, which will be a duplicate. You can substitute any number."
-msgstr "В WordPress любое содержание можно разделить на части (страницы), каждая часть будет иметь свой собственный адрес. Эта функциональность используется редко, но это может создать проблемы для вас. Например вы можете добавить номер в адрес любой записи вашего блога, %s - откроет текущую страницу, которая будет дублироваться."
 
 #: admin/pages/class-pages-seo-double-pages.php:103
 msgid "Removes all pages with the tag archives and puts a redirect."
@@ -4088,10 +4075,19 @@ msgstr "Эта ссылка используется клиентами блог
 msgid "Removes WordPress Embed JavaScript file (wp-embed.min.js)"
 msgstr "Удаляет JavaScript код отвечающий за встраиваемые объекты (wp-embed.min.js)"
 
+#: admin/pages/class-pages-performance.php:136
+msgid "Embeds were released with WordPress 4.4. This is basically the magic that auto converts your YouTube videos, Tweets, and URLs into pretty previews while you are editing. However, this actually loads a JavaScript file (wp-embed.min.js) on every page of your website. If you don’t care about the auto converting preview (which we don’t), you can disable this across your site."
+msgstr "Встраиваемые объекты были добавлены в WordPress 4.4. Эта функция автоматически преобразуют YouTube, Tweets, и URL-адреса в объекты для удобного просмотра (плеер, картинки и т.д.). Для того, чтобы объекты автоматически преобразовывались на вашем сайте, на каждой странице подключается код JavaScript (wp-embed.min.js). Если вы не используете функции автоматического преобразования встраиваемых объектов, то можете отключить эту функцию."
+
 #: admin/pages/class-pages-performance.php:116
 #: admin/pages/setup/steps/class-step-setting-speed-optimize.php:188
 msgid "Removes WordPress Emojis JavaScript file (wp-emoji-release.min.js)."
 msgstr "Удаляет код Emojis из исходного кода страницы."
+
+#: admin/pages/class-pages-performance.php:116
+#: admin/pages/setup/steps/class-step-setting-speed-optimize.php:188
+msgid "Emojis are fun and all, but if you are aren’t using them they actually load a JavaScript file (wp-emoji-release.min.js) on every page of your website. For a lot of businesses, this is not needed and simply adds load time to your site. So we recommend disabling this."
+msgstr "Emojis это смайлы (эмоции), если вы не используете их на своем сайте, в исходном коде страницы будет загружаться JavaScript  файл (wp-emoji-release.min.js), на каждой странице вашего веб-сайта. Для многих сайтов это не требуется и просто увеличивает время загрузки страницы. Поэтому мы рекомендуем отключить это."
 
 #: admin/pages/class-pages-defence.php:121 admin/pages/class-pages-seo.php:79
 #: admin/pages/class-pages-seo.php:118 admin/pages/class-pages-seo.php:132
@@ -4110,26 +4106,9 @@ msgstr "Удаляет ссылку на RSS-канал из раздела %s, 
 msgid "By default, WordPress generates all types of different RSS feeds for your site. While RSS feeds can be useful if you are running a blog, businesses might not always utilize these. Not every site out there has a blog."
 msgstr "По умолчанию WordPress генерирует различные виды RSS-каналов для вашего сайта. Иногда RSS-каналы могут быть полезны, если вы используете блог например, но если у вас обычный одностаничник, то RSS для вас будет бесполезен. "
 
-#: admin/pages/class-pages-performance.php:136
-msgid "Embeds were released with WordPress 4.4. This is basically the magic that auto converts your YouTube videos, Tweets, and URLs into pretty previews while you are editing. However, this actually loads a JavaScript file (wp-embed.min.js) on every page of your website. If you don’t care about the auto converting preview (which we don’t), you can disable this across your site."
-msgstr "Встраиваемые объекты были добавлены в WordPress 4.4. Эта функция автоматически преобразуют YouTube, Tweets, и URL-адреса в объекты для удобного просмотра (плеер, картинки и т.д.). Для того, чтобы объекты автоматически преобразовывались на вашем сайте, на каждой странице подключается код JavaScript (wp-embed.min.js). Если вы не используете функции автоматического преобразования встраиваемых объектов, то можете отключить эту функцию."
-
-#: admin/pages/class-pages-performance.php:116
-#: admin/pages/setup/steps/class-step-setting-speed-optimize.php:188
-msgid "Emojis are fun and all, but if you are aren’t using them they actually load a JavaScript file (wp-emoji-release.min.js) on every page of your website. For a lot of businesses, this is not needed and simply adds load time to your site. So we recommend disabling this."
-msgstr "Emojis это смайлы (эмоции), если вы не используете их на своем сайте, в исходном коде страницы будет загружаться JavaScript  файл (wp-emoji-release.min.js), на каждой странице вашего веб-сайта. Для многих сайтов это не требуется и просто увеличивает время загрузки страницы. Поэтому мы рекомендуем отключить это."
-
 #: admin/pages/class-pages-performance.php:70
 msgid "Warning! In the wp-config.php file, a constant WP_POST_REVISIONS is found, it determines the number of revisions. Delete it so you can change this value through the admin panel."
 msgstr "Предупреждение! В файле wp-config.php найдена константа WP_POST_REVISIONS, она определяет количество ревизий. Удалите ее, чтобы вы могли изменить это значение через панель администратора."
-
-#: admin/pages/class-pages-advanced.php:158
-msgid ""
-"WordPress automatically saves revisions when you are working on posts and pages. These can begin to add up pretty quick. By default, there is no limit in place. We have seen posts with over 1,000 revisions. Multiply this by 50 pages and suddenly you have over 50,000 revisions sitting in your database. The problem with this is that you will most likely never use them and they can start slowing down your database as well as using disk space.\n"
-"So we recommend either disabling or limiting your revisions. "
-msgstr ""
-"WordPress автоматически сохраняет изменения, когда вы работаете над сообщениями и страницами. Они могут начать складываться довольно быстро. По умолчанию, ограничений нет. Мы видели сообщения с более чем 1000 версиями. Умножьте это на 50 страниц, и у вас будет более 50 000 исправлений, сидящих в вашей базе данных. Проблема заключается в том, что вы, скорее всего, никогда не будете их использовать, и они могут начать замедлять работу вашей базы данных, а также использовать дисковое пространство.\n"
-"Поэтому мы рекомендуем либо отключать, либо ограничивать ваши изменения."
 
 #: admin/pages/class-pages-advanced.php:146
 #: admin/pages/class-pages-advanced.php:147
@@ -4143,6 +4122,14 @@ msgstr ""
 #: admin/pages/class-pages-advanced.php:155
 msgid "revisions"
 msgstr "редакции"
+
+#: admin/pages/class-pages-advanced.php:158
+msgid ""
+"WordPress automatically saves revisions when you are working on posts and pages. These can begin to add up pretty quick. By default, there is no limit in place. We have seen posts with over 1,000 revisions. Multiply this by 50 pages and suddenly you have over 50,000 revisions sitting in your database. The problem with this is that you will most likely never use them and they can start slowing down your database as well as using disk space.\n"
+"So we recommend either disabling or limiting your revisions. "
+msgstr ""
+"WordPress автоматически сохраняет изменения, когда вы работаете над сообщениями и страницами. Они могут начать складываться довольно быстро. По умолчанию, ограничений нет. Мы видели сообщения с более чем 1000 версиями. Умножьте это на 50 страниц, и у вас будет более 50 000 исправлений, сидящих в вашей базе данных. Проблема заключается в том, что вы, скорее всего, никогда не будете их использовать, и они могут начать замедлять работу вашей базы данных, а также использовать дисковое пространство.\n"
+"Поэтому мы рекомендуем либо отключать, либо ограничивать ваши изменения."
 
 #: components/comments-plus/admin/pages/class-page-comments.php:199
 msgid "Works with the standard comment form, if the form is manually written in your theme-it probably will not work!"
@@ -4431,6 +4418,12 @@ msgstr "У вас недостаточно прав, для редактиров
 msgid "Absolutely safe setting, We recommend to use."
 msgstr "Абсолютно безопасная настройка, рекомендуем использовать."
 
+#: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:370
+#: libs/factory/clearfy/pages/class-pages.php:369
+#: libs/factory/templates/pages/templates/impressive/class-pages.php:370
+msgid "When set this option, you must be careful. Plugins and themes may depend on this function. You must be sure that you can disable this feature for the site."
+msgstr "При включении этой настройки, вы должны быть осторожны. Некоторые плагины и темы могут зависеть от этой функции. Вы должны быть уверены, что эту функцию можно отключить для сайта."
+
 #: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:363
 #: libs/factory/clearfy/pages/class-pages.php:362
 #: libs/factory/templates/pages/templates/impressive/class-pages.php:363
@@ -4451,12 +4444,6 @@ msgstr "Дополнительно"
 #: components/assets-manager/includes/classes/class-assets-manager-global.php:1390
 msgid "Widgets"
 msgstr "Виджеты"
-
-#: components/disable-admin-notices/libs/factory/templates/pages/templates/impressive/class-pages.php:370
-#: libs/factory/clearfy/pages/class-pages.php:369
-#: libs/factory/templates/pages/templates/impressive/class-pages.php:370
-msgid "When set this option, you must be careful. Plugins and themes may depend on this function. You must be sure that you can disable this feature for the site."
-msgstr "При включении этой настройки, вы должны быть осторожны. Некоторые плагины и темы могут зависеть от этой функции. Вы должны быть уверены, что эту функцию можно отключить для сайта."
 
 #: admin/pages/class-pages-defence.php:35
 msgid "Defence"
@@ -4504,3 +4491,7 @@ msgstr "Неопределенный режим."
 #: libs/factory/core/ajax/install-addons.php:110
 msgid "You don't have enough capability to edit this information."
 msgstr "У вас недостаточно возможностей для редактирования этой информации."
+
+#: admin/pages/setup/steps/class-step-congratulation.php:172
+msgid "Go Pro"
+msgstr "Go Pro"

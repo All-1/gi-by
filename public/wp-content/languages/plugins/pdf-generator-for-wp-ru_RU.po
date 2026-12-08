@@ -1,0 +1,2527 @@
+# Translation of Plugins - PDF Generator for WordPress - Stable (latest release) in Russian
+# This file is distributed under the same license as the Plugins - PDF Generator for WordPress - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-07-07 19:44:38+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: ru\n"
+"Project-Id-Version: Plugins - PDF Generator for WordPress - Stable (latest release)\n"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:192
+msgid "Budget"
+msgstr "Бюджет"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:142
+msgid "Done"
+msgstr "Готово"
+
+#: includes/pdf-generator-for-wp-global-functions.php:742
+#: public/templates/pdf-generator-for-wp-public-icon-action-template.php:79
+msgid "Download PDF"
+msgstr "Скачать PDF"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:160
+msgid "First Name"
+msgstr "Имя"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:181
+msgid "+1 000 000 0000"
+msgstr "+1 000 000 0000"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:185
+msgid "What services do you need help with?"
+msgstr "В каких услугах Вам нужна помощь?"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:172
+msgid "Work Email"
+msgstr "Рабочий адрес эл. почты"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:383
+msgid "Please enter a valid email address."
+msgstr "Пожалуйста, введите корректный адрес email."
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:127
+msgid "Sending..."
+msgstr "Отправка ..."
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:299
+msgid "SEO services"
+msgstr "Услуги по оптимизации сайта (SEO)"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:301
+msgid "Speed Optimization"
+msgstr "Оптимизация скорости"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:126
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:129
+msgid "Submit Request"
+msgstr "Отправить запрос"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:138
+msgid "Thank You"
+msgstr "Спасибо"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:162
+msgid "John"
+msgstr "Джон"
+
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:166
+msgid "Last Name"
+msgstr "Фамилия"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-share-helper.php:75
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#. translators: %s: Invoice ID.
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-share-helper.php:37
+msgid "Invoice %s"
+msgstr "Счёт %s"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3903
+msgid "Clear"
+msgstr "Очистить"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3864
+msgid "Content Source"
+msgstr "Источник содержимого"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3938
+msgid "Cover Image"
+msgstr "Изображение обложки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3886
+msgid "Images"
+msgstr "Изображения"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3914
+msgid "Width"
+msgstr "Ширина"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3869
+msgid "PDF"
+msgstr "PDF"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3948
+msgid "Select Cover Image"
+msgstr "Выбрать изображение на обложке"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3853
+msgid "Shortcode: "
+msgstr "Шорткод: "
+
+#: admin/class-pdf-generator-for-wp-admin.php:4006
+msgid "Start Page"
+msgstr "Стартовая страница"
+
+#: admin/class-pdf-generator-for-wp-admin.php:417
+msgid "Visit Here"
+msgstr "Посетите здесь"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3948
+msgid "Change Cover Image"
+msgstr "Изменить изображение обложки"
+
+#: pdf-generator-for-wp.php:1045
+msgid "Flipbook"
+msgstr "Flipbook"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3851
+msgid "Layout"
+msgstr "Макет"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3880
+#: admin/class-pdf-generator-for-wp-admin.php:3952
+#: admin/class-pdf-generator-for-wp-admin.php:3971
+msgid "Remove"
+msgstr "Удалить"
+
+#: Elementor/class-elementor-widget-wps-single-image.php:92
+#: Elementor/class-elementor-widget-wps-single-image.php:102
+msgid "50"
+msgstr "50"
+
+#: admin/partials/pdf-generator-for-wp-builder.php:92
+#: Elementor/class-elementor-widget-wps-rss-feed.php:104
+msgid "Background Color"
+msgstr "Цвет фона"
+
+#: Elementor/class-elementor-widget-wps-rss-feed.php:122
+msgid "Border Color"
+msgstr "Цвет границы блока"
+
+#: Elementor/class-elementor-widget-wps-pdf-shortcode.php:73
+msgid "Enter Shortcode"
+msgstr "Вставьте шорткод"
+
+#: Elementor/class-elementor-widget-wps-ai-chatbot.php:92
+msgid "Header Color"
+msgstr "Цвет заголовка"
+
+#: Elementor/class-elementor-widget-wps-ai-chatbot.php:101
+#: Elementor/class-elementor-widget-wps-rss-feed.php:86
+msgid "Header Title"
+msgstr "Заголовок в шапке"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3920
+#: Elementor/class-elementor-widget-wps-ai-chatbot.php:83
+msgid "Height"
+msgstr "Рост"
+
+#: Elementor/class-elementor-widget-wps-single-image.php:100
+msgid "Height (px)"
+msgstr "Высота (px)"
+
+#: Elementor/class-elementor-widget-wps-calendly.php:75
+msgid "https://calendly.com/your-link"
+msgstr "https://calendly.com/your-link"
+
+#: Elementor/Elementor/class-elementor-widget-wps-x.php:82
+msgid "https://twitter.com/user/status/123456789"
+msgstr "https://twitter.com/user/status/123456789"
+
+#: Elementor/class-elementor-widget-wps-rss-feed.php:79
+msgid "https://widget.rss.app/v1/list.html?widget=xxxx"
+msgstr "https://widget.rss.app/v1/list.html?widget=xxxx"
+
+#: Elementor/class-elementor-widget-wps-canva.php:75
+msgid "https://www.canva.com/design/your-design-id/watch"
+msgstr "https://www.canva.com/design/your-design-id/watch"
+
+#: Elementor/class-elementor-widget-wps-loom.php:64
+msgid "https://www.loom.com/share/your-video-id"
+msgstr "https://www.loom.com/share/your-video-id"
+
+#: Elementor/class-elementor-widget-wps-ai-chatbot.php:76
+msgid "https://your-chatbot.com"
+msgstr "https://your-chatbot.com"
+
+#: Elementor/class-elementor-widget-wps-single-image.php:90
+msgid "Width (px)"
+msgstr "Ширина (px)"
+
+#: Elementor/class-elementor-widget-wps-twitch.php:132
+msgid "Yes"
+msgstr "Да"
+
+#: Elementor/class-elementor-widget-wps-canva.php:101
+msgid "Need help?"
+msgstr "Нужна помощь?"
+
+#: Elementor/class-elementor-widget-wps-twitch.php:133
+msgid "No"
+msgstr "Нет"
+
+#: Elementor/class-elementor-widget-wps-tracking-info.php:80
+msgid "Order ID"
+msgstr "ID покупки"
+
+#: pdf-generator-for-wp.php:592
+msgid "Order ID:"
+msgstr "ID заказа:"
+
+#: pdf-generator-for-wp.php:593
+msgid "Order Status:"
+msgstr "Статус заказа:"
+
+#: Elementor/class-elementor-widget-wps-pdf-embed.php:62
+msgid "PDF File"
+msgstr "Файл PDF"
+
+#: Elementor/Elementor/class-elementor-widget-wps-x.php:80
+msgid "Post URL"
+msgstr "URL записи"
+
+#: Elementor/class-elementor-widget-wps-strava.php:72
+msgid "Strava Settings"
+msgstr "Настройки Strava"
+
+#: Elementor/class-elementor-widget-wps-rss-feed.php:113
+msgid "Text Color"
+msgstr "Цвет Текста"
+
+#: Elementor/class-elementor-widget-wps-linkedin.php:55
+msgid "LinkedIn Settings"
+msgstr "Настройки LinkedIn"
+
+#: Elementor/class-elementor-widget-wps-strava.php:82
+msgid "e.g. 123456789"
+msgstr "напр.: 123456789"
+
+#: Elementor/class-elementor-widget-wps-loom.php:55
+#: Elementor/Elementor/class-elementor-widget-wps-x.php:73
+msgid "Embed Settings"
+msgstr "Настройки встраивания"
+
+#: Elementor/class-elementor-widget-wps-tracking-info.php:82
+msgid "Enter Order ID"
+msgstr "Введите ID заказа"
+
+#: pdf-generator-for-wp.php:596
+msgid "Estimated Delivery:"
+msgstr "Примерная доставка:"
+
+#: Elementor/class-elementor-widget-wps-rss-feed.php:70
+msgid "Feed Settings"
+msgstr "Настройки фида"
+
+#: Elementor/class-elementor-widget-wps-single-image.php:80
+msgid "Image ID"
+msgstr "ID изображения"
+
+#: Elementor/class-elementor-widget-wps-single-image.php:72
+msgid "Image Settings"
+msgstr "Настройки изображения"
+
+#: Elementor/class-elementor-widget-wps-pdf-shortcode.php:65
+msgid "PDF Shortcode"
+msgstr "Шорткод PDF"
+
+#: admin/partials/pdf-generator-for-wp-shortcode.php:20
+msgid "Available Shortcodes"
+msgstr "Доступные шорткоды"
+
+#: admin/partials/pdf-generator-for-wp-shortcode.php:25
+msgid "Shortcode"
+msgstr "Быстрый код"
+
+#: includes/class-pdf-generator-for-wp.php:489
+msgid "Shortcodes"
+msgstr "Шорткод"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:358
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:300
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:382
+msgid "Discount"
+msgstr "Скидка"
+
+#: admin/partials/pdf-generator-for-wp-footer.php:21
+#: admin/partials/pdf-generator-for-wp-pdf-setting.php:21
+msgid "Nonce Not verified"
+msgstr "Одноразовый номер Не подтвержден"
+
+#: admin/class-pdf-generator-for-wp-admin.php:883
+msgid "Enable Print Option"
+msgstr "Включить опцию печати"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2132
+msgid "Select Post Type"
+msgstr "Выбрать тип записи"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1226
+msgid "Enter header logo width size in (px) . "
+msgstr "Введите размер ширины логотипа заголовка в (пикселях). "
+
+#: admin/class-pdf-generator-for-wp-admin.php:1224
+msgid "Logo Size"
+msgstr "Размер логотипа"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3503
+msgid "Custom page size"
+msgstr "Пользовательский размер страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:482
+msgid "Display Current Date"
+msgstr "Отобразить текущую дату"
+
+#: admin/class-pdf-generator-for-wp-admin.php:515
+msgid "Date Format"
+msgstr "Формат даты"
+
+#: includes/class-pdf-generator-for-wp.php:476
+msgid "Invoice page settings"
+msgstr "Настройки страницы счета"
+
+#: includes/class-pdf-generator-for-wp.php:466
+msgid "PDF Logs"
+msgstr "PDF-журналы"
+
+#: includes/class-pdf-generator-for-wp.php:461
+msgid "Layout Settings"
+msgstr "Настройки макета"
+
+#: includes/class-pdf-generator-for-wp.php:456
+msgid "Taxonomy Settings"
+msgstr "Настройки таксономии"
+
+#: admin/partials/pdf-generator-for-wp-layout-table.php:37
+msgid "Activated"
+msgstr "Активировано"
+
+#. translators: %s: template number
+#: admin/partials/pdf-generator-for-wp-layout-table.php:31
+msgid "Template %s"
+msgstr "Шаблон %s"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3482
+msgid "phone no."
+msgstr "номер телефона."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3481
+msgid "Add Phone at the cover page bottom."
+msgstr "Добавьте телефон внизу титульной страницы."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3475
+msgid "Company Phone No."
+msgstr "Телефон компании."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3472
+msgid "url"
+msgstr "url"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3471
+msgid "Add URL at the cover page bottom."
+msgstr "Добавьте URL-адрес внизу титульной страницы."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3465
+msgid "Company URL"
+msgstr "URL компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3461
+msgid "Add address at the cover page bottom."
+msgstr "Добавьте адрес внизу титульной страницы."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3455
+msgid "Company Address"
+msgstr "Адрес компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3451
+msgid "Add email at the cover page bottom."
+msgstr "Добавьте адрес электронной почты внизу титульной страницы."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3445
+msgid "Company Email"
+msgstr "Email компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3442
+msgid "company tagline"
+msgstr "cлоган компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3441
+msgid "Add company tagline at the cover page."
+msgstr "Добавьте слоган компании на титульную страницу."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3435
+msgid "Company Tagline"
+msgstr "Слоган компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3409
+msgid "Cover Page Image"
+msgstr "Изображение титульной страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3402
+#: admin/class-pdf-generator-for-wp-admin.php:3403
+msgid "Remove logo"
+msgstr "Убрать логотип"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3240
+#: admin/partials/pdf-generator-for-wp-builder.php:104
+msgid "Color"
+msgstr "Цвет"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3235
+msgid "disclaimer"
+msgstr "отказ от ответственности"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3231
+msgid "Please enter desclaimer of your choice"
+msgstr "Пожалуйста, введите отказ от ответственности по вашему выбору"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3229
+msgid "Disclaimer"
+msgstr "Отказ от ответственности"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3210
+msgid "Month"
+msgstr "Месяц"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3203
+msgid "Please choose the invoice number to renew date"
+msgstr "Пожалуйста, выберите номер счета для продления даты"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3196
+msgid "suffix"
+msgstr "суффикс"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3190
+msgid "Suffix"
+msgstr "Суффикс"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3185
+msgid "digit"
+msgstr "цифра"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3179
+msgid "Digit"
+msgstr "Цифра"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3170
+#: admin/class-pdf-generator-for-wp-admin.php:3176
+msgid "Prefix"
+msgstr "Префикс"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3167
+msgid "This combination will be used as the invoice ID : prefix + number of digits + suffix."
+msgstr "Эта комбинация будет использоваться в качестве идентификатора счета: префикс + количество цифр + суффикс."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3150
+msgid "phone"
+msgstr "телефон"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3144
+msgid "Phone"
+msgstr "Тел."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3076
+msgid "July"
+msgstr "Июль"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3075
+msgid "June"
+msgstr "Июнь"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3074
+msgid "May"
+msgstr "Май"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3073
+msgid "April"
+msgstr "Апрель"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3072
+msgid "March"
+msgstr "Март"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3071
+msgid "February"
+msgstr "Февраль"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3070
+msgid "January"
+msgstr "Январь"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3042
+msgid "Download"
+msgstr "Скачать"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3041
+msgid "View in new tab"
+msgstr "Посмотреть в новой вкладке"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3038
+msgid "Select"
+msgstr "Выбор"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3033
+msgid "Choose if You want to  view in new tab or you want to download."
+msgstr "Выберите, хотите ли вы просмотреть в новой вкладке или скачать."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3024
+msgid "Enable this to generate invoices from cache( invoices once downloaded will be stored in the preferred location and will be used later ), please note that once this is enabled changes after invoice generation will not reflect for earlier invoices, however changes will work for new order invoice downloads."
+msgstr "Включите эту опцию, чтобы генерировать счета из кеша (после загрузки счета-фактуры будут храниться в предпочтительном месте и будут использоваться позже). Обратите внимание, что после включения этого параметра изменения после создания счетов-фактур не будут отражаться на более ранних счетах, однако изменения будут работать для нового заказа. загрузка счетов."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3013
+msgid "Please choose the status of orders to allow invoice download for users."
+msgstr "Пожалуйста, выберите статус заказов, чтобы разрешить загрузку счетов для пользователей."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2142
+msgid "Upload Custom Font File"
+msgstr "Загрузить файл пользовательского шрифта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1964
+msgid "Choose watermark image width, height in px."
+msgstr "Выберите ширину и высоту изображения водяного знака в пикселях."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1960
+msgid "Watermark Image Size"
+msgstr "Размер изображения водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1934
+msgid "Choose Watermark Image"
+msgstr "Выберите изображение водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1931
+msgid "Choose this to add transparency to the image used as watermark, value should be greater than 0 and less than 1, accepted decimal values."
+msgstr "Выберите этот параметр, чтобы добавить прозрачность к изображению, используемому в качестве водяного знака. Значение должно быть больше 0 и меньше 1, принимаются десятичные значения."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1926
+msgid "opacity"
+msgstr "прозрачность"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1921
+msgid "Watermark Opacity"
+msgstr "Непрозрачность водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1896
+msgid "Choose watermark position left, top in px."
+msgstr "Выберите положение водяного знака слева и сверху в пикселях."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1892
+msgid "Watermark Position"
+msgstr "Положение водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1883
+msgid "Please Choose Watermark Angle."
+msgstr "Пожалуйста, выберите угол водяного знака."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1881
+msgid "Watermark Angle"
+msgstr "Угол водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1873
+msgid "Select this to include watermark image in PDF."
+msgstr "Выберите этот параметр, чтобы включить изображение водяного знака в PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1871
+msgid "Add Watermark Image"
+msgstr "Добавить изображение водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1469
+#: admin/class-pdf-generator-for-wp-admin.php:1903
+msgid "left"
+msgstr "слева"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1462
+msgid "Choose page number position left, top in px."
+msgstr "Выберите положение номера страницы слева и сверху в пикселях."
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:221
+#: admin/partials/pdf-generator-for-wp-shortcode.php:48
+msgid "Add [QR_CODE] shortcode anywhere on your Custom template to display QR Code on pdf."
+msgstr "Добавьте короткий код [QR_CODE] в любое место вашего пользовательского шаблона, чтобы отобразить QR-код в формате PDF."
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:143
+msgid "Custom Template "
+msgstr "Пользовательский шаблон "
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:119
+msgid "not allowed"
+msgstr "запрещены"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:116
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:184
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:195
+msgid "Not Found"
+msgstr "Что-то пошло не так…"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:107
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:182
+#: admin/partials/pdf-generator-for-wp-layout-table.php:37
+msgid "Activate"
+msgstr "Активировать"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:104
+msgid "All Posts"
+msgstr "Все записи"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:103
+msgid "Template 1"
+msgstr "Шаблон 1"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:97
+msgid "Template Editing Link"
+msgstr "Ссылка на редактирование шаблона"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:96
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:113
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:188
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:95
+msgid "Updated"
+msgstr "Обновлен"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:93
+msgid "For"
+msgstr "Для"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:88
+msgid "Create Templates"
+msgstr "Создание шаблонов"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:82
+msgid "To set the content on the page, If you see any Issue with top placement of header, just visit PDF Settings/Header tab, from that setting page change the value of Header top placement, If you see any issue with the footer placement just visit PDF Settings/Footer tab change the value of Footer bottom placement, Also these changes need to be done in synchronisation with the setting at the PDF setting/ Body page for Page Margin, These will set the content on the PDF."
+msgstr "Чтобы настроить содержимое на странице, если вы видите какую-либо проблему с верхним размещением верхнего колонтитула, просто перейдите на вкладку «Настройки PDF/Заголовок», на этой странице настроек измените значение верхнего расположения верхнего колонтитула. Если вы видите какие-либо проблемы с размещением нижнего колонтитула, просто посетите Вкладка «Настройки PDF»/«Нижний колонтитул» изменяет значение нижнего положения нижнего колонтитула. Кроме того, эти изменения необходимо вносить синхронно с настройкой на странице «Настройки PDF» / «Тело» для полей страницы. Они будут устанавливать содержимое PDF-файла."
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:74
+msgid "To add post thumbnail on the PDF, just click on the body editing link, it will redirect you to editor, there you can add any image of desired size, that image will be replaced by the post thumbnail of the size you have just selected image."
+msgstr "Чтобы добавить миниатюру сообщения в PDF-файл, просто нажмите ссылку редактирования тела, она перенаправит вас в редактор, где вы можете добавить любое изображение желаемого размера, это изображение будет заменено миниатюрой сообщения того размера, который вы только что выбрали. ."
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:66
+msgid "To add custom template just click on the Create Templates icon, this will add three page each for header, body and footer with default layouts you can edit them by clicking on the edit link, it will redirect you to the editor, you can add snippets from PDF Snippets block, which is provided in the block section of the gutenberg editor and choose accordingly."
+msgstr "Чтобы добавить собственный шаблон, просто нажмите значок «Создать шаблоны», это добавит по три страницы для верхнего, основного и нижнего колонтитула с макетами по умолчанию. Вы можете редактировать их, нажав на ссылку редактирования, вы перенаправитесь в редактор, вы можете добавить фрагменты. из блока «Фрагменты PDF», который представлен в разделе блоков редактора Gutenberg, и выберите соответствующий вариант."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3141
+msgid "pin"
+msgstr "приколоть"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3135
+msgid "Pin"
+msgstr "Булавка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3132
+msgid "state"
+msgstr "статус"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3126
+msgid "State"
+msgstr "Страна"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3123
+msgid "city"
+msgstr "город"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3117
+msgid "City"
+msgstr "Город"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3114
+#: admin/class-pdf-generator-for-wp-admin.php:3462
+msgid "address"
+msgstr "адрес"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3108
+msgid "Address"
+msgstr "Адреса"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3105
+msgid "name"
+msgstr "имя"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3094
+msgid "Company Details"
+msgstr "Сведения о компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3081
+msgid "December"
+msgstr "ДекабрьDécembre"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3080
+msgid "November"
+msgstr "Ноябрь"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3079
+msgid "October"
+msgstr "Октябрь"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3078
+msgid "September"
+msgstr "Сентябрь"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3077
+msgid "August"
+msgstr "Август"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1458
+msgid "Page number position"
+msgstr "Позиция номера страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1450
+msgid "Check this if you want to show page no with total page count example ( 1 / 20 )."
+msgstr "Установите этот флажок, если хотите отображать номер страницы с примером общего количества страниц (1/20)."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1029
+msgid "Single Download PDF Icon Name "
+msgstr "Имя значка PDF-файла для одиночной загрузки "
+
+#: admin/class-pdf-generator-for-wp-admin.php:1026
+#: admin/class-pdf-generator-for-wp-admin.php:1035
+msgid "Icon Name"
+msgstr "Название значка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1020
+msgid "Bulk Download PDF Icon Name"
+msgstr "Имя значка PDF-файла массовой загрузки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1002
+msgid "If no icon is chosen default icon will be used"
+msgstr "Если значок не выбран, будет использоваться значок по умолчанию."
+
+#: admin/class-pdf-generator-for-wp-admin.php:992
+msgid "Choose Bulk Download PDF Icon"
+msgstr "Выберите значок «Массовая загрузка PDF»"
+
+#: admin/class-pdf-generator-for-wp-admin.php:873
+msgid "Enable this to give access to bulk download PDF"
+msgstr "Включите это, чтобы предоставить доступ к массовой загрузке PDF-файлов."
+
+#: admin/class-pdf-generator-for-wp-admin.php:871
+msgid "Enable Bulk Download"
+msgstr "Включить массовую загрузку"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3383
+msgid "Company Logo"
+msgstr "Логотип компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3379
+msgid "Add company name at the cover page."
+msgstr "Добавьте название компании на титульную страницу."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3370
+msgid "Selecting this will add cover page to generated bulk continuation PDFs"
+msgstr "При выборе этого параметра титульная страница будет добавлена ​​к созданным массовым продолжениям PDF-файлов."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3364
+msgid "Add Cover Page to Bulk PDF"
+msgstr "Добавить титульную страницу в групповой PDF-файл"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3361
+msgid "Selecting this will add cover page to generated single PDFs"
+msgstr "При выборе этого параметра титульная страница будет добавлена ​​к созданным отдельным PDF-файлам."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3355
+msgid "Add Cover Page to Single PDF"
+msgstr "Добавить титульную страницу в один PDF-файл"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3303
+msgid "Template2"
+msgstr "Шаблон2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3290
+msgid "This template will be used as the invoice and packing slip"
+msgstr "Этот шаблон будет использоваться в качестве счета-фактуры и отборочной накладной."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3286
+msgid "Choose Template"
+msgstr "Выберите шаблон"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3279
+msgid "Please select if you want the above selected image to be used on invoice."
+msgstr "Пожалуйста, выберите, хотите ли вы, чтобы выбранное выше изображение использовалось в счете."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3270
+#: admin/class-pdf-generator-for-wp-admin.php:3271
+msgid "Remove Logo"
+msgstr "Удалить логотип"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3251
+msgid "Upload Logo"
+msgstr "Загрузить логотип"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3244
+msgid "Choose color of your choice for invoices"
+msgstr "Выберите цвет по вашему выбору для счетов-фактур"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3002
+msgid "Please choose the status of orders to send invoice for. If you do not want to send invoice please choose never."
+msgstr "Пожалуйста, выберите статус заказов для отправки счета. Если вы не хотите отправлять счет, выберите «Никогда»."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2993
+msgid "Enable this to attach invoices with woocommerce mails."
+msgstr "Включите это, чтобы прикреплять счета к письмам woocommerce."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2984
+msgid "Enable this to start the plugin functionality for users."
+msgstr "Включите это, чтобы запустить функциональность плагина для пользователей."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2974
+#: admin/class-pdf-generator-for-wp-admin.php:3069
+msgid "Never"
+msgstr "Никогда"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2954
+msgid "Internal Page"
+msgstr "Внутренняя страница"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2949
+msgid "Cover Page"
+msgstr "Титульная страница"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2923
+msgid "Rename Taxonomy Fields"
+msgstr "Переименуйте поля таксономии"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2897
+msgid "Selecting this will show the taxonomy fields on PDF."
+msgstr "При выборе этого параметра поля таксономии будут отображаться в PDF-файле."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2895
+msgid "Show Taxonomy Fields for "
+msgstr "Показать поля таксономии для "
+
+#: admin/class-pdf-generator-for-wp-admin.php:2149
+msgid "Choose .ttf file to add custom font, once uploaded all dropdowns of font will have this option to choose from."
+msgstr "Выберите файл .ttf, чтобы добавить собственный шрифт. После загрузки во всех раскрывающихся списках шрифтов появится эта опция на выбор."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2148
+msgid "ttf file"
+msgstr "ttf-файл"
+
+#: includes/class-pdf-generator-for-wp.php:471
+msgid "Invoice settings"
+msgstr "Настройки счет-фактуры"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2080
+msgid "Hide featured image, title and Description(word)"
+msgstr "Скрыть изображение, заголовок и описание (слово)"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2090
+msgid "Post description"
+msgstr "Описание записи"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2089
+msgid "Post thumbnail"
+msgstr "Миниатюра записи"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2088
+msgid "Post title"
+msgstr "Заголовок записи"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:283
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:359
+msgid "Total tax"
+msgstr "Итого налогов"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:242
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:294
+msgid "Amount"
+msgstr "Сумма"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:238
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:288
+msgid "Quantity"
+msgstr "Количество"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:237
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:287
+msgid "Items"
+msgstr "Элементы"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:138
+msgid "Invoice to"
+msgstr "Счет на"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3164
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:117
+msgid "Invoice Number"
+msgstr "Номер счёта"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:110
+msgid "INVOICE"
+msgstr "СЧЕТ"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:394
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:320
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:411
+msgid "Looks like order is not found"
+msgstr "Похоже заказ не найден"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:326
+msgid "Total Tax"
+msgstr "Итого налогов"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:315
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:280
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:352
+msgid "Shipping"
+msgstr "Доставка"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:305
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:277
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:345
+msgid "Subtotal"
+msgstr "Промежуточный итог"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:295
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:274
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:338
+msgid "Payment via"
+msgstr "Платёж через"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:264
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:372
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:305
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:390
+msgid "Total"
+msgstr "Общее"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:261
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:241
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:293
+msgid "Tax"
+msgstr "Налоги"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:258
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:240
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout3.php:292
+msgid "Price"
+msgstr "Цена"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:252
+msgid "Qty"
+msgstr "Количество"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3099
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:92
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:249
+msgid "Name"
+msgstr "По названию"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:204
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:166
+msgid "SHIP TO"
+msgstr "КОРАБЛЬ"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:158
+msgid "BILL TO"
+msgstr "ЗАКОНОПРОЕКТ О"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:94
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:134
+msgid "Status"
+msgstr "Статус"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:131
+msgid "Customer ID"
+msgstr "ID клиента"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3219
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:455
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:116
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout2.php:121
+msgid "Date"
+msgstr "По дате создания"
+
+#: admin/class-pdf-generator-for-wp-admin.php:4592
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:107
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-pdflayout1.php:113
+msgid "Invoice"
+msgstr "Инвойс"
+
+#: pdf-generator-for-wp.php:330
+msgid "Video"
+msgstr "Видеофайл"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2266
+msgid "Metafield key Name"
+msgstr "Ключ метаполя Имя"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2261
+msgid "Enter your image gallery key ."
+msgstr "Введите ключ галереи изображений."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2240
+msgid "If your gallery image meta field is different from \"_product_image_gallery\" then please write the name in below box and enable this setting and uncheck this in metafield section."
+msgstr "Если метаполе изображения вашей галереи отличается от «_product_image_gallery», введите имя в поле ниже, включите этот параметр и снимите флажок в разделе метаполя."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1660
+msgid "Width of the page ( in mm )"
+msgstr "Ширина страницы (в мм)"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1648
+msgid "Height of the page ( in mm )"
+msgstr "Высота страницы (в мм)"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2049
+msgid "Select this to display images in row wise ."
+msgstr "Выберите этот параметр, чтобы изображения отображались построчно."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2047
+msgid "Show images row wise   ( Template1 )"
+msgstr "Показывать изображения по строкам (Шаблон1)"
+
+#: pdf-generator-for-wp.php:332
+msgid "Services"
+msgstr "Сервисы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1066
+msgid "Show Pdf Icon According To User Roles"
+msgstr "Показать значок PDF в соответствии с ролями пользователей"
+
+#: common/class-pdf-generator-for-wp-common.php:698
+#: common/class-pdf-generator-for-wp-common.php:707
+#: common/class-pdf-generator-for-wp-common.php:716
+msgid "Export"
+msgstr "Экспортировать"
+
+#: admin/partials/pdf-generator-for-wp-welcome.php:56
+msgid "Save"
+msgstr "Сохранить"
+
+#: admin/partials/pdf-generator-for-wp-welcome.php:42
+msgid "Enable Tracking"
+msgstr "Разрешить отслеживание"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2076
+msgid "4"
+msgstr "4"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2075
+msgid "3"
+msgstr "3"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2074
+msgid "2"
+msgstr "2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2073
+msgid "1"
+msgstr "1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2067
+msgid "You can choose number of columns needed in a row for your meta fields."
+msgstr "Вы можете выбрать количество столбцов, необходимых подряд для ваших метаполей."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2065
+msgid "Select Number of columns "
+msgstr "Выберите количество столбцов "
+
+#: admin/class-pdf-generator-for-wp-admin.php:2058
+msgid "Select this to display meta fields in row ."
+msgstr "Выберите это, чтобы отображать метаполя в строке."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2056
+msgid "Show Meta fields row wise"
+msgstr "Показывать метаполя по строкам"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1441
+msgid "post title"
+msgstr "заголовок поста"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1440
+msgid "author name"
+msgstr "имя автора"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1432
+msgid "Add Author, Post name and Date in Footer."
+msgstr "Добавьте автора, имя публикации и дату в нижний колонтитул."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1442
+msgid "publish date"
+msgstr "дата публикации"
+
+#: pdf-generator-for-wp.php:315
+msgid "GO PRO"
+msgstr "Перейти на Pro"
+
+#. Plugin Name of the plugin
+#: pdf-generator-for-wp.php admin/class-pdf-generator-for-wp-admin.php:356
+msgid "PDF Generator For WP"
+msgstr "PDF Generator For WP"
+
+#. Description of the plugin
+#: pdf-generator-for-wp.php
+msgid "<code><strong>PDF Generator for WordPress</strong></code> plugin allows to generate and download PDF files from WordPress sites across multiple platforms in just one click. Elevate your eCommerce store by exploring more on WP Swings.<a href=\"https://wpswings.com/woocommerce-plugins/?utm_source=wpswings-pdf-shop&utm_medium=pdf-org-backend&utm_campaign=shop-page\" target=\"_blank\"> Elevate your e-commerce store by exploring more on <strong> WP Swings </strong></a>"
+msgstr "<code><strong>PDF Generator for WordPress</strong></code> Плагин позволяет создавать и загружать PDF-файлы с сайтов WordPress на нескольких платформах всего в один клик. Улучшите свой магазин электронной коммерции, изучив больше о WP Swings.<a href=\"https://wpswings.com/woocommerce-plugins/?utm_source=wpswings-pdf-shop&utm_medium=pdf-org-backend&utm_campaign=shop-page\" target=\"_blank\"> Улучшите свой интернет-магазин, изучив больше о <strong> WP Swings </strong></a>"
+
+#: pdf-generator-for-wp.php:454
+msgid "Dashboard"
+msgstr "Консоль"
+
+#: pdf-generator-for-wp.php:454
+msgid " Please migrate your old data and settings from "
+msgstr " Пожалуйста, перенесите свои старые данные и настройки из "
+
+#: pdf-generator-for-wp.php:454
+msgid "The latest update includes some substantial changes across different areas of the plugin. Hence, if you are not a new user then"
+msgstr "Последнее обновление включает в себя некоторые существенные изменения в различных областях плагина. Следовательно, если вы не новый пользователь, то"
+
+#: pdf-generator-for-wp.php:420
+msgid "Click Here"
+msgstr "Нажмите здесь"
+
+#: pdf-generator-for-wp.php:420
+msgid "If You are using Premium Version of PDF plugin then please update Pro plugin from plugin page by "
+msgstr "Если вы используете Премиум-версию плагина PDF, обновите плагин Pro со страницы плагина. "
+
+#: pdf-generator-for-wp.php:388
+msgid "If you are not getting automatic update now button here, then don't worry you will get in within 24 hours. If you still not get it please visit to your account dashboard and install it manually or connect to our support."
+msgstr "Если у вас нет кнопки автоматического обновления сейчас, не волнуйтесь, вы получите обновление в течение 24 часов. Если вы все еще не получили его, перейдите на панель управления вашей учетной записи и установите его вручную или обратитесь в нашу службу поддержки."
+
+#: pdf-generator-for-wp.php:387
+msgid "We highly recommend to update to latest pro version and once installed please migrate the existing settings."
+msgstr "Мы настоятельно рекомендуем обновиться до последней профессиональной версии, а после установки перенесите существующие настройки."
+
+#: pdf-generator-for-wp.php:386
+msgid "This plugin will not work anymore correctly."
+msgstr "Этот плагин больше не будет работать корректно."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2786
+msgid "method not found"
+msgstr "метод не найден"
+
+#: pdf-generator-for-wp.php:454
+msgid " page then Click On Start Import Button."
+msgstr " страницу, затем нажмите кнопку «Начать импорт»."
+
+#: onboarding/templates/pdf-generator-for-wp-onboarding-template.php:27
+msgid "Welcome to WP Swings"
+msgstr "Добро пожаловать в WP Swings"
+
+#. Author URI of the plugin
+#: pdf-generator-for-wp.php
+msgid "https://wpswings.com/?utm_source=wpswings-official&utm_medium=pdf-org-backend&utm_campaign=official"
+msgstr "https://wpswings.com/?utm_source=wpswings-official&utm_medium=pdf-org-backend&utm_campaign=official"
+
+#. Author of the plugin
+#: pdf-generator-for-wp.php
+msgid "WP Swings"
+msgstr "WP Swings"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:125
+#: includes/class-pdf-generator-for-wp.php:518
+msgid "Body"
+msgstr "Основные"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2319
+msgid "Choose Poster(s)"
+msgstr "Выберите плакат(ы)"
+
+#. translators: plugin name label.
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:486
+msgid "Let us know why you are deactivating %s so we can improve the plugin"
+msgstr "Сообщите нам, почему вы деактивируете %s, чтобы мы могли улучшить плагин."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2039
+msgid "Add custom CSS for any HTML element this will be applied to the elements in the content."
+msgstr "Добавьте собственный CSS для любого элемента HTML, который будет применяться к элементам содержимого."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2037
+#: admin/class-pdf-generator-for-wp-admin.php:2044
+msgid "Custom CSS"
+msgstr "Произвольные CSS-стили"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:300
+msgid "What is your monthly revenue?"
+msgstr "Какой у вас ежемесячный доход?"
+
+#. translators: %s: file path
+#: includes/class-pdf-generator-for-wp.php:584
+msgid "Unable to locate file at location %s. Some features may not work properly in this plugin. Please contact us!"
+msgstr "Невозможно найти файл в местоположении %s. Некоторые функции этого плагина могут работать некорректно. Пожалуйста свяжитесь с нами!"
+
+#. translators: %s: file path
+#: includes/class-pdf-generator-for-wp.php:565
+msgid "Unable to locate file at location \"%s\". Some features may not work properly in this plugin. Please contact us!"
+msgstr "Невозможно найти файл в расположении \"%s\". Некоторые функции этого плагина могут работать некорректно. Пожалуйста свяжитесь с нами!"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:126
+#: includes/class-pdf-generator-for-wp.php:523
+msgid "Footer"
+msgstr "Подвал (footer)"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:124
+#: includes/class-pdf-generator-for-wp.php:513
+msgid "Header"
+msgstr "Шапка"
+
+#: includes/class-pdf-generator-for-wp.php:508
+msgid "Icon Display"
+msgstr "Отображение значка"
+
+#: includes/class-pdf-generator-for-wp.php:494
+msgid "Overview"
+msgstr "Общая информация"
+
+#: includes/class-pdf-generator-for-wp.php:484
+msgid "PDF Upload"
+msgstr "Загрузить PDF"
+
+#: includes/class-pdf-generator-for-wp.php:445
+msgid "Meta Fields Settings"
+msgstr "Настройки метаполей"
+
+#: includes/class-pdf-generator-for-wp.php:430
+msgid "Advanced Settings"
+msgstr "Расширенные настройки"
+
+#: Elementor/class-elementor-widget-wps-pdf-embed.php:55
+#: includes/class-pdf-generator-for-wp.php:425
+msgid "PDF Settings"
+msgstr "Настройки PDF"
+
+#: includes/class-pdf-generator-for-wp.php:420
+msgid "General Settings"
+msgstr "Общие Настройки"
+
+#: admin/partials/pdf-generator-for-wp-builder.php:85
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:98
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:202
+#: admin/partials/pdf-generator-for-wp-pdf-upload.php:58
+msgid "Delete"
+msgstr "Delete"
+
+#: admin/partials/pdf-generator-for-wp-pdf-upload.php:41
+msgid "Action"
+msgstr "Действия"
+
+#: admin/partials/pdf-generator-for-wp-pdf-upload.php:40
+msgid "ShortCode"
+msgstr "Шорткод"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:117
+msgid "The advanced settings of the PDF generator plugin allow you to place the PDF icon on the relevant pages only. So, you can select the relevant post types of which you want to generate the PDF. PDF generators let you generate PDF files for products, pages, or posts."
+msgstr "Расширенные настройки плагина генератора PDF позволяют размещать значок PDF только на соответствующих страницах. Таким образом, вы можете выбрать соответствующие типы сообщений, из которых вы хотите создать PDF-файл. Генераторы PDF позволяют создавать PDF-файлы для продуктов, страниц или публикаций."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:114
+msgid "Relevant Placement"
+msgstr "Соответствующее размещение"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:99
+msgid "The plugin allows you for the individual customization of the header, footer, and PDF body. You can set your desired margins, watermarks, custom logo, title, tagline, and much more. An exclusive feature in the PDF generator is compatibility with Arabic languages and RTL support."
+msgstr "Плагин позволяет индивидуально настраивать верхний, нижний колонтитул и тело PDF-файла. Вы можете установить нужные поля, водяные знаки, собственный логотип, заголовок, слоган и многое другое. Эксклюзивной особенностью PDF-генератора является совместимость с арабскими языками и поддержка RTL."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:96
+msgid "Customize Your PDF"
+msgstr "Настройте свой PDF-файл"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:85
+msgid "Set Icon Alignment"
+msgstr "Установить выравнивание значков"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:67
+msgid "Include Details"
+msgstr "Включить детали"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:59
+msgid "The Free Plugin Benefits"
+msgstr "Преимущества бесплатного плагина"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:52
+msgid "Disperse your branding effectively with the useful information you have to sell."
+msgstr "Эффективно распространяйте свой брендинг с помощью полезной информации, которую вы хотите продать."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:51
+msgid "Request the users’ email id in exchange for information."
+msgstr "Запросите идентификатор электронной почты пользователя в обмен на информацию."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:50
+msgid "Upload PDF files in advance to let your customers download them."
+msgstr "Загрузите PDF-файлы заранее, чтобы ваши клиенты могли их скачать."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:49
+msgid "Allow users to share the PDF files on different channels or access them offline."
+msgstr "Разрешите пользователям обмениваться файлами PDF по разным каналам или получать к ним доступ в автономном режиме."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:86
+msgid "By using the display settings, the PDF generator plugin provides flexibility to choose if users and guest users will be able to see the icon. It has the features to let you decide the alignment of your icon in the WordPress site and if you want to send the PDF to the user’s e-mail."
+msgstr "Используя настройки отображения, плагин генератора PDF обеспечивает гибкость выбора, смогут ли пользователи и гости видеть значок. Он имеет функции, позволяющие вам выбрать расположение вашего значка на сайте WordPress и хотите ли вы отправить PDF-файл на электронную почту пользователя."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:70
+msgid "The general features in the PDF generator plugin allow you to set the name for your generated PDF. Also, the general settings in the PDF generator allow you to choose if you want to display the author name, date of publication, and different download options."
+msgstr "Общие функции плагина генератора PDF позволяют вам задать имя для создаваемого PDF-файла. Кроме того, общие настройки PDF-генератора позволяют вам выбрать, хотите ли вы отображать имя автора, дату публикации и различные варианты загрузки."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:48
+msgid "Allow users to download products and content from your website."
+msgstr "Разрешите пользователям загружать продукты и контент с вашего сайта."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:47
+msgid "Create PDF files to build your company portfolio as per your industry best practices."
+msgstr "Создавайте PDF-файлы для создания портфолио вашей компании в соответствии с лучшими практиками вашей отрасли."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2154
+msgid "This will reset all the settings to default."
+msgstr "Это сбросит все настройки на значения по умолчанию."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2153
+msgid "Reset Settings"
+msgstr "Сбросить настройки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2124
+msgid "PDF generate icons will be visible to selected post type."
+msgstr "Значки создания PDF-файлов будут видны для выбранного типа сообщений."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2122
+msgid "Show Icons for Post Type"
+msgstr "Показать значки для типа сообщения"
+
+#: admin/class-pdf-generator-for-wp-admin.php:3051
+#: admin/class-pdf-generator-for-wp-admin.php:3327
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2026
+msgid "This will be used as the post template."
+msgstr "Он будет использоваться в качестве шаблона сообщения."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2024
+msgid "Post Template"
+msgstr "Шаблон записи"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2020
+#: admin/class-pdf-generator-for-wp-admin.php:2033
+#: admin/class-pdf-generator-for-wp-admin.php:3294
+msgid "Template1"
+msgstr "Шаблон1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2012
+msgid "This will be used as the page template."
+msgstr "Он будет использоваться в качестве шаблона страницы."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2010
+msgid "Page Template"
+msgstr "Шаблон страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2002
+msgid "Please choose color to display the text of watermark."
+msgstr "Пожалуйста, выберите цвет для отображения текста водяного знака."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2000
+msgid "Choose Watermark Text Color"
+msgstr "Выберите цвет текста водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1997
+msgid "Watermark text"
+msgstr "Текст водного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1992
+msgid "Enter text to be used as watermark."
+msgstr "Введите текст, который будет использоваться в качестве водяного знака."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1990
+#: admin/partials/pdf-generator-for-wp-builder.php:100
+msgid "Watermark Text"
+msgstr "Текст водного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1708
+msgid "Choose Body Text Color"
+msgstr "Выберите цвет основного текста"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1701
+msgid "Choose content font size to generate PDF."
+msgstr "Выберите размер шрифта содержимого для создания PDF-файла."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1699
+msgid "Content Font Size"
+msgstr "Размер шрифта содержимого"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1694
+msgid "page font"
+msgstr "шрифт страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1689
+msgid "Choose page font to generate PDF."
+msgstr "Выберите шрифт страницы для создания PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1687
+msgid "Content Font Style"
+msgstr "Стиль шрифта контента"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1683
+msgid "Portrait"
+msgstr "Книжная"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1682
+msgid "Landscape"
+msgstr "Альбомная"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1679
+msgid "page orientation"
+msgstr "ориентация страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1674
+msgid "Choose page orientation to generate PDF."
+msgstr "Выберите ориентацию страницы для создания PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1672
+msgid "Page Orientation"
+msgstr "Ориентация страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1594
+msgid "Catalog Envelope"
+msgstr "Конверт каталога"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1593
+msgid "Commercial Envelope"
+msgstr "Коммерческий конверт"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1592
+msgid "Folio"
+msgstr "Фолио"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1591
+msgid "Tabloid"
+msgstr "Таблоид"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1575
+msgid "C5"
+msgstr "C5"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1574
+msgid "C4"
+msgstr "C4"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1573
+msgid "C3"
+msgstr "C3"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1572
+msgid "C2"
+msgstr "C2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1571
+msgid "C1"
+msgstr "C1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1570
+msgid "C0"
+msgstr "C0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1569
+msgid "B6"
+msgstr "B6"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1568
+msgid "B5"
+msgstr "B5"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1567
+msgid "B4"
+msgstr "B4"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1566
+msgid "B3"
+msgstr "B3"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1565
+msgid "B2"
+msgstr "B2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1564
+msgid "B1"
+msgstr "B1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1563
+msgid "B0"
+msgstr "B0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1562
+msgid "A6"
+msgstr "A6"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1561
+msgid "A5"
+msgstr "A5"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1610
+msgid "title font_style"
+msgstr "заголовок font_style"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1605
+msgid "Please choose title font style."
+msgstr "Пожалуйста, выберите стиль шрифта заголовка."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1603
+msgid "Title Font Style"
+msgstr "Стиль шрифта заголовка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1427
+msgid "bottom"
+msgstr "снизу"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1419
+msgid "Footer Bottom Placement"
+msgstr "Размещение нижнего колонтитула"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1411
+msgid "Please choose font size to display in the footer."
+msgstr "Пожалуйста, выберите размер шрифта для отображения в нижнем колонтитуле."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1400
+msgid "Please choose font style to display in the footer."
+msgstr "Пожалуйста, выберите стиль шрифта для отображения в нижнем колонтитуле."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1388
+msgid "Please choose width to display in the footer accepted values are in px, please enter number only."
+msgstr "Пожалуйста, выберите ширину для отображения в нижнем колонтитуле. Допустимые значения указаны в пикселях. Введите только число."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1421
+msgid "The greater the value in the Footer Bottom, more will be the footer length up from the bottom. Accepted values are positive and negative. If there exists an issue with the footer placement, the footer bottom value should be changed."
+msgstr "Чем больше значение в нижнем колонтитуле, тем больше будет длина нижнего колонтитула снизу вверх. Принятые значения бывают положительными и отрицательными. Если существует проблема с размещением нижнего колонтитула, следует изменить нижнее значение нижнего колонтитула."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1386
+msgid "Choose Width"
+msgstr "Выберите ширину"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1378
+msgid "Please choose color to display in the footer text."
+msgstr "Пожалуйста, выберите цвет для отображения в тексте нижнего колонтитула."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1371
+msgid "Enter the tagline to show in footer"
+msgstr "Введите слоган, который будет отображаться в нижнем колонтитуле"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1359
+msgid "Select this include footer on the page."
+msgstr "Выберите этот параметр, чтобы включить нижний колонтитул на страницу."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1256
+#: admin/class-pdf-generator-for-wp-admin.php:1376
+msgid "Choose Color"
+msgstr "Выбрать цвет"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1252
+msgid "tagline or address"
+msgstr "слоган или адрес"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1251
+msgid "Enter the tagline or address to show in header"
+msgstr "Введите слоган или адрес, который будет отображаться в заголовке."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1246
+msgid "Tagline or Address"
+msgstr "Слоган или адрес"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1243
+#: admin/class-pdf-generator-for-wp-admin.php:3380
+msgid "company name"
+msgstr "hазвание компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1238
+msgid "Company name will be displayed on the right side of the header"
+msgstr "Название компании будет отображаться в правой части заголовка."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1236
+#: admin/class-pdf-generator-for-wp-admin.php:3373
+msgid "Company Name"
+msgstr "Название компании"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1217
+#: admin/class-pdf-generator-for-wp-admin.php:1218
+#: admin/class-pdf-generator-for-wp-admin.php:1953
+#: admin/class-pdf-generator-for-wp-admin.php:1954
+#: admin/class-pdf-generator-for-wp-admin.php:3428
+#: admin/class-pdf-generator-for-wp-admin.php:3429
+msgid "Remove image"
+msgstr "Удалить изображение"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1198
+msgid "Choose Logo"
+msgstr "Выберите логотип"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1191
+msgid "Select this to include header on the page."
+msgstr "Выберите этот параметр, чтобы включить заголовок на страницу."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1189
+msgid "Include Header"
+msgstr "Включить заголовок"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1183
+#: admin/class-pdf-generator-for-wp-admin.php:1351
+#: admin/class-pdf-generator-for-wp-admin.php:1548
+msgid "Zapfdinbats"
+msgstr "Запфдинбац"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1182
+#: admin/class-pdf-generator-for-wp-admin.php:1350
+#: admin/class-pdf-generator-for-wp-admin.php:1547
+msgid "Symbol"
+msgstr "Символ"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1181
+#: admin/class-pdf-generator-for-wp-admin.php:1349
+#: admin/class-pdf-generator-for-wp-admin.php:1546
+msgid "Times-Roman"
+msgstr "Таймс-Роман"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1180
+#: admin/class-pdf-generator-for-wp-admin.php:1348
+#: admin/class-pdf-generator-for-wp-admin.php:1545
+msgid "DejaVu Sans"
+msgstr "DejaVu Sans"
+
+#: admin/class-pdf-generator-for-wp-admin.php:557
+#: admin/partials/pdf-generator-for-wp-pdf-upload.php:39
+msgid "File Name"
+msgstr "Имя файла"
+
+#: admin/partials/pdf-generator-for-wp-pdf-upload.php:34
+msgid "You can add these shortcodes to download posters anywhere on the page/post."
+msgstr "Вы можете добавить эти короткие коды для загрузки плакатов в любом месте страницы/публикации."
+
+#: admin/partials/pdf-generator-for-wp-pdf-upload.php:23
+msgid "Upload posters from here and you will get shortcode which you can use anywhere on your post or page to give access to download these posters."
+msgstr "Загрузите плакаты отсюда, и вы получите шорткод, который можно использовать в любом месте вашего сообщения или страницы, чтобы предоставить доступ для загрузки этих плакатов."
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:479
+#: common/templates/bulk-pdf-template.php:433
+msgid "Meta Fields"
+msgstr "Мета поля"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:468
+#: common/templates/bulk-pdf-template.php:422
+msgid "Author"
+msgstr "Автор"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:461
+#: common/templates/bulk-pdf-template.php:415
+msgid "Date Created"
+msgstr "Дата Создания"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:444
+#: common/templates/bulk-pdf-template.php:404
+msgid "Tags"
+msgstr "Метки"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:432
+#: common/templates/bulk-pdf-template.php:392
+msgid "Category"
+msgstr "Категория"
+
+#: admin/partials/pdf-generator-for-wp-shortcode.php:26
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:402
+#: common/templates/bulk-pdf-template.php:363
+msgid "Description"
+msgstr "Описание"
+
+#: admin/partials/pdf_templates/pdf-generator-for-wp-admin-template1.php:239
+#: common/templates/bulk-pdf-template.php:213
+msgid "No image found"
+msgstr "Изображение не найдено"
+
+#. translators: shortcode name.
+#: admin/partials/pdf-generator-for-wp-pdf-icon-setting.php:57
+msgid "Add %s shortcode anywhere on your page or posts to display PDF generating icon."
+msgstr "Добавьте короткий код %s в любое место на своей странице или в сообщениях, чтобы отобразить значок создания PDF-файла."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:153
+msgid "Another chic feature in the plugin to serve your purpose of generating PDF files is allowing you to upload your own PDF files. This lets you sell your product, services or content in a manner you have planned in advance."
+msgstr "Еще одна шикарная функция плагина, предназначенная для создания PDF-файлов, — это возможность загружать свои собственные PDF-файлы. Это позволяет вам продавать свой продукт, услуги или контент так, как вы запланировали заранее."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:150
+msgid "Upload Your Own PDF"
+msgstr "Загрузите свой собственный PDF-файл"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:132
+msgid "Select Appropriate Metafields"
+msgstr "Выберите подходящие метаполя"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1863
+msgid "Select this to add watermark text on the created PDF."
+msgstr "Выберите этот параметр, чтобы добавить текст водяного знака в созданный PDF-файл."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1861
+msgid "Add Watermark Text"
+msgstr "Добавить текст водяного знака"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1853
+msgid "Select this to enable RTL support ( enabling this will enable, font-style : DejaVu Sans, sans-serif globally ) and will support right to left text alignment."
+msgstr "Выберите этот параметр, чтобы включить поддержку RTL (включение этого параметра включит стиль шрифта: DejaVu Sans, sans-serif глобально) и будет поддерживать выравнивание текста справа налево."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1851
+msgid "RTL Support"
+msgstr "Поддержка RTL"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1796
+msgid "Enter page margin : top, left, right, bottom, set top and bottom values if any issue with content placement, while changing the header and footer width, margin top and margin bottom must be set from here to display correctly on the page."
+msgstr "Введите поля страницы: верхнее, левое, правое, нижнее, установите верхнее и нижнее значения, если возникнут проблемы с размещением контента. При изменении ширины верхнего и нижнего колонтитула необходимо установить отсюда верхнее и нижнее поля для правильного отображения на странице."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1793
+msgid "Page Margin"
+msgstr "Поле страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1785
+#: admin/class-pdf-generator-for-wp-admin.php:1833
+msgid "Bottom"
+msgstr "Снизу"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1755
+#: admin/class-pdf-generator-for-wp-admin.php:1803
+msgid "Top"
+msgstr "Вверх"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1748
+msgid "Enter Border margin : top, left, right, bottom, accepted values are positive and negative, this will decide the position of border on the page."
+msgstr "Введите поле границы: верхнее, левое, правое, нижнее. Допустимые значения — положительные и отрицательные, это определит положение границы на странице."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1745
+msgid "PDF Border Position"
+msgstr "Положение границ PDF-файла"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1739
+msgid "border color"
+msgstr "цвет границы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1729
+msgid "border size"
+msgstr "размер границы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1722
+msgid "Choose border: size in px and color."
+msgstr "Выберите рамку: размер в пикселях и цвет."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1719
+msgid "Border"
+msgstr "Рамка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1710
+msgid "Choose color to display body text."
+msgstr "Выберите цвет для отображения основного текста."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1560
+msgid "A4"
+msgstr "A4"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1559
+msgid "A3"
+msgstr "A3"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1558
+msgid "A2"
+msgstr "A2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1557
+msgid "A1"
+msgstr "A1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1556
+msgid "A0"
+msgstr "A0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1555
+msgid "2A0"
+msgstr "2A0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1554
+msgid "4A0"
+msgstr "4A0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1644
+msgid "page size"
+msgstr "размер страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1638
+msgid "Please choose page size to generate PDF."
+msgstr "Пожалуйста, выберите размер страницы для создания PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1636
+msgid "Page Size"
+msgstr "Размер страницы"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1628
+msgid "Please choose color to display the title text."
+msgstr "Пожалуйста, выберите цвет для отображения текста заголовка."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1626
+msgid "Choose Title Color"
+msgstr "Выберите цвет заголовка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1621
+msgid "title font size"
+msgstr "размер шрифта заголовка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1616
+msgid "This will be the font size of the title."
+msgstr "Выберите цвет заголовка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1614
+msgid "Title Font Size."
+msgstr "Размер шрифта заголовка."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1179
+#: admin/class-pdf-generator-for-wp-admin.php:1347
+#: admin/class-pdf-generator-for-wp-admin.php:1544
+msgid "Sans Serif"
+msgstr "Без засечек"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1178
+#: admin/class-pdf-generator-for-wp-admin.php:1346
+#: admin/class-pdf-generator-for-wp-admin.php:1543
+msgid "Courier"
+msgstr "Courier"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1177
+#: admin/class-pdf-generator-for-wp-admin.php:1345
+#: admin/class-pdf-generator-for-wp-admin.php:1542
+msgid "Helvetica"
+msgstr "Helvetica"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1058
+#: admin/class-pdf-generator-for-wp-admin.php:1981
+msgid "height"
+msgstr "высота"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1048
+#: admin/class-pdf-generator-for-wp-admin.php:1231
+#: admin/class-pdf-generator-for-wp-admin.php:1273
+#: admin/class-pdf-generator-for-wp-admin.php:1393
+#: admin/class-pdf-generator-for-wp-admin.php:1971
+msgid "width"
+msgstr "ширина"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1041
+msgid "Enter icon width and height in pixels."
+msgstr "Введите ширину и высоту значка в пикселях."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1038
+msgid "Icon Size"
+msgstr "Размер значка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:928
+#: admin/class-pdf-generator-for-wp-admin.php:929
+#: admin/class-pdf-generator-for-wp-admin.php:1012
+#: admin/class-pdf-generator-for-wp-admin.php:1013
+#: admin/class-pdf-generator-for-wp-admin.php:1106
+#: admin/class-pdf-generator-for-wp-admin.php:1107
+msgid "Remove Icon"
+msgstr "Удалить значок"
+
+#: admin/class-pdf-generator-for-wp-admin.php:918
+#: admin/class-pdf-generator-for-wp-admin.php:1096
+msgid "If no icon is chosen default icon will be used."
+msgstr "Если значок не выбран, будет использоваться значок по умолчанию."
+
+#: admin/class-pdf-generator-for-wp-admin.php:910
+#: admin/class-pdf-generator-for-wp-admin.php:994
+#: admin/class-pdf-generator-for-wp-admin.php:1087
+msgid "Upload Icon"
+msgstr "Добавить значок"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1085
+msgid "Choose Single Download PDF Icon"
+msgstr "Выберите значок «Единая загрузка PDF»"
+
+#: admin/class-pdf-generator-for-wp-admin.php:987
+#: admin/class-pdf-generator-for-wp-admin.php:1775
+#: admin/class-pdf-generator-for-wp-admin.php:1823
+#: Elementor/class-elementor-widget-wps-tracking-info.php:95
+msgid "Right"
+msgstr "Вправо"
+
+#: admin/class-pdf-generator-for-wp-admin.php:986
+#: Elementor/class-elementor-widget-wps-tracking-info.php:94
+msgid "Center"
+msgstr "По центру"
+
+#: admin/class-pdf-generator-for-wp-admin.php:985
+#: admin/class-pdf-generator-for-wp-admin.php:1765
+#: admin/class-pdf-generator-for-wp-admin.php:1813
+#: Elementor/class-elementor-widget-wps-tracking-info.php:93
+msgid "Left"
+msgstr "Влево"
+
+#: admin/class-pdf-generator-for-wp-admin.php:984
+msgid "Please Choose"
+msgstr "Пожалуйста, выбери"
+
+#: admin/class-pdf-generator-for-wp-admin.php:834
+msgid "Before Single Product"
+msgstr "До единого продукта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:833
+msgid "After Single Product"
+msgstr "После одного продукта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:832
+msgid "Before Single Product Summary"
+msgstr "До сводки по одному продукту"
+
+#: admin/class-pdf-generator-for-wp-admin.php:831
+msgid "After Single Product Summary"
+msgstr "После сводки по одному продукту"
+
+#: admin/class-pdf-generator-for-wp-admin.php:830
+msgid "After Add to Cart Form"
+msgstr "После формы добавления в корзину"
+
+#: admin/class-pdf-generator-for-wp-admin.php:829
+msgid "Before Product Meta Start"
+msgstr "До запуска мета продукта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:828
+msgid "Before Add to Cart Form"
+msgstr "Перед формой добавления в корзину"
+
+#: admin/class-pdf-generator-for-wp-admin.php:824
+msgid "After Content"
+msgstr "После содержимого"
+
+#: admin/class-pdf-generator-for-wp-admin.php:823
+msgid "Before Content"
+msgstr "Перед содержимым"
+
+#: admin/partials/pdf-generator-for-wp-internal-page-setting.php:214
+msgid "Save Setting"
+msgstr "Сохранить настройки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:551
+msgid "For custom file name, product/page/post id will be used as suffix."
+msgstr "Для пользовательского имени файла в качестве суффикса будет использоваться идентификатор продукта/страницы/публикации."
+
+#: admin/class-pdf-generator-for-wp-admin.php:549
+msgid "Please Enter the Custom File Name"
+msgstr "Пожалуйста, введите собственное имя файла"
+
+#: admin/class-pdf-generator-for-wp-admin.php:545
+msgid "Custom"
+msgstr "Произвольный"
+
+#: admin/class-pdf-generator-for-wp-admin.php:544
+msgid "Document_ProductID"
+msgstr "Document_ProductID"
+
+#: admin/class-pdf-generator-for-wp-admin.php:543
+msgid "Post Name"
+msgstr "Название записи"
+
+#: admin/class-pdf-generator-for-wp-admin.php:447
+msgid "Categories will be shown on PDF( for post )."
+msgstr "Категории будут показаны в формате PDF (для публикации)."
+
+#: admin/class-pdf-generator-for-wp-admin.php:445
+msgid "Include Categories"
+msgstr "Включить Категорию"
+
+#: admin/class-pdf-generator-for-wp-admin.php:430
+#: admin/class-pdf-generator-for-wp-admin.php:570
+#: admin/class-pdf-generator-for-wp-admin.php:853
+#: admin/class-pdf-generator-for-wp-admin.php:866
+#: admin/class-pdf-generator-for-wp-admin.php:879
+#: admin/class-pdf-generator-for-wp-admin.php:891
+#: admin/class-pdf-generator-for-wp-admin.php:904
+#: admin/class-pdf-generator-for-wp-admin.php:2302
+#: admin/class-pdf-generator-for-wp-admin.php:2315
+#: admin/class-pdf-generator-for-wp-admin.php:2401
+#: admin/class-pdf-generator-for-wp-admin.php:2416
+#: admin/class-pdf-generator-for-wp-admin.php:2497
+#: admin/partials/pdf-generator-for-wp-welcome.php:50
+msgid "NO"
+msgstr "НЕТ"
+
+#: admin/class-pdf-generator-for-wp-admin.php:429
+#: admin/class-pdf-generator-for-wp-admin.php:569
+#: admin/class-pdf-generator-for-wp-admin.php:852
+#: admin/class-pdf-generator-for-wp-admin.php:865
+#: admin/class-pdf-generator-for-wp-admin.php:878
+#: admin/class-pdf-generator-for-wp-admin.php:890
+#: admin/class-pdf-generator-for-wp-admin.php:903
+#: admin/class-pdf-generator-for-wp-admin.php:2301
+#: admin/class-pdf-generator-for-wp-admin.php:2314
+#: admin/class-pdf-generator-for-wp-admin.php:2400
+#: admin/class-pdf-generator-for-wp-admin.php:2415
+#: admin/class-pdf-generator-for-wp-admin.php:2496
+#: admin/partials/pdf-generator-for-wp-welcome.php:49
+msgid "YES"
+msgstr "ДА"
+
+#: admin/class-pdf-generator-for-wp-admin.php:423
+msgid "Enable plugin to start the functionality."
+msgstr "Включите плагин, чтобы начать работу."
+
+#: admin/class-pdf-generator-for-wp-admin.php:421
+msgid "Enable Plugin"
+msgstr "Включить плагин"
+
+#: admin/class-pdf-generator-for-wp-admin.php:209
+msgid "Are you sure you want to reset all the settings to default ?"
+msgstr "Вы уверены, что хотите сбросить все настройки по умолчанию?"
+
+#: admin/class-pdf-generator-for-wp-admin.php:208
+msgid "Are you sure you want to delete Doc ?"
+msgstr "Вы уверены, что хотите удалить Документ?"
+
+#: admin/class-pdf-generator-for-wp-admin.php:173
+#: admin/class-pdf-generator-for-wp-admin.php:207
+msgid "Use Image"
+msgstr "Использовать изображение"
+
+#: admin/class-pdf-generator-for-wp-admin.php:205
+#: admin/class-pdf-generator-for-wp-admin.php:1200
+#: admin/class-pdf-generator-for-wp-admin.php:1936
+#: admin/class-pdf-generator-for-wp-admin.php:3385
+#: admin/class-pdf-generator-for-wp-admin.php:3411
+msgid "Upload Image"
+msgstr "Загрузить картинку"
+
+#: admin/class-pdf-generator-for-wp-admin.php:204
+msgid "Use Doc"
+msgstr "Используйте документ"
+
+#: admin/class-pdf-generator-for-wp-admin.php:203
+#: admin/class-pdf-generator-for-wp-admin.php:2321
+msgid "Upload Doc"
+msgstr "Загрузить документ"
+
+#: admin/class-pdf-generator-for-wp-admin.php:200
+msgid "Deleting...."
+msgstr "Удаление..."
+
+#: common/templates/pdf-generator-for-wp-common-poster-download-template.php:25
+msgid "Download Poster"
+msgstr "Скачать плакат"
+
+#: common/class-pdf-generator-for-wp-common.php:455
+msgid "Please find these attachment"
+msgstr "Пожалуйста, найдите это вложение"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:44
+msgid "With our PDF Generator for WordPress plugin, you can:"
+msgstr "С помощью нашего плагина PDF Generator for WordPress вы можете:"
+
+#: admin/partials/pdf-generator-for-wp-overview.php:34
+msgid "What is PDF Generator?"
+msgstr "Что PDF Generator?"
+
+#: admin/partials/pdf-generator-for-wp-admin-dashboard.php:52
+msgid "There might be some error, Please reload the page and try again."
+msgstr "Возможно, произошла ошибка. Обновите страницу и повторите попытку."
+
+#: admin/partials/pdf-generator-for-wp-admin-dashboard.php:49
+msgid "Settings saved successfully !"
+msgstr "Настройки успешно сохранены"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2339
+#: admin/class-pdf-generator-for-wp-admin.php:2340
+msgid "Remove Doc"
+msgstr "Удалить документ"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2308
+msgid "Enable this to give access to Guests to Download Posters."
+msgstr "Включите это, чтобы предоставить гостям доступ к загрузке плакатов."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2306
+msgid "Access to Guests"
+msgstr "Доступ к гостям"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2295
+msgid "Enable this to give access to Logged in users to download Posters."
+msgstr "Включите этот параметр, чтобы предоставить вошедшим в систему пользователям доступ к загрузке плакатов."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2293
+msgid "Access to Users"
+msgstr "Доступ к пользователям"
+
+#: admin/class-pdf-generator-for-wp-admin.php:2225
+msgid "These meta fields will be shown on PDF."
+msgstr "Эти метаполя будут показаны в PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2223
+msgid "Meta Fields in "
+msgstr "Мета-поля в "
+
+#: admin/class-pdf-generator-for-wp-admin.php:2215
+msgid "selecting this will show the meta fields on PDF."
+msgstr "при выборе этого параметра метаполя в PDF будут показаны."
+
+#: admin/class-pdf-generator-for-wp-admin.php:2213
+msgid "Show Meta Fields For "
+msgstr "Показать метаполя для "
+
+#: admin/class-pdf-generator-for-wp-admin.php:2157
+msgid "Reset settings"
+msgstr "Сбросить настройки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1576
+msgid "C6"
+msgstr "C6"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1357
+msgid "Include Footer"
+msgstr "Включить нижний колонтитул"
+
+#: admin/class-pdf-generator-for-wp-admin.php:625
+#: admin/class-pdf-generator-for-wp-admin.php:1149
+#: admin/class-pdf-generator-for-wp-admin.php:1318
+#: admin/class-pdf-generator-for-wp-admin.php:1491
+#: admin/class-pdf-generator-for-wp-admin.php:2099
+#: admin/class-pdf-generator-for-wp-admin.php:2166
+#: admin/class-pdf-generator-for-wp-admin.php:2271
+#: admin/class-pdf-generator-for-wp-admin.php:2348
+#: admin/class-pdf-generator-for-wp-admin.php:2569
+#: admin/class-pdf-generator-for-wp-admin.php:2934
+#: admin/class-pdf-generator-for-wp-admin.php:3487
+msgid "Save Settings"
+msgstr "Сохранить Настройки"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1309
+#: admin/class-pdf-generator-for-wp-admin.php:1479
+#: admin/class-pdf-generator-for-wp-admin.php:1913
+msgid "top"
+msgstr "сверху"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1303
+msgid "The greater the value in the Header Top, more will be the header length down from the top. Accepted values are positive and negative. If there exists an issue with the header placement, the header top value should be changed."
+msgstr "Чем больше значение в Верхнем заголовке, тем больше будет длина заголовка вниз от вершины. Принятые значения бывают положительными и отрицательными. Если существует проблема с размещением заголовка, следует изменить верхнее значение заголовка."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1301
+msgid "Header Top Placement"
+msgstr "Верхнее размещение заголовка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1296
+#: admin/class-pdf-generator-for-wp-admin.php:1416
+msgid "font size"
+msgstr "размер шрифта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1291
+msgid "Please choose font size to display in the header"
+msgstr "Пожалуйста, выберите размер шрифта для отображения в заголовке"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1289
+#: admin/class-pdf-generator-for-wp-admin.php:1409
+msgid "Choose Font Size"
+msgstr "Выберите размер шрифта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1285
+#: admin/class-pdf-generator-for-wp-admin.php:1405
+msgid "font style"
+msgstr "стиль шрифта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1280
+msgid "Please choose font style to display in the header"
+msgstr "Пожалуйста, выберите стиль шрифта для отображения в заголовке"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1278
+#: admin/class-pdf-generator-for-wp-admin.php:1398
+msgid "Choose Font Style"
+msgstr "Выберите стиль шрифта"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1268
+msgid "Please enter width to display in the header accepted values are in px, please enter number only"
+msgstr "Введите ширину для отображения в заголовке. Допустимые значения указаны в пикселях. Введите только число."
+
+#: admin/class-pdf-generator-for-wp-admin.php:1266
+msgid "Header Width"
+msgstr "Ширина заголовка"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1129
+#: admin/class-pdf-generator-for-wp-admin.php:1140
+#: admin/class-pdf-generator-for-wp-admin.php:1263
+#: admin/class-pdf-generator-for-wp-admin.php:1383
+#: admin/class-pdf-generator-for-wp-admin.php:1633
+#: admin/class-pdf-generator-for-wp-admin.php:1715
+#: admin/class-pdf-generator-for-wp-admin.php:2007
+msgid "color"
+msgstr "цвет"
+
+#: admin/class-pdf-generator-for-wp-admin.php:835
+msgid "After Share Button"
+msgstr "После кнопки «Поделиться»"
+
+#: admin/class-pdf-generator-for-wp-admin.php:536
+msgid "File name will be used as the name of the PDF generated."
+msgstr "Имя файла будет использоваться в качестве имени созданного PDF-файла."
+
+#: admin/class-pdf-generator-for-wp-admin.php:534
+msgid "Default File Name"
+msgstr "Имя файла по умолчанию"
+
+#: admin/class-pdf-generator-for-wp-admin.php:511
+msgid "Open Window"
+msgstr "Открытое окно"
+
+#: admin/class-pdf-generator-for-wp-admin.php:510
+msgid "Download Locally"
+msgstr "Скачать локально"
+
+#: admin/class-pdf-generator-for-wp-admin.php:509
+#: admin/class-pdf-generator-for-wp-admin.php:542
+#: admin/class-pdf-generator-for-wp-admin.php:822
+#: admin/class-pdf-generator-for-wp-admin.php:944
+#: admin/class-pdf-generator-for-wp-admin.php:959
+#: admin/class-pdf-generator-for-wp-admin.php:1176
+#: admin/class-pdf-generator-for-wp-admin.php:1344
+#: admin/class-pdf-generator-for-wp-admin.php:1541
+#: admin/class-pdf-generator-for-wp-admin.php:1553
+#: admin/class-pdf-generator-for-wp-admin.php:1681
+#: admin/class-pdf-generator-for-wp-admin.php:3040
+msgid "Select option"
+msgstr "Выберите опцию"
+
+#: admin/class-pdf-generator-for-wp-admin.php:502
+msgid "Please choose either to download or open window."
+msgstr "Пожалуйста, выберите либо загрузить, либо открыть окно."
+
+#: admin/class-pdf-generator-for-wp-admin.php:500
+msgid "PDF Download Option"
+msgstr "Возможность загрузки PDF-файла"
+
+#: admin/class-pdf-generator-for-wp-admin.php:493
+msgid "Author name will be shown on PDF."
+msgstr "Имя автора будет показано в PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:491
+msgid "Display Author Name"
+msgstr "Показывать имя автора"
+
+#: admin/class-pdf-generator-for-wp-admin.php:475
+msgid "Post date will be shown on PDF."
+msgstr "Дата публикации будет показана в PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:473
+msgid "Display Post Date"
+msgstr "Отображать дату публикации"
+
+#: admin/class-pdf-generator-for-wp-admin.php:466
+msgid "Taxonomy will be shown on PDF( works for all post types ) this also includes category and tags for posts."
+msgstr "Таксономия будет показана в PDF (работает для всех типов сообщений), включая категории и теги для сообщений."
+
+#: admin/class-pdf-generator-for-wp-admin.php:464
+msgid "Include Taxonomy"
+msgstr "Включить таксономию"
+
+#: admin/class-pdf-generator-for-wp-admin.php:457
+msgid "Tags will be shown on PDF( for post )."
+msgstr "Теги будут показаны в PDF (для публикации)."
+
+#: pdf-generator-for-wp.php:107 pdf-generator-for-wp.php:132
+msgid "PDF Generator For WordPress"
+msgstr "PDF Generator For WordPress"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1590
+msgid "Ledger"
+msgstr "Леджер"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1589
+msgid "Executive"
+msgstr "Исполнительный"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1588
+msgid "Legal"
+msgstr "Юридическая фирма"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1587
+msgid "Letter"
+msgstr "Буква"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1586
+msgid "SRA4"
+msgstr "SRA4"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1585
+msgid "SRA3"
+msgstr "SRA3"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1584
+msgid "SRA2"
+msgstr "SRA2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1583
+msgid "SRA1"
+msgstr "SRA1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1582
+msgid "SRA0"
+msgstr "SRA0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1581
+msgid "RA4"
+msgstr "RA4"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1580
+msgid "RA3"
+msgstr "RA3"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1579
+msgid "RA2"
+msgstr "RA2"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1578
+msgid "RA1"
+msgstr "RA1"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1577
+msgid "RA0"
+msgstr "RA0"
+
+#: admin/class-pdf-generator-for-wp-admin.php:844
+msgid "Logged in Users"
+msgstr "Вошедшие пользователи"
+
+#: admin/class-pdf-generator-for-wp-admin.php:455
+msgid "Include Tag"
+msgstr "Включить тег"
+
+#: common/class-pdf-generator-for-wp-common.php:455
+msgid "document form site"
+msgstr "сайт формы документа"
+
+#: common/class-pdf-generator-for-wp-common.php:146
+msgid "Email Submitted Successfully."
+msgstr "Электронная почта успешно отправлена."
+
+#: common/class-pdf-generator-for-wp-common.php:141
+msgid "Please Enter Valid Email Address to Receive Attachment."
+msgstr "Пожалуйста, введите действительный адрес электронной почты, чтобы получить вложение."
+
+#: common/class-pdf-generator-for-wp-common.php:81
+msgid "Some unexpected error occurred. Kindly Resubmit again"
+msgstr "Произошла непредвиденная ошибка. Пожалуйста, отправьте еще раз"
+
+#: common/class-pdf-generator-for-wp-common.php:80
+msgid "Please wait...."
+msgstr "Пожалуйста, подождите...."
+
+#: onboarding/templates/pdf-generator-for-wp-deactivation-template.php:43
+msgid "Skip and Deactivate Now"
+msgstr "Пропустить и отключить сейчас"
+
+#: onboarding/templates/pdf-generator-for-wp-deactivation-template.php:33
+msgid "May we have a little info about why you are deactivating?"
+msgstr "Можно немного узнать, почему вы деактивируете?"
+
+#: onboarding/templates/pdf-generator-for-wp-onboarding-template.php:39
+msgid "Skip For Now"
+msgstr "Пропустить сейчас"
+
+#: onboarding/templates/pdf-generator-for-wp-onboarding-template.php:28
+msgid "We love making new friends! Subscribe below and we promise to keep you up-to-date with our latest new plugins, updates, awesome deals and a few special offers."
+msgstr "Мы любим заводить новых друзей! Подпишитесь ниже, и мы обещаем держать вас в курсе наших последних новых плагинов, обновлений, замечательных предложений и нескольких специальных предложений."
+
+#: admin/partials/pdf-generator-for-wp-admin-dashboard.php:43
+#: pdf-generator-for-wp.php:331
+msgid "Support"
+msgstr "Служба поддержки"
+
+#: admin/partials/pdf-generator-for-wp-admin-dashboard.php:38
+#: admin/partials/pdf-generator-for-wp-admin-dashboard.php:40
+#: pdf-generator-for-wp.php:329
+msgid "Documentation"
+msgstr "Документация"
+
+#: pdf-generator-for-wp.php:312
+msgid "Settings"
+msgstr "Настройки"
+
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:67
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:92
+msgid "Submit"
+msgstr "Применить"
+
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:64
+msgid "Use account Email ID instead."
+msgstr "Вместо этого используйте идентификатор электронной почты учетной записи."
+
+#: admin/class-pdf-generator-for-wp-admin.php:3159
+#: admin/class-pdf-generator-for-wp-admin.php:3452
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:59
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:88
+msgid "email"
+msgstr "электронная почта"
+
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:57
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:86
+msgid "Email ID"
+msgstr "Email ID"
+
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:40
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:53
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:82
+msgid "Please Enter Your Email ID"
+msgstr "Пожалуйста, введите свой адрес электронной почты"
+
+#: public/templates/pdf-generator-for-wp-public-email-storage-modal-template.php:40
+#: public/templates/pdf-generator-for-wp-public-pdf-generate-button-template.php:55
+#: public/templates/pdf-generator-for-wp-public-pdf-generate-button-template.php:73
+msgid "Generate PDF"
+msgstr "Сгенерировать PDF-файл"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:730
+msgid "Unexpected Error Occurred"
+msgstr "Произошла непредвиденная ошибка"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:492
+msgid "Reason"
+msgstr "Причина"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:373
+#: includes/class-pdf-generator-for-wp-talk-to-expert-form.php:179
+msgid "Contact Number"
+msgstr "Контактный телефон"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:368
+msgid "What is your contact number?"
+msgstr "Какой у вас контактный номер?"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:356
+msgid "What is the best email address to contact you?"
+msgstr "По какому адресу электронной почты лучше всего с вами связаться?"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:325
+msgid "Industry Type"
+msgstr "Тип отрасли"
+
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:319
+msgid "What industry defines your business?"
+msgstr "Какая отрасль определяет ваш бизнес?"
+
+#. Plugin URI of the plugin
+#: pdf-generator-for-wp.php
+msgid "https://wordpress.org/plugins/pdf-generator-for-wp/"
+msgstr "https://wordpress.org/plugins/pdf-generator-for-wp/"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1258
+msgid "Please choose text color to display in the header"
+msgstr "Пожалуйста, выберите цвет текста для отображения в заголовке"
+
+#: admin/class-pdf-generator-for-wp-admin.php:978
+msgid "PDF Icon will be aligned according to the selected value."
+msgstr "Значок PDF будет выровнен в соответствии с выбранным значением."
+
+#: admin/class-pdf-generator-for-wp-admin.php:976
+msgid "PDF Icon Alignment"
+msgstr "Выравнивание значков PDF-файлов"
+
+#: admin/class-pdf-generator-for-wp-admin.php:967
+msgid "PDF Icon will be shown after selected space."
+msgstr "Значок PDF будет отображаться после выделенного места."
+
+#: admin/class-pdf-generator-for-wp-admin.php:965
+msgid "Show PDF Icon"
+msgstr "Показать значок PDF"
+
+#: admin/class-pdf-generator-for-wp-admin.php:952
+msgid "Please choose either to direct download or to email guest."
+msgstr "Пожалуйста, выберите либо прямую загрузку, либо электронное письмо гостю."
+
+#: admin/class-pdf-generator-for-wp-admin.php:950
+msgid "Direct Download or Email Guest"
+msgstr "Прямая загрузка или электронное письмо гостю"
+
+#: admin/class-pdf-generator-for-wp-admin.php:946
+#: admin/class-pdf-generator-for-wp-admin.php:961
+#: admin/class-pdf-generator-for-wp-admin.php:3153
+#: admin/partials/pdf_templates/pdf-generator-for-wp-invoice-share-helper.php:76
+#: includes/class-pdf-generator-for-wp-onboarding-steps.php:360
+msgid "Email"
+msgstr "E-mail"
+
+#: admin/class-pdf-generator-for-wp-admin.php:945
+#: admin/class-pdf-generator-for-wp-admin.php:960
+msgid "Direct Download"
+msgstr "Прямое скачивание"
+
+#: admin/class-pdf-generator-for-wp-admin.php:937
+msgid "Please choose either to direct download or to email user."
+msgstr "Пожалуйста, выберите либо прямую загрузку, либо отправку пользователю по электронной почте."
+
+#: admin/class-pdf-generator-for-wp-admin.php:935
+msgid "Direct Download or Email User"
+msgstr "Прямая загрузка или электронное письмо пользователю"
+
+#: admin/class-pdf-generator-for-wp-admin.php:859
+msgid "Enable this to give access to guest users to download PDF."
+msgstr "Включите это, чтобы предоставить гостевым пользователям доступ для загрузки PDF."
+
+#: admin/class-pdf-generator-for-wp-admin.php:857
+msgid "Guest"
+msgstr "Гость"
+
+#: admin/class-pdf-generator-for-wp-admin.php:846
+msgid "Enable this to give access to logged in users to download PDF."
+msgstr "Включите это, чтобы предоставить вошедшим в систему пользователям доступ к загрузке PDF."
+
+#: admin/partials/pdf-generator-for-wp-overview.php:37
+msgid ""
+"PDF Generator allows you to share the content on your website in more than one way. You can convert your posts, product pages, and blogs into PDF files to make them available offline. There are various utilities allowing users and admins to generate PDF files of desired content. These range from dispersing your brand name through watermarks, customized headers and footers, and much more. \n"
+"\t\t\t\t\tPDF generator is one such plugin that will let you or your users generate PDF with personalized settings, also allowing access to emails of your leads and potential customers. The PDF Generator plugin is now upgraded to equip you with better control of the feature on your WordPress site."
+msgstr ""
+"PDF Generatorпозволяет вам делиться контентом на вашем веб-сайте несколькими способами. Вы можете конвертировать свои публикации, страницы продуктов и блоги в файлы PDF, чтобы сделать их доступными офлайн. Существуют различные утилиты, позволяющие пользователям и администраторам создавать PDF-файлы желаемого содержания. Они варьируются от распространения названия вашего бренда с помощью водяных знаков, индивидуальных верхних и нижних колонтитулов и многого другого. \n"
+"PDF Generator – это один из таких плагинов, который позволит вам или вашим пользователям создавать PDF-файлы с персонализированными настройками, а также предоставит доступ к электронной почте ваших потенциальных клиентов. Плагин PDF Generator теперь обновлен, чтобы предоставить вам лучший контроль над этой функцией на вашем сайте WordPress."
+
+#: pdf-generator-for-wp.php:328
+msgid "Demo"
+msgstr "Демо"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1366
+msgid "Tagline"
+msgstr "Краткое описание"
+
+#: admin/class-pdf-generator-for-wp-admin.php:1372
+msgid "tagline"
+msgstr "краткое описание"

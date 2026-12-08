@@ -69,15 +69,6 @@ class Sitemap extends SitemapAbstract {
 	public $offset = 0;
 
 	/**
-	 * Whether the sitemap is static.
-	 *
-	 * @since 4.4.2
-	 *
-	 * @var bool
-	 */
-	public $isStatic = false;
-
-	/**
 	 * Class constructor.
 	 *
 	 * @since 4.0.0
@@ -86,7 +77,6 @@ class Sitemap extends SitemapAbstract {
 		$this->content       = new Content();
 		$this->root          = new Root();
 		$this->query         = new Query();
-		$this->file          = new File();
 		$this->image         = new Image\Image();
 		$this->priority      = new Priority();
 		$this->output        = new Output();
@@ -108,12 +98,6 @@ class Sitemap extends SitemapAbstract {
 	 * @return void
 	 */
 	public function init() {
-		add_action( 'aioseo_static_sitemap_regeneration', [ $this, 'regenerateStaticSitemap' ] );
-
-		// Check if static files need to be updated.
-		add_action( 'wp_insert_post', [ $this, 'regenerateOnUpdate' ] );
-		add_action( 'edited_term', [ $this, 'regenerateStaticSitemap' ] );
-
 		add_action( 'admin_init', [ $this, 'detectStatic' ] );
 
 		$this->maybeAddHtaccessRewriteRules();
@@ -184,36 +168,7 @@ class Sitemap extends SitemapAbstract {
 	 * @return void
 	 */
 	public function detectStatic() {
-		$isGeneralSitemapStatic = aioseo()->options->sitemap->general->advancedSettings->enable &&
-			in_array( 'staticSitemap', aioseo()->internalOptions->internal->deprecatedOptions, true ) &&
-			! aioseo()->options->deprecated->sitemap->general->advancedSettings->dynamic;
-
-		if ( $isGeneralSitemapStatic ) {
-			Models\Notification::deleteNotificationByName( 'sitemap-static-files' );
-
-			return;
-		}
-
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		$files = list_files( get_home_path(), 1 );
-		if ( ! count( $files ) ) {
-			return;
-		}
-
-		$detectedFiles = [];
-		if ( ! $isGeneralSitemapStatic ) {
-			foreach ( $files as $filename ) {
-				if ( preg_match( '#.*sitemap.*#', (string) $filename ) ) {
-					// We don't want to delete the video sitemap here at all.
-					$isVideoSitemap = preg_match( '#.*video.*#', (string) $filename ) ? true : false;
-					if ( ! $isVideoSitemap ) {
-						$detectedFiles[] = $filename;
-					}
-				}
-			}
-		}
-
-		$this->maybeShowStaticSitemapNotification( $detectedFiles );
+		$this->maybeShowStaticSitemapNotification( $this->helpers->getStaticSitemapFiles() );
 	}
 
 	/**
@@ -256,54 +211,10 @@ class Sitemap extends SitemapAbstract {
 	}
 
 	/**
-	 * Regenerates the static sitemap files when a post is updated.
-	 *
-	 * @since 4.0.0
-	 *
-	 * @param  integer $postId The post ID.
-	 * @return void
-	 */
-	public function regenerateOnUpdate( $postId ) {
-		if ( aioseo()->helpers->isValidPost( $postId ) ) {
-			$this->scheduleRegeneration();
-		}
-	}
-
-	/**
-	 * Schedules an action to regenerate the static sitemap files.
-	 *
-	 * @since 4.0.5
-	 *
-	 * @return void
-	 */
-	public function scheduleRegeneration() {
-		try {
-			if (
-				! aioseo()->options->deprecated->sitemap->general->advancedSettings->dynamic &&
-				! as_next_scheduled_action( 'aioseo_static_sitemap_regeneration' )
-			) {
-				as_schedule_single_action( time() + 60, 'aioseo_static_sitemap_regeneration', [], 'aioseo' );
-			}
-		} catch ( \Exception $e ) {
-			// Do nothing.
-		}
-	}
-
-	/**
-	 * Regenerates the static sitemap files.
-	 *
-	 * @since 4.0.5
-	 *
-	 * @return void
-	 */
-	public function regenerateStaticSitemap() {
-		aioseo()->sitemap->file->generate();
-	}
-
-	/**
 	 * Generates the requested sitemap.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.3 Answer 200 for an existing sitemap with no entries, and 404 for one that doesn't exist.
 	 *
 	 * @return void
 	 */
@@ -321,16 +232,12 @@ class Sitemap extends SitemapAbstract {
 			global $sitepress_settings; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
 			// Before building the sitemap make sure links aren't translated.
 			// The setting should not be updated in the DB.
-			$sitepress_settings['auto_adjust_ids'] = 0; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+			$sitepress_settings['auto_adjust_ids'] = 0; // phpcs:ignore Squiz.NamingConventions.ValidVariableName, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 		}
-
-		// If requested sitemap should be static and doesn't exist, then generate it.
-		// We'll then serve it dynamically for the current request so that we don't serve a blank page.
-		$this->doesFileExist();
 
 		$options = aioseo()->options->noConflict();
 		if ( ! $options->sitemap->{aioseo()->sitemap->type}->enable ) {
-			$this->notFoundPage();
+			aioseo()->helpers->notFoundPage();
 
 			return;
 		}
@@ -349,8 +256,16 @@ class Sitemap extends SitemapAbstract {
 			}
 		}
 
-		if ( 0 === $total && empty( $entries ) ) {
-			status_header( 404 );
+		// Key this off the rendered entries rather than $total — the latter comes from a separate
+		// count query that skips filtering (e.g. attachments attached to unpublished parents), so it
+		// can be non-zero while there's nothing to output. A sitemap that exists but has no entries
+		// right now (e.g. a news sitemap with no posts in the last 24h) still answers 200, so browsers
+		// show its empty page and SEO Alerts read it as valid; a 204 would carry no page at all. One
+		// that doesn't exist (e.g. a disabled addon's URL falling through to here) is a 404.
+		if ( empty( $entries ) && ! aioseo()->sitemap->content->isKnownIndex() ) {
+			aioseo()->helpers->notFoundPage();
+
+			return;
 		}
 
 		$this->xsl->saveXslData(
@@ -360,37 +275,11 @@ class Sitemap extends SitemapAbstract {
 		);
 
 		$this->headers();
+		aioseo()->sitemap->xsl->sendViewHeaders();
 		aioseo()->sitemap->output->output( $entries );
 		aioseo()->addons->doAddonFunction( 'output', 'output', [ $entries ] );
 
 		exit;
-	}
-
-	/**
-	 * Checks if static file should be served and generates it if it doesn't exist.
-	 *
-	 * This essentially acts as a safety net in case a file doesn't exist yet or has been deleted.
-	 *
-	 * @since 4.0.0
-	 *
-	 * @return void
-	 */
-	protected function doesFileExist() {
-		aioseo()->addons->doAddonFunction( 'sitemap', 'doesFileExist' );
-
-		if (
-			'general' !== $this->type ||
-			! aioseo()->options->sitemap->general->advancedSettings->enable ||
-			! in_array( 'staticSitemap', aioseo()->internalOptions->internal->deprecatedOptions, true ) ||
-			aioseo()->options->sitemap->general->advancedSettings->dynamic
-		) {
-			return;
-		}
-
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		if ( isset( $_SERVER['REQUEST_URI'] ) && ! aioseo()->core->fs->exists( get_home_path() . sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) ) {
-			$this->scheduleRegeneration();
-		}
 	}
 
 	/**
@@ -404,21 +293,6 @@ class Sitemap extends SitemapAbstract {
 		$charset = aioseo()->helpers->getCharset();
 		header( "Content-Type: text/xml; charset=$charset", true );
 		header( 'X-Robots-Tag: noindex, follow', true );
-	}
-
-	/**
-	 * Redirects to a 404 Not Found page if the sitemap is disabled.
-	 *
-	 * @since 4.0.0
-	 *
-	 * @return void
-	 */
-	public function notFoundPage() {
-		global $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
-		$wp_query->set_404(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
-		status_header( 404 );
-		include get_404_template();
-		exit;
 	}
 
 	/**

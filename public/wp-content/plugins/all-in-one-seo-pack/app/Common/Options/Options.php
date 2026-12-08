@@ -37,8 +37,18 @@ class Options {
 			'norton'                    => [ 'type' => 'string' ],
 			'miscellaneousVerification' => [ 'type' => 'html' ]
 		],
+		'aiContent'        => [
+			'country'          => [ 'type' => 'string', 'default' => 'us' ],
+			'language'         => [ 'type' => 'string', 'default' => 'en' ],
+			'tone'             => [ 'type' => 'string', 'default' => 'formal' ],
+			'audience'         => [ 'type' => 'string', 'default' => 'general' ],
+			'imageQuality'     => [ 'type' => 'string', 'default' => 'medium' ],
+			'imageStyle'       => [ 'type' => 'string', 'default' => 'auto' ],
+			'imageAspectRatio' => [ 'type' => 'string', 'default' => 'landscape' ],
+			'imageModel'       => [ 'type' => 'string', 'default' => 'gemini-3.1-flash-image' ]
+		],
 		'breadcrumbs'      => [
-			'separator'             => [ 'type' => 'string', 'default' => '&raquo;' ],
+			'separator'             => [ 'type' => 'string', 'default' => '&raquo;', 'preserveHtml' => true ],
 			'homepageLink'          => [ 'type' => 'boolean', 'default' => true ],
 			'homepageLabel'         => [ 'type' => 'string', 'default' => 'Home' ],
 			'breadcrumbPrefix'      => [ 'type' => 'string', 'localized' => true, 'default' => '' ],
@@ -54,16 +64,31 @@ class Options {
 			'before' => [ 'type' => 'html' ],
 			'after'  => [
 				'type'    => 'html',
-				'default' => <<<TEMPLATE
-&lt;p&gt;The post #post_link first appeared on #site_link.&lt;/p&gt;
-TEMPLATE
+				'default' => '&lt;p&gt;The post #post_link first appeared on #site_link.&lt;/p&gt;'
 			]
 		],
 		'advanced'         => [
 			'truSeo'           => [ 'type' => 'boolean', 'default' => true ],
+			// Which object types TruSEO analyses. Taxonomies default to product categories only —
+			// a term carries no body content, so the analysis only makes sense where the
+			// description doubles as landing-page copy. Unregistered types are filtered out at
+			// read time, so this default is inert without WooCommerce.
+			'truSeoObjects'    => [
+				'postTypes'  => [
+					'all'      => [ 'type' => 'boolean', 'default' => true ],
+					'included' => [ 'type' => 'array', 'default' => [ 'post', 'page', 'product' ] ]
+				],
+				'taxonomies' => [
+					'all'      => [ 'type' => 'boolean', 'default' => false ],
+					'included' => [ 'type' => 'array', 'default' => [ 'product_cat' ] ]
+				]
+			],
 			'headlineAnalyzer' => [ 'type' => 'boolean', 'default' => true ],
 			'seoAnalysis'      => [ 'type' => 'boolean', 'default' => true ],
-			'dashboardWidgets' => [ 'type' => 'array', 'default' => [ 'seoSetup', 'seoOverview', 'seoNews' ] ],
+			'spellChecker'     => [ 'type' => 'boolean', 'default' => true ],
+			'highlighter'      => [ 'type' => 'boolean', 'default' => true ],
+			'highlighterStyle' => [ 'type' => 'string', 'default' => 'underline' ],
+			'dashboardWidgets' => [ 'type' => 'array', 'default' => [ 'seoSetup', 'seoChecklist', 'seoOverview', 'seoNews' ] ],
 			'announcements'    => [ 'type' => 'boolean', 'default' => true ],
 			'postTypes'        => [
 				'all'      => [ 'type' => 'boolean', 'default' => true ],
@@ -163,6 +188,25 @@ TEMPLATE
 					'excludeTerms'  => [ 'type' => 'array', 'default' => [] ]
 				]
 			],
+			'llms'    => [
+				'enable'           => [ 'type' => 'boolean', 'default' => false ],
+				'convertToMd'      => [ 'type' => 'boolean', 'default' => false ],
+				'advancedSettings' => [
+					'title'           => [ 'type' => 'string', 'localized' => true, 'default' => '#site_title' ],
+					'description'     => [ 'type' => 'string', 'localized' => true, 'default' => '#tagline' ],
+					'linksPerPostTax' => [ 'type' => 'number', 'default' => 1000 ],
+					'postTypes'       => [
+						'all'      => [ 'type' => 'boolean', 'default' => true ],
+						'included' => [ 'type' => 'array', 'default' => [ 'post', 'page', 'product' ] ]
+					],
+					'taxonomies'      => [
+						'all'      => [ 'type' => 'boolean', 'default' => true ],
+						'included' => [ 'type' => 'array', 'default' => [] ],
+					],
+					'excludePosts'    => [ 'type' => 'array', 'default' => [] ],
+					'excludeTerms'    => [ 'type' => 'array', 'default' => [] ]
+				]
+			],
 		],
 		'social'           => [
 			'profiles' => [
@@ -186,6 +230,8 @@ TEMPLATE
 					'myspaceUrl'      => [ 'type' => 'string' ],
 					'googlePlacesUrl' => [ 'type' => 'string' ],
 					'wordPressUrl'    => [ 'type' => 'string' ],
+					'blueskyUrl'      => [ 'type' => 'string' ],
+					'threadsUrl'      => [ 'type' => 'string' ]
 				],
 				'additionalUrls' => [ 'type' => 'string' ]
 			],
@@ -240,7 +286,7 @@ TEMPLATE
 		],
 		'searchAppearance' => [
 			'global'   => [
-				'separator'       => [ 'type' => 'string', 'default' => '&#45;' ],
+				'separator'       => [ 'type' => 'string', 'default' => '&#45;', 'preserveHtml' => true ],
 				'siteTitle'       => [ 'type' => 'string', 'localized' => true, 'default' => '#site_title #separator_sa #tagline' ],
 				'metaDescription' => [ 'type' => 'string', 'localized' => true, 'default' => '#tagline' ],
 				'keywords'        => [ 'type' => 'string', 'localized' => true ],
@@ -282,7 +328,6 @@ TEMPLATE
 					'maxVideoPreview'   => [ 'type' => 'number', 'default' => -1 ],
 					'maxImagePreview'   => [ 'type' => 'string', 'default' => 'large' ]
 				],
-				'sitelinks'                    => [ 'type' => 'boolean', 'default' => true ],
 				'noIndexEmptyCat'              => [ 'type' => 'boolean', 'default' => true ],
 				'removeStopWords'              => [ 'type' => 'boolean', 'default' => false ],
 				'useKeywords'                  => [ 'type' => 'boolean', 'default' => false ],
@@ -315,9 +360,29 @@ TEMPLATE
 						'paginated'      => [ 'type' => 'boolean', 'default' => false ]
 					]
 				],
+				'unwantedBots'                 => [
+					'all'      => [ 'type' => 'boolean', 'default' => false ],
+					'settings' => [
+						'googleAdsBot'             => [ 'type' => 'boolean', 'default' => false ],
+						'openAiGptBot'             => [ 'type' => 'boolean', 'default' => false ],
+						'commonCrawlCcBot'         => [ 'type' => 'boolean', 'default' => false ],
+						'googleGeminiVertexAiBots' => [ 'type' => 'boolean', 'default' => false ]
+					]
+				],
+				'searchCleanup'                => [
+					'enable'   => [ 'type' => 'boolean', 'default' => false ],
+					'settings' => [
+						'maxAllowedNumberOfChars' => [ 'type' => 'number', 'default' => 50 ],
+						'emojisAndSymbols'        => [ 'type' => 'boolean', 'default' => false ],
+						'commonPatterns'          => [ 'type' => 'boolean', 'default' => false ],
+						'redirectPrettyUrls'      => [ 'type' => 'boolean', 'default' => false ],
+						'preventCrawling'         => [ 'type' => 'boolean', 'default' => false ]
+					]
+				],
 				'blockArgs'                    => [
-					'enable'        => [ 'type' => 'boolean', 'default' => false ],
-					'logsRetention' => [ 'type' => 'string', 'default' => '{"label":"1 week","value":"week"}' ]
+					'enable'                => [ 'type' => 'boolean', 'default' => false ],
+					'optimizeUtmParameters' => [ 'type' => 'boolean', 'default' => false ],
+					'logsRetention'         => [ 'type' => 'string', 'default' => '{"label":"1 week","value":"week"}' ]
 				],
 				'removeCategoryBase'           => [ 'type' => 'boolean', 'default' => false ]
 			],
@@ -413,6 +478,16 @@ TEMPLATE
 					'lastTime' => [ 'type' => 'string' ],
 					'data'     => [ 'type' => 'string' ],
 				]
+			],
+			'seoAlerts'    => [
+				'enable'         => [ 'type' => 'boolean', 'default' => true ],
+				'alerts'         => [
+					'noindexHomepage' => [ 'type' => 'boolean', 'default' => true ],
+					'robotsTxtError'  => [ 'type' => 'boolean', 'default' => true ],
+					'xmlSitemapError' => [ 'type' => 'boolean', 'default' => true ]
+				],
+				'recipients'     => [ 'type' => 'array', 'default' => [] ],
+				'slackMemberIds' => [ 'type' => 'array', 'default' => [] ]
 			]
 		],
 		'deprecated'       => [
@@ -433,25 +508,6 @@ TEMPLATE
 					'excludePosts'                           => [ 'type' => 'array', 'default' => [] ],
 					'excludeTerms'                           => [ 'type' => 'array', 'default' => [] ],
 					'noPaginationForCanonical'               => [ 'type' => 'boolean', 'default' => true ]
-				]
-			],
-			'sitemap'          => [
-				'general' => [
-					'advancedSettings' => [
-						'dynamic' => [ 'type' => 'boolean', 'default' => true ]
-					]
-				]
-			],
-			'tools'            => [
-				'blocker' => [
-					'blockBots'    => [ 'type' => 'boolean' ],
-					'blockReferer' => [ 'type' => 'boolean' ],
-					'track'        => [ 'type' => 'boolean' ],
-					'custom'       => [
-						'enable'  => [ 'type' => 'boolean' ],
-						'bots'    => [ 'type' => 'html', 'default' => '' ],
-						'referer' => [ 'type' => 'html', 'default' => '' ]
-					]
 				]
 			]
 		],
@@ -538,10 +594,10 @@ TEMPLATE
 
 		$hasInitialized = true;
 
-		$this->defaults['deprecated']['tools']['blocker']['custom']['bots']['default']         = implode( "\n", aioseo()->badBotBlocker->getBotList() );
-		$this->defaults['deprecated']['tools']['blocker']['custom']['referer']['default']      = implode( "\n", aioseo()->badBotBlocker->getRefererList() );
+		$siteLogoUrl = aioseo()->helpers->getSiteLogoUrl();
 
-		$this->defaults['searchAppearance']['global']['schema']['organizationLogo']['default'] = aioseo()->helpers->getSiteLogoUrl() ? aioseo()->helpers->getSiteLogoUrl() : '';
+		$this->defaults['searchAppearance']['global']['schema']['organizationLogo']['default'] = $siteLogoUrl ? $siteLogoUrl : '';
+		$this->defaults['searchAppearance']['global']['schema']['personLogo']['default']       = $siteLogoUrl ? $siteLogoUrl : '';
 
 		$this->defaults['advanced']['emailSummary']['recipients']['default'] = [
 			[
@@ -589,21 +645,18 @@ TEMPLATE
 	 * @return void
 	 */
 	public function sanitizeAndSave( $options ) {
-		$sitemapOptions                  = ! empty( $options['sitemap'] ) ? $options['sitemap'] : null;
-		$oldSitemapOptions               = aioseo()->options->sitemap->all();
-		$generalSitemapOptions           = ! empty( $options['sitemap']['general'] ) ? $options['sitemap']['general'] : null;
-		$oldGeneralSitemapOptions        = aioseo()->options->sitemap->general->all();
-		$deprecatedGeneralSitemapOptions = ! empty( $options['deprecated']['sitemap']['general'] )
-				? $options['deprecated']['sitemap']['general']
-				: null;
-		$oldDeprecatedGeneralSitemapOptions = aioseo()->options->deprecated->sitemap->general->all();
-		$oldPhoneOption                     = aioseo()->options->searchAppearance->global->schema->phone;
-		$phoneNumberOptions                 = isset( $options['searchAppearance']['global']['schema']['phone'] )
+		$sitemapOptions     = ! empty( $options['sitemap'] ) ? $options['sitemap'] : null;
+		$oldSitemapOptions  = aioseo()->options->sitemap->all();
+		$oldPhoneOption     = aioseo()->options->searchAppearance->global->schema->phone;
+		$phoneNumberOptions = isset( $options['searchAppearance']['global']['schema']['phone'] )
 				? $options['searchAppearance']['global']['schema']['phone']
 				: null;
 		$oldHtmlSitemapUrl = aioseo()->options->sitemap->html->pageUrl;
 		$logsRetention     = isset( $options['searchAppearance']['advanced']['blockArgs']['logsRetention'] ) ? $options['searchAppearance']['advanced']['blockArgs']['logsRetention'] : null;
 		$oldLogsRetention  = aioseo()->options->searchAppearance->advanced->blockArgs->logsRetention;
+
+		$oldLlmsOptions = aioseo()->options->sitemap->llms->all();
+		$llmsOptions    = isset( $options['sitemap']['llms'] ) ? $options['sitemap']['llms'] : null;
 
 		// Remove category base.
 		$removeCategoryBase    = isset( $options['searchAppearance']['advanced']['removeCategoryBase'] ) ? $options['searchAppearance']['advanced']['removeCategoryBase'] : null;
@@ -618,6 +671,8 @@ TEMPLATE
 		}
 
 		$this->sanitizeEmailSummary( $options );
+		$this->sanitizeSeoAlerts( $options );
+		$this->sanitizeRobotsRules( $options );
 
 		// First, recursively replace the new options into the cached state.
 		// It's important we use the helper method since we want to replace populated arrays with empty ones if needed (when a setting was cleared out).
@@ -675,20 +730,28 @@ TEMPLATE
 			}
 		}
 
-		// If sitemap settings were changed, static files need to be regenerated.
 		if (
-			! empty( $deprecatedGeneralSitemapOptions ) &&
-			! empty( $generalSitemapOptions )
+			! empty( $llmsOptions ) &&
+			aioseo()->helpers->arraysDifferent( $oldLlmsOptions, $llmsOptions )
 		) {
-			if (
-				(
-					aioseo()->helpers->arraysDifferent( $oldGeneralSitemapOptions, $generalSitemapOptions ) ||
-					aioseo()->helpers->arraysDifferent( $oldDeprecatedGeneralSitemapOptions, $deprecatedGeneralSitemapOptions )
-				) &&
-				$generalSitemapOptions['advancedSettings']['enable'] &&
-				! $deprecatedGeneralSitemapOptions['advancedSettings']['dynamic']
-			) {
-				aioseo()->sitemap->scheduleRegeneration();
+			if ( $llmsOptions['enable'] ) {
+				if ( $oldLlmsOptions['enable'] ) {
+					// If it was enabled before, we need to schedule a single generation.
+					aioseo()->llms->scheduleSingleGenerationForLlmsTxt();
+				} else {
+					// Otherwise we need to schedule a recurrent generation.
+					aioseo()->llms->scheduleRecurrentGenerationForLlmsTxt();
+				}
+			} else {
+				aioseo()->actionScheduler->unschedule( aioseo()->llms->llmsTxtSingleAction );
+				aioseo()->actionScheduler->unschedule( aioseo()->llms->llmsTxtRecurrentAction );
+				aioseo()->llms->deleteLlmsFile();
+
+				// Lite has no enableFull toggle, so clear any llms-full.txt (and its leftover
+				// actions) a prior Pro install left behind. On Pro the enableFull branch handles it.
+				if ( ! aioseo()->pro ) {
+					aioseo()->llms->cleanupLlmsFullTxt();
+				}
 			}
 		}
 
@@ -721,28 +784,94 @@ TEMPLATE
 	 * @return void
 	 */
 	private function sanitizeEmailSummary( &$options ) {
-		foreach ( ( $options['advanced']['emailSummary']['recipients'] ?? [] ) as $k => &$recipient ) {
-			$recipient['email'] = is_email( $recipient['email'] );
+		if ( ! isset( $options['advanced']['emailSummary']['recipients'] ) || ! is_array( $options['advanced']['emailSummary']['recipients'] ) ) {
+			return;
+		}
 
-			// Remove empty emails.
-			if ( empty( $recipient['email'] ) ) {
-				unset( $options['advanced']['emailSummary']['recipients'][ $k ] );
-
+		$recipients = [];
+		foreach ( $options['advanced']['emailSummary']['recipients'] as $recipient ) {
+			$email = is_array( $recipient ) && is_string( $recipient['email'] ?? null ) ? trim( $recipient['email'] ) : '';
+			if ( ! is_email( $email ) ) {
 				continue;
 			}
 
-			// Remove duplicate emails with the same frequency.
-			foreach ( $options['advanced']['emailSummary']['recipients'] as $k2 => $recipient2 ) {
-				if (
-					$k !== $k2 &&
-					$recipient['email'] === $recipient2['email'] &&
-					$recipient['frequency'] === $recipient2['frequency']
-				) {
-					unset( $options['advanced']['emailSummary']['recipients'][ $k ] );
-
-					break;
-				}
+			// The same address may get several frequencies, but each one only once. Mailboxes are case-insensitive in practice.
+			$frequency = is_string( $recipient['frequency'] ?? null ) ? $recipient['frequency'] : '';
+			$key       = strtolower( $email ) . '|' . $frequency;
+			if ( isset( $recipients[ $key ] ) ) {
+				continue;
 			}
+
+			$recipients[ $key ] = array_merge( $recipient, [ 'email' => $email ] );
+		}
+
+		$options['advanced']['emailSummary']['recipients'] = array_values( $recipients );
+	}
+
+	/**
+	 * Sanitizes the robots.txt rules.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  array $options All options, passed by reference.
+	 * @return void
+	 */
+	private function sanitizeRobotsRules( &$options ) {
+		if ( isset( $options['tools']['robots']['rules'] ) && is_array( $options['tools']['robots']['rules'] ) ) {
+			$options['tools']['robots']['rules'] = aioseo()->robotsTxt->sanitizeRuleValues( $options['tools']['robots']['rules'] );
+		}
+	}
+
+	/**
+	 * Sanitizes the SEO Alerts options.
+	 *
+	 * NOTE: Drops invalid and duplicate email recipients, and routes the Slack webhook URL to sensitive options
+	 * so it isn't exposed through the readable options endpoint. The webhook is only touched when
+	 * the key is present (the user changed it); a non-empty but invalid URL is left unchanged.
+	 *
+	 * @since 4.9.9
+	 *
+	 * @param  array $options All options, passed by reference.
+	 * @return void
+	 */
+	private function sanitizeSeoAlerts( &$options ) {
+		if ( ! isset( $options['tools']['seoAlerts'] ) ) {
+			return;
+		}
+
+		if ( isset( $options['tools']['seoAlerts']['recipients'] ) && is_array( $options['tools']['seoAlerts']['recipients'] ) ) {
+			$recipients = [];
+			foreach ( $options['tools']['seoAlerts']['recipients'] as $recipient ) {
+				$email = is_array( $recipient ) && is_string( $recipient['email'] ?? null ) ? trim( $recipient['email'] ) : '';
+				if ( ! is_email( $email ) ) {
+					continue;
+				}
+
+				// Mailboxes are case-insensitive in practice, so "A@x.com" and "a@x.com" would get the alert twice.
+				$key = strtolower( $email );
+				if ( isset( $recipients[ $key ] ) ) {
+					continue;
+				}
+
+				$recipients[ $key ] = array_merge( $recipient, [ 'email' => $email ] );
+			}
+
+			$options['tools']['seoAlerts']['recipients'] = array_values( $recipients );
+		}
+
+		if ( ! isset( $options['tools']['seoAlerts']['slackWebhookUrl'] ) ) {
+			return;
+		}
+
+		$webhookUrl = esc_url_raw( trim( (string) $options['tools']['seoAlerts']['slackWebhookUrl'] ) );
+
+		// Never keep the webhook URL in the regular (publicly-readable) options.
+		unset( $options['tools']['seoAlerts']['slackWebhookUrl'] );
+
+		if ( '' === $webhookUrl ) {
+			aioseo()->sensitiveOptions->set( 'seoAlertsSlackWebhookUrl', '' );
+		} elseif ( aioseo()->seoAlerts->slack->isValidWebhookUrl( $webhookUrl ) ) {
+			aioseo()->sensitiveOptions->set( 'seoAlertsSlackWebhookUrl', $webhookUrl );
 		}
 	}
 
@@ -806,5 +935,27 @@ TEMPLATE
 			flush_rewrite_rules();
 			delete_option( 'aioseo_flush_rewrite_rules_flag' );
 		}
+	}
+
+	/**
+	 * Strips the SEO Alerts contacts from the given options when the current user can't manage Tools.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  array $options All options.
+	 * @return array          The options, safe to send to the current user.
+	 */
+	public function removeNotAllowedSensitiveData( $options ) {
+		if (
+			! isset( $options['tools']['seoAlerts'] ) ||
+			! in_array( 'tools', aioseo()->access->getNotAllowedOptions(), true )
+		) {
+			return $options;
+		}
+
+		$options['tools']['seoAlerts']['recipients']     = [];
+		$options['tools']['seoAlerts']['slackMemberIds'] = [];
+
+		return $options;
 	}
 }

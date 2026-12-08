@@ -187,6 +187,55 @@ class Tags {
 			'tax_name',
 			'taxonomy_title'
 		],
+		'pageDescription'     => [
+			'author_first_name',
+			'author_last_name',
+			'author_name',
+			'current_date',
+			'current_day',
+			'current_month',
+			'current_year',
+			'custom_field',
+			'permalink',
+			'post_content',
+			'post_date',
+			'post_day',
+			'post_excerpt_only',
+			'post_excerpt',
+			'post_month',
+			'post_title',
+			'post_year',
+			'separator_sa',
+			'site_title',
+			'tagline',
+			'tax_name',
+			'taxonomy_title'
+		],
+		'pageTitle'           => [
+			'author_first_name',
+			'author_last_name',
+			'author_name',
+			'categories',
+			'current_date',
+			'current_day',
+			'current_month',
+			'current_year',
+			'custom_field',
+			'permalink',
+			'post_content',
+			'post_date',
+			'post_day',
+			'post_excerpt_only',
+			'post_excerpt',
+			'post_month',
+			'post_title',
+			'post_year',
+			'separator_sa',
+			'site_title',
+			'tagline',
+			'tax_name',
+			'taxonomy_title'
+		],
 		'rss'                 => [
 			'author_link',
 			'author_link_alt',
@@ -226,6 +275,15 @@ class Tags {
 			'tagline',
 			'tax_name',
 			'taxonomy_title'
+		],
+		'schemaReviewAuthor'  => [
+			'author_first_name',
+			'author_last_name',
+			'author_name',
+			'author_url',
+			'custom_field',
+			'separator_sa',
+			'site_title'
 		],
 		'searchDescription'   => [
 			'current_date',
@@ -303,7 +361,27 @@ class Tags {
 			'tax_parent_name',
 			'taxonomy_description',
 			'taxonomy_title'
-		]
+		],
+		'blocksContent'       => [
+			'author_first_name',
+			'author_last_name',
+			'author_name',
+			'author_url',
+			'current_date',
+			'current_day',
+			'current_month',
+			'current_year',
+			'custom_field',
+			'permalink',
+			'post_date',
+			'post_day',
+			'post_month',
+			'post_title',
+			'post_year',
+			'separator_sa',
+			'site_title',
+			'taxonomy_title'
+		],
 	];
 
 	/**
@@ -459,6 +537,11 @@ class Tags {
 				'description' => __( 'The featured image of the current page/post.', 'all-in-one-seo-pack' )
 			],
 			[
+				'id'          => 'featured_image_url',
+				'name'        => __( 'Featured Image URL', 'all-in-one-seo-pack' ),
+				'description' => __( 'The URL of the featured image of the current page/post.', 'all-in-one-seo-pack' )
+			],
+			[
 				'id'          => 'page_number',
 				'name'        => __( 'Page Number', 'all-in-one-seo-pack' ),
 				'description' => __( 'The page number for the current paginated page.', 'all-in-one-seo-pack' )
@@ -484,6 +567,24 @@ class Tags {
 				// Translators: 1 - The singular name of the post type.
 				'name'        => sprintf( __( '%1$s Date', 'all-in-one-seo-pack' ), 'Post' ),
 				'description' => __( 'The date when the page/post was published, localized.', 'all-in-one-seo-pack' )
+			],
+			[
+				'id'          => 'post_date_w3c',
+				// Translators: 1 - The singular name of the post type.
+				'name'        => sprintf( __( '%1$s Date (W3C)', 'all-in-one-seo-pack' ), 'Post' ),
+				'description' => __( 'The date when the page/post was published, in W3C format.', 'all-in-one-seo-pack' )
+			],
+			[
+				'id'          => 'post_modified_date',
+				// Translators: 1 - The singular name of the post type.
+				'name'        => sprintf( __( '%1$s Modified Date', 'all-in-one-seo-pack' ), 'Post' ),
+				'description' => __( 'The date when the page/post was last modified, localized.', 'all-in-one-seo-pack' )
+			],
+			[
+				'id'          => 'post_modified_date_w3c',
+				// Translators: 1 - The singular name of the post type.
+				'name'        => sprintf( __( '%1$s Modified Date (W3C)', 'all-in-one-seo-pack' ), 'Post' ),
+				'description' => __( 'The date when the page/post was last modified, in W3C format.', 'all-in-one-seo-pack' )
 			],
 			[
 				'id'          => 'post_day',
@@ -532,7 +633,7 @@ class Tags {
 			[
 				'id'          => 'post_title',
 				// Translators: 1 - The type of page (Post, Page, Category, Tag, etc.).
-				'name'        => sprintf( __( '%1$s Title', 'all-in-one-seo-pack' ), 'Post' ),
+				'name'        => sprintf( _x( '%1$s Title', 'SEO template tag', 'all-in-one-seo-pack' ), 'Post' ),
 				'description' => __( 'The original title of the current post.', 'all-in-one-seo-pack' )
 			],
 			[
@@ -594,10 +695,25 @@ class Tags {
 			[
 				'id'          => 'taxonomy_title',
 				// Translators: 1 - The type of page (Post, Page, Category, Tag, etc.).
-				'name'        => sprintf( __( '%1$s Title', 'all-in-one-seo-pack' ), 'Category' ),
+				'name'        => sprintf( _x( '%1$s Title', 'SEO template tag', 'all-in-one-seo-pack' ), 'Category' ),
 				'description' => __( 'The title of the primary term, first assigned term or the current term.', 'all-in-one-seo-pack' )
 			]
 		] );
+
+		if ( function_exists( 'tribe_get_start_date' ) && function_exists( 'tribe_get_end_date' ) ) {
+			$this->tags = array_merge( $this->tags, [
+				[
+					'id'          => 'event_start_date',
+					'name'        => __( 'Event Start Date', 'all-in-one-seo-pack' ),
+					'description' => __( 'The start date of The Events Calendar event, localized.', 'all-in-one-seo-pack' )
+				],
+				[
+					'id'          => 'event_end_date',
+					'name'        => __( 'Event End Date', 'all-in-one-seo-pack' ),
+					'description' => __( 'The end date of The Events Calendar event, localized.', 'all-in-one-seo-pack' )
+				]
+			] );
+		}
 	}
 
 	/**
@@ -790,6 +906,18 @@ class Tags {
 			if ( $postType['hierarchical'] ) {
 				$context[ $postType['name'] . 'Title' ][] = 'parent_title';
 			}
+
+			if ( 'tribe_events' === $postType['name'] && function_exists( 'tribe_get_start_date' ) ) {
+				$context[ $postType['name'] . 'Title' ][]       = 'event_start_date';
+				$context[ $postType['name'] . 'Title' ][]       = 'event_end_date';
+				$context[ $postType['name'] . 'Description' ][] = 'event_start_date';
+				$context[ $postType['name'] . 'Description' ][] = 'event_end_date';
+
+				asort( $context[ $postType['name'] . 'Title' ] );
+				$context[ $postType['name'] . 'Title' ] = array_values( $context[ $postType['name'] . 'Title' ] );
+				asort( $context[ $postType['name'] . 'Description' ] );
+				$context[ $postType['name'] . 'Description' ] = array_values( $context[ $postType['name'] . 'Description' ] );
+			}
 		}
 
 		// Taxonomies including from CPT's.
@@ -837,6 +965,62 @@ class Tags {
 		$string = $this->parseCustomFields( $string, $id );
 
 		return preg_replace( '/%\|%/im', '', (string) $string );
+	}
+
+	/**
+	 * Encodes the denotation char so the string can't introduce smart tags when it is parsed again.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  string $string The string.
+	 * @return string         The string with the denotation char encoded.
+	 */
+	public function escapeTags( $string ) {
+		return str_replace( $this->denotationChar, '&#35;', (string) $string );
+	}
+
+	/**
+	 * Decodes the denotation char that {@see escapeTags()} encoded.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  string $string The string.
+	 * @return string         The string with the denotation char decoded.
+	 */
+	public function unescapeTags( $string ) {
+		return str_replace( '&#35;', $this->denotationChar, (string) $string );
+	}
+
+	/**
+	 * Replaces the term tags in the string provided with the given term's own values.
+	 *
+	 * NOTE: These tags resolve from the queried object, which only exists on the term's own
+	 * archive. Callers that already hold the term have to substitute them up front.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param  string   $string The string to look for tags in.
+	 * @param  \WP_Term $term   The term.
+	 * @return string           The string with the term tags replaced.
+	 */
+	public function replaceTermTags( $string, $term ) {
+		$string = (string) $string;
+		if ( ! $string || ! is_a( $term, 'WP_Term' ) ) {
+			return $string;
+		}
+
+		$values = [
+			'taxonomy_title'       => $term->name,
+			'taxonomy_description' => term_description( $term->term_id )
+		];
+
+		foreach ( $values as $tagId => $value ) {
+			// Mirrors the pattern in replaceTags() so #taxonomy_title doesn't eat a longer tag.
+			$pattern = '/' . $this->denotationChar . $tagId . '(?![a-zA-Z0-9_])/i';
+			$string  = aioseo()->helpers->pregReplace( $pattern, $value, $string );
+		}
+
+		return $string;
 	}
 
 	/**
@@ -959,9 +1143,18 @@ class Tags {
 
 				$imageId = get_post_thumbnail_id( $postId );
 				$image   = (array) wp_get_attachment_image_src( $imageId, 'full' );
-				$image   = isset( $image[0] ) ? '<img src="' . $image[0] . '" style="display: block; margin: 1em auto">' : '';
+				$image   = isset( $image[0] ) ? '<img src="' . $image[0] . '" style="display: block; margin: 1em auto">' : ''; // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
 
 				return $sampleData ? __( 'Sample featured image', 'all-in-one-seo-pack' ) : $image;
+			case 'featured_image_url':
+				if ( ! has_post_thumbnail( $postId ) ) {
+					return $sampleData ? __( 'Featured Image URL', 'all-in-one-seo-pack' ) : '';
+				}
+
+				$imageId  = get_post_thumbnail_id( $postId );
+				$imageSrc = (array) wp_get_attachment_image_src( $imageId, 'full' );
+
+				return isset( $imageSrc[0] ) ? esc_url( $imageSrc[0] ) : '';
 			case 'page_number':
 				return aioseo()->helpers->getPageNumber();
 			case 'parent_title':
@@ -977,6 +1170,34 @@ class Tags {
 				$date = $this->formatDateAsI18n( get_the_date( 'U' ) );
 
 				return empty( $date ) && $sampleData ? $this->formatDateAsI18n( date_i18n( 'U' ) ) : $date;
+			case 'event_start_date':
+				if ( ! function_exists( 'tribe_get_start_date' ) || empty( $postId ) ) {
+					return $sampleData ? $this->formatDateAsI18n( date_i18n( 'U' ) ) : '';
+				}
+
+				$timestamp = tribe_get_start_date( $postId, true, 'U' );
+
+				return $timestamp ? $this->formatDateAsI18n( $timestamp ) : '';
+			case 'event_end_date':
+				if ( ! function_exists( 'tribe_get_end_date' ) || empty( $postId ) ) {
+					return $sampleData ? $this->formatDateAsI18n( date_i18n( 'U' ) ) : '';
+				}
+
+				$timestamp = tribe_get_end_date( $postId, true, 'U' );
+
+				return $timestamp ? $this->formatDateAsI18n( $timestamp ) : '';
+			case 'post_date_w3c':
+				$date = is_object( $post ) ? mysql2date( DATE_W3C, $post->post_date, false ) : '';
+
+				return empty( $date ) && $sampleData ? mysql2date( DATE_W3C, current_time( 'mysql' ), false ) : $date;
+			case 'post_modified_date':
+				$date = $this->formatDateAsI18n( get_the_modified_date( 'U', $post ) );
+
+				return empty( $date ) && $sampleData ? $this->formatDateAsI18n( date_i18n( 'U' ) ) : $date;
+			case 'post_modified_date_w3c':
+				$date = is_object( $post ) ? mysql2date( DATE_W3C, $post->post_modified, false ) : '';
+
+				return empty( $date ) && $sampleData ? mysql2date( DATE_W3C, current_time( 'mysql' ), false ) : $date;
 			case 'post_day':
 				$day = get_the_date( 'd', $post );
 
@@ -1012,9 +1233,13 @@ class Tags {
 
 				return empty( $year ) && $sampleData ? date_i18n( 'Y' ) : $year;
 			case 'search_term':
-				$search = get_search_query();
+				// Query string input must never be expanded by doShortcodes(), whatever the runShortcodes
+				// option is set to. strip_shortcodes() is not enough: removing one tag can form another.
+				$search = aioseo()->helpers->removeShortcodeBrackets( stripslashes( get_search_query() ) );
 
-				return empty( $search ) && $sampleData ? __( 'Example search string', 'all-in-one-seo-pack' ) : esc_attr( stripslashes( $search ) );
+				// Nor can it add smart tags: the substituted string is parsed again (custom fields, the
+				// second pass in sanitize()). The entity outlives those passes and decodes back to "#".
+				return empty( $search ) && $sampleData ? __( 'Example search string', 'all-in-one-seo-pack' ) : $this->escapeTags( esc_attr( $search ) );
 			case 'separator_sa':
 				return aioseo()->helpers->decodeHtmlEntities( aioseo()->options->searchAppearance->global->separator );
 			case 'site_link':
@@ -1082,6 +1307,9 @@ class Tags {
 	private function getTaxonomyTitle( $postId = null ) {
 		$isWcActive = aioseo()->helpers->isWooCommerceActive();
 		$title      = '';
+
+		// First try to get the title from various WordPress archive/taxonomy pages
+		// This handles cases where we're not on a singular post/page
 		if ( $isWcActive && is_product_category() ) {
 			$title = single_cat_title( '', false );
 		} elseif ( is_category() ) {
@@ -1098,12 +1326,17 @@ class Tags {
 			$title = get_the_archive_title();
 		}
 
-		if ( $postId ) {
-			$currentScreen  = aioseo()->helpers->getCurrentScreen();
-			$isProduct      = $isWcActive && ( is_product() || 'product' === ( $currentScreen->post_type ?? '' ) );
-			$post           = aioseo()->helpers->getPost( $postId );
+		// If we still don't have a title and we have a post ID,
+		// try to get the title from the post's primary term or first hierarchical taxonomy term
+		if ( ! $title && $postId ) {
+			$currentScreen = aioseo()->helpers->getCurrentScreen();
+			$isProduct     = $isWcActive && ( is_product() || 'product' === ( $currentScreen->post_type ?? '' ) );
+			$post          = aioseo()->helpers->getPost( $postId );
+
+			// Get all taxonomies for this post type
 			$postTaxonomies = get_object_taxonomies( $post, 'objects' );
 			$postTerms      = [];
+
 			foreach ( $postTaxonomies as $taxonomySlug => $taxonomy ) {
 				if ( ! $taxonomy->hierarchical ) {
 					continue;
@@ -1181,7 +1414,7 @@ class Tags {
 	 *
 	 * @param  string $string The string to parse customs fields out of.
 	 * @param  int    $postId The page or post ID.
-	 * @return mixed          The new title.
+	 * @return string         The new title.
 	 */
 	public function parseCustomFields( $string, $postId = 0 ) {
 		$pattern = '/' . $this->denotationChar . 'custom_field-([a-zA-Z0-9_-]+)/im';
@@ -1266,25 +1499,31 @@ class Tags {
 			return $string;
 		}
 
+		$postId = get_queried_object() ?? $postId;
+
 		foreach ( $matches as $match ) {
-			$str = '';
+			$value = '';
 			if ( ! empty( $match[1] ) ) {
 				if ( function_exists( 'get_field' ) ) {
-					$str = get_field( $match[1], get_queried_object() ?? $postId );
-				}
-
-				if ( empty( $str ) ) {
-					global $post;
-					if ( ! empty( $post ) ) {
-						$str = get_post_meta( $post->ID, $match[1], true );
+					$value = get_field( $match[1], $postId );
+					if ( ! empty( $value['url'] ) && ! empty( $value['title'] ) ) {
+						$value = "<a href='{$value['url']}'>{$value['title']}</a>";
+					}
+					if ( empty( $value ) ) {
+						$value = aioseo()->helpers->getAcfFlexibleContentField( $match[1], $postId );
 					}
 				}
-			} else {
-				$str = $match[0];
+
+				if ( empty( $value ) ) {
+					global $post;
+					if ( ! empty( $post ) ) {
+						$value = get_post_meta( $post->ID, $match[1], true );
+					}
+				}
 			}
 
-			$str = wp_strip_all_tags( $str );
-			$string = str_replace( $match[0], '%|%' . $str, $string );
+			$value  = is_scalar( $value ) ? wp_strip_all_tags( $value ) : '';
+			$string = str_replace( $match[0], '%|%' . $value, $string );
 		}
 
 		return $string;

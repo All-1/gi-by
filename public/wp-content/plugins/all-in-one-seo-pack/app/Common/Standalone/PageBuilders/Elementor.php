@@ -44,7 +44,7 @@ class Elementor extends Base {
 	 * @return void
 	 */
 	public function init() {
-		if ( ! aioseo()->postSettings->canAddPostSettingsMetabox( get_post_type( $this->getPostId() ) ) ) {
+		if ( ! aioseo()->postSettings->canAddPageBuilderMetabox( get_post_type( $this->getPostId() ) ) ) {
 			return;
 		}
 
@@ -55,12 +55,56 @@ class Elementor extends Base {
 		}
 
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'enqueue' ] );
+		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'addInlineScript' ] );
 		add_action( 'elementor/documents/register_controls', [ $this, 'registerDocumentControls' ] );
 		add_action( 'elementor/editor/footer', [ $this, 'addContainers' ] );
 
 		// Add the SEO tab to the main Elementor panel.
 		add_action( 'elementor/editor/footer', [ $this, 'startCapturing' ], 0 );
 		add_action( 'elementor/editor/footer', [ $this, 'endCapturing' ], 999 );
+	}
+
+	/**
+	 * Add the inline script to the Elementor editor.
+	 * We do this because our scripts are loaded with the `type="module"` attribute.
+	 * This means that the script is not executed until the DOM is fully loaded.
+	 * This is a hack to add the button to the Elementor editor.
+	 *
+	 * @since 4.9.2
+	 *
+	 * @return void
+	 */
+	public function addInlineScript() {
+		$title  = esc_js( __( 'Save (Don\'t Modify Date)', 'all-in-one-seo-pack' ) );
+		$script = "
+			(function($) {
+				$(window).on('elementor:init', () => {
+					if(!window?.elementorV2) {
+						return
+					}
+
+					window.elementorV2.editorAppBar.documentOptionsMenu.registerToggleAction({
+						priority : 10,
+						useProps : () => {
+							const currentDocument = window.elementor?.documents?.getCurrent() || null;
+							const isChanged = currentDocument?.editor?.isChanged ?? true;
+							const isSaving = currentDocument?.editor?.isSaving ?? false;
+
+							return {
+								title : '{$title}',
+								icon  : window.elementorV2.icons.CalendarIcon,
+								onClick : () => {
+									document.dispatchEvent(new Event('aioseo-limit-modified-date-save'))
+								},
+								disabled : !isChanged || isSaving
+							}
+						}
+					})
+				})
+			})(window.jQuery)
+		";
+
+		wp_add_inline_script( 'elementor-editor', $script, 'before' );
 	}
 
 	/**
@@ -141,6 +185,40 @@ class Elementor extends Base {
 		}
 
 		return $document->is_built_with_elementor();
+	}
+
+	/**
+	 * Returns the content TruSEO analyzes: the HTML Elementor saves to `post_content`, rendered.
+	 *
+	 * NOTE: Elementor's `the_content` filter swaps in the global post's front-end render, menus and
+	 * post loops included, so it is held off; uncached, as {@see WpContext::getPostContent()} may hold it.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  \WP_Post $post The post.
+	 * @return string         The content.
+	 */
+	public function getAnalysisContent( $post ) {
+		$frontend = class_exists( '\Elementor\Plugin' ) ? ( \Elementor\Plugin::instance()->frontend ?? null ) : null;
+		$callback = [ $frontend, 'apply_builder_in_content' ];
+		$priority = is_object( $frontend ) && ! doing_filter( 'the_content' ) ? has_filter( 'the_content', $callback ) : false;
+
+		if ( false !== $priority ) {
+			remove_filter( 'the_content', $callback, $priority );
+		}
+
+		try {
+			$content = aioseo()->helpers->theContent( $this->processContent( $post->ID, $post->post_content ) );
+			if ( apply_filters( 'aioseo_description_include_custom_fields', true, $post ) ) {
+				$content .= aioseo()->helpers->theContent( aioseo()->helpers->getPostCustomFieldsContent( $post ) );
+			}
+
+			return $content;
+		} finally {
+			if ( false !== $priority ) {
+				add_filter( 'the_content', $callback, $priority );
+			}
+		}
 	}
 
 	/**

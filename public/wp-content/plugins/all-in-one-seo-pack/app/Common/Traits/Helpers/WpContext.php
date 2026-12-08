@@ -49,13 +49,20 @@ trait WpContext {
 	 *
 	 * @since 4.0.0
 	 *
-	 * @return int|null The home page ID.
+	 * @return int|false The home page ID.
 	 */
 	public function getHomePageId() {
+		static $homeId = null;
+		if ( null !== $homeId ) {
+			return $homeId;
+		}
+
 		$pageShowOnFront = ( 'page' === get_option( 'show_on_front' ) );
 		$pageOnFrontId   = get_option( 'page_on_front' );
 
-		return $pageShowOnFront && $pageOnFrontId ? (int) $pageOnFrontId : null;
+		$homeId = $pageShowOnFront && $pageOnFrontId ? (int) $pageOnFrontId : false;
+
+		return $homeId;
 	}
 
 	/**
@@ -112,22 +119,36 @@ trait WpContext {
 	/**
 	 * Checks whether the current page is the static homepage.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 4.9.9 Replaced one-shot static cache with per-post-ID cache so each call respects its $post argument.
 	 *
 	 * @param  mixed $post Pass in an optional post to check if its the static home page.
 	 * @return bool        Whether the current page is the static homepage.
 	 */
 	public function isStaticHomePage( $post = null ) {
-		static $isHomePage = null;
-		if ( null !== $isHomePage ) {
-			return $isHomePage;
+		static $cache = [];
+
+		$key = null;
+		if ( is_numeric( $post ) ) {
+			$key = (int) $post;
+		} elseif ( is_object( $post ) && ! empty( $post->ID ) ) {
+			$key = (int) $post->ID;
+		}
+
+		if ( null !== $key && array_key_exists( $key, $cache ) ) {
+			return $cache[ $key ];
 		}
 
 		$post = aioseo()->helpers->getPost( $post );
+		$key  = ! empty( $post->ID ) ? (int) $post->ID : 0;
 
-		$isHomePage = ( 'page' === get_option( 'show_on_front' ) && ! empty( $post->ID ) && (int) get_option( 'page_on_front' ) === $post->ID );
+		if ( array_key_exists( $key, $cache ) ) {
+			return $cache[ $key ];
+		}
 
-		return $isHomePage;
+		$cache[ $key ] = ( 'page' === get_option( 'show_on_front' ) && ! empty( $post->ID ) && (int) get_option( 'page_on_front' ) === $post->ID );
+
+		return $cache[ $key ];
 	}
 
 	/**
@@ -142,26 +163,67 @@ trait WpContext {
 	}
 
 	/**
+	 * Checks whether the current page is the blog index shown at the site root.
+	 *
+	 * NOTE: Unlike {@see isDynamicHomePage()}, this covers a theme's own show_on_front value, and every page of the index.
+	 *
+	 * @since 5.0.3
+	 *
+	 * @return bool Whether the current page is the blog index shown at the site root.
+	 */
+	public function isBlogIndexHomePage() {
+		return is_home() && 'page' !== get_option( 'show_on_front' );
+	}
+
+	/**
+	 * Checks whether the current page is the homepage.
+	 *
+	 * NOTE: False at the site root when show_on_front is 'page' with no page_on_front set.
+	 *
+	 * @since 5.0.3
+	 *
+	 * @return bool Whether the current page is the homepage.
+	 */
+	public function isHomePage() {
+		return is_front_page() || $this->isBlogIndexHomePage();
+	}
+
+	/**
 	 * Checks whether the current page is the static posts page.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 4.9.9 Replaced one-shot static cache with per-post-ID cache so each call respects its $post argument.
 	 *
-	 * @return bool Whether the current page is the static posts page.
+	 * @param  mixed $post Pass in an optional post to check if its the static posts page.
+	 * @return bool        Whether the current page is the static posts page.
 	 */
 	public function isStaticPostsPage( $post = null ) {
-		static $isStaticPostsPage = null;
-		if ( null !== $isStaticPostsPage ) {
-			return $isStaticPostsPage;
+		static $cache = [];
+
+		$key = null;
+		if ( is_numeric( $post ) ) {
+			$key = (int) $post;
+		} elseif ( is_object( $post ) && ! empty( $post->ID ) ) {
+			$key = (int) $post->ID;
+		}
+
+		if ( null !== $key && array_key_exists( $key, $cache ) ) {
+			return $cache[ $key ];
 		}
 
 		$post = aioseo()->helpers->getPost( $post );
+		$key  = ! empty( $post->ID ) ? (int) $post->ID : 0;
 
-		$isStaticPostsPage = (
+		if ( array_key_exists( $key, $cache ) ) {
+			return $cache[ $key ];
+		}
+
+		$cache[ $key ] = (
 			( is_home() && ( 0 !== (int) get_option( 'page_for_posts' ) ) ) ||
 			( ! empty( $post->ID ) && (int) get_option( 'page_for_posts' ) === $post->ID )
 		);
 
-		return $isStaticPostsPage;
+		return $cache[ $key ];
 	}
 
 	/**
@@ -215,7 +277,7 @@ trait WpContext {
 		$postId = apply_filters( 'aioseo_get_post_id', $postId );
 
 		// We need to check these conditions and cannot always return get_post() because we'll return the first post on archive pages (dynamic homepage, term pages, etc.).
-		// https://github.com/awesomemotive/aioseo/issues/2419
+
 		if (
 			$this->isScreenBase( 'post' ) ||
 			$postId ||
@@ -255,6 +317,40 @@ trait WpContext {
 	}
 
 	/**
+	 * Returns the permalink for the given term.
+	 *
+	 * @since 5.0.2
+	 *
+	 * @param  \WP_Term $term     The term object.
+	 * @param  string   $taxonomy The taxonomy.
+	 * @return string             The term link. Empty string if it can't be resolved.
+	 */
+	public function getTermLink( $term, $taxonomy = '' ) {
+		if ( ! is_a( $term, 'WP_Term' ) ) {
+			return '';
+		}
+
+		// For hierarchical permastructs get_term_link() reads ->slug off every ancestor
+		// without checking it resolved, so a term whose parent row was deleted emits a
+		// warning and leaves an empty segment in the URL. Drop those ancestors first.
+		$dropOrphanedAncestors = function ( $ancestors, $objectId, $objectType, $resourceType ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
+			if ( 'taxonomy' !== $resourceType ) {
+				return $ancestors;
+			}
+
+			return array_values( array_filter( (array) $ancestors, function ( $ancestorId ) use ( $objectType ) {
+				return is_a( get_term( $ancestorId, $objectType ), 'WP_Term' );
+			} ) );
+		};
+
+		add_filter( 'get_ancestors', $dropOrphanedAncestors, 10, 4 );
+		$termLink = get_term_link( $term, $taxonomy );
+		remove_filter( 'get_ancestors', $dropOrphanedAncestors, 10 );
+
+		return is_wp_error( $termLink ) ? '' : (string) $termLink;
+	}
+
+	/**
 	 * Returns the current post ID.
 	 *
 	 * @since 4.3.1
@@ -265,6 +361,40 @@ trait WpContext {
 		$post = $this->getPost();
 
 		return is_object( $post ) && property_exists( $post, 'ID' ) ? $post->ID : null;
+	}
+
+	/**
+	 * This is used as a fallback when WP conditionals (is_single, is_page, etc.) are unavailable, such as in page builder contexts.
+	 *
+	 * @since 4.9.6
+	 *
+	 * @param  \WP_Post|null $postObject The post object.
+	 * @return string                    The breadcrumb type ('page', 'post', 'single') or empty string.
+	 */
+	public function getBreadcrumbTypeFromPost( $postObject = null ) {
+		if ( ! $postObject instanceof \WP_Post ) {
+			global $post;
+			$postObject = $post;
+		}
+
+		if ( ! $postObject instanceof \WP_Post ) {
+			return '';
+		}
+
+		// Don't resolve a type for the front page — it's handled separately.
+		if ( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $postObject->ID ) {
+			return '';
+		}
+
+		if ( 'page' === $postObject->post_type ) {
+			return 'page';
+		}
+
+		if ( 'post' === $postObject->post_type ) {
+			return 'post';
+		}
+
+		return 'single';
 	}
 
 	/**
@@ -348,9 +478,9 @@ trait WpContext {
 		$this->originalPost  = is_a( $post, 'WP_Post' ) ? $this->deepClone( $post ) : null;
 
 		// The order of the function calls below is intentional and should NOT change.
-		$postContent = do_blocks( $postContent );
+		$postContent = $this->doBlocks( $postContent );
 		$postContent = wpautop( $postContent );
-		$postContent = $this->doShortcodes( $postContent );
+		$postContent = @$this->doShortcodes( $postContent );
 
 		$this->restoreWpQuery();
 
@@ -380,8 +510,14 @@ trait WpContext {
 
 		$postContent = $this->getPostContent( $post );
 
+		// An SVG's `<title>`/`<desc>` is announced by a screen reader but never rendered as prose, and it
+		// carries no whitespace, so it would run into the sentences on either side of it.
+		$postContent = $this->stripInlineSvgs( $postContent );
+
 		// Strip images, captions and WP oembed wrappers (e.g. YouTube URLs) from the post content.
-		$postContent          = preg_replace( '/(<figure.*?\/figure>|<img.*?\/>|<div.*?class="wp-block-embed__wrapper".*?>.*?<\/div>)/s', '', (string) $postContent );
+		// The image part stops at its own `>`, so an `<img>` written without `/>` doesn't take the text after it.
+		$strip                = '/(<figure.*?\/figure>|<img\b(?:[^>"\']++|"[^"]*+"|\'[^\']*+\')*+>|<div.*?class="wp-block-embed__wrapper".*?>.*?<\/div>)/s';
+		$postContent          = preg_replace( $strip, '', $postContent ) ?? $postContent;
 		$postContent          = str_replace( ']]>', ']]&gt;', (string) $postContent );
 		$postContent          = trim( wp_strip_all_tags( strip_shortcodes( (string) $postContent ) ) );
 		$content[ $post->ID ] = wp_trim_words( (string) $postContent, 55, '' );
@@ -406,7 +542,7 @@ trait WpContext {
 		$acfFields = $this->getAcfContent( $post );
 		foreach ( $keys as $key ) {
 			// Try ACF.
-			if ( isset( $acfFields[ $key ] ) ) {
+			if ( isset( $acfFields[ $key ] ) && is_scalar( $acfFields[ $key ] ) ) {
 				$customFieldContent .= "$acfFields[$key] ";
 				continue;
 			}
@@ -488,25 +624,53 @@ trait WpContext {
 			return $isPostEligible[ $postId ];
 		}
 
-		// Set the default to true.
-		$isPostEligible[ $postId ] = true;
+		$isPostEligible[ $postId ] = $this->supportsPageAnalysis( $postId );
 
+		return $isPostEligible[ $postId ];
+	}
+
+	/**
+	 * Returns whether the post's type supports on-page analysis (TruSEO and the
+	 * Headline Analyzer), regardless of whether the TruSEO master toggle is on.
+	 *
+	 * NOTE: Unlike {@see isTruSeoEligible()}, this ignores the TruSEO toggle so the
+	 * Optimization tab can still surface the Headline Analyzer when TruSEO is off.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param  int  $postId Post ID.
+	 * @return bool         Whether the post's type supports on-page analysis.
+	 */
+	public function supportsPageAnalysis( $postId ) {
 		$wpPost = $this->getPost( $postId );
 		if ( ! is_a( $wpPost, 'WP_Post' ) ) {
-			$isPostEligible[ $postId ] = false;
-
 			return false;
 		}
 
-		$eligiblePostTypes = $this->getTruSeoEligiblePostTypes();
-		if (
-			! in_array( $wpPost->post_type, $eligiblePostTypes, true ) ||
-			$this->isSpecialPage( $wpPost->ID )
-		) {
-			$isPostEligible[ $postId ] = false;
+		return in_array( $wpPost->post_type, $this->getTruSeoEligiblePostTypes(), true ) &&
+			! $this->isSpecialPage( $wpPost->ID );
+	}
+
+	/**
+	 * Returns the post types TruSEO can never analyse.
+	 *
+	 * NOTE: Exposed so the settings UI can hide them from the include-list instead of offering a
+	 * checkbox that does nothing — {@see getTruSeoEligiblePostTypes()} filters them out regardless of
+	 * what the user ticks.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @return array The post types that can never be analysed.
+	 */
+	public function getTruSeoIneligiblePostTypes() {
+		// Attachments have no editable body content; the others are handled by their own features or
+		// are not real content types.
+		$excludedPostTypes = [ 'attachment', 'aioseo-location', 'web-story' ];
+		if ( class_exists( 'bbPress' ) ) {
+			$excludedPostTypes = array_merge( $excludedPostTypes, [ 'forum', 'topic', 'reply' ] );
 		}
 
-		return $isPostEligible[ $postId ];
+		return $excludedPostTypes;
 	}
 
 	/**
@@ -517,14 +681,17 @@ trait WpContext {
 	 * @return array The post types that are eligible for TruSEO analysis.
 	 */
 	public function getTruSeoEligiblePostTypes() {
-		$allowedPostTypes  = aioseo()->helpers->getPublicPostTypes( true );
-		$excludedPostTypes = [ 'attachment', 'aioseo-location', 'web-story' ];
-		if ( class_exists( 'bbPress' ) ) {
-			$excludedPostTypes = array_merge( $excludedPostTypes, [ 'forum', 'topic', 'reply' ] );
-		}
+		$allowedPostTypes = aioseo()->helpers->getPublicPostTypes( true );
 
 		// Remove the excluded post types from the allowed ones.
-		$allowedPostTypes = array_diff( $allowedPostTypes, $excludedPostTypes );
+		$allowedPostTypes = array_diff( $allowedPostTypes, $this->getTruSeoIneligiblePostTypes() );
+
+		if ( ! aioseo()->options->advanced->truSeoObjects->postTypes->all ) {
+			$allowedPostTypes = array_intersect(
+				$allowedPostTypes,
+				(array) aioseo()->options->advanced->truSeoObjects->postTypes->included
+			);
+		}
 
 		// Now, check if the metabox is enabled and that the post type is public for each of these.
 		foreach ( $allowedPostTypes as $postType ) {
@@ -542,6 +709,188 @@ trait WpContext {
 
 		// Considering post types get registered during various stages of the WP load process, we should not cache this.
 		return $allowedPostTypes;
+	}
+
+	/**
+	 * Returns the taxonomies TruSEO can never analyse.
+	 *
+	 * NOTE: Exposed so the settings UI can hide them from the include-list instead of offering a
+	 * checkbox that does nothing — {@see getTruSeoEligibleTaxonomies()} filters them out regardless
+	 * of what the user ticks.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @return array The taxonomies that can never be analysed.
+	 */
+	public function getTruSeoIneligibleTaxonomies() {
+		return [
+			// A synthetic entry standing in for every `pa_*` attribute taxonomy; nothing of that
+			// name is registered, so it can never be eligible.
+			'product_attributes',
+			// Locations are ineligible as a post type too, so their categories follow.
+			'aioseo-location-category',
+			// Avada's Elastic Slider groups; a bucket for slides, not a content archive.
+			'themefusion_es_groups'
+		];
+	}
+
+	/**
+	 * Returns the taxonomies that are eligible for TruSEO analysis.
+	 *
+	 * NOTE: Scoped to WooCommerce collection taxonomies. A term carries no body content, so the
+	 * analysis only makes sense where the description doubles as a landing-page intro.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @return array The taxonomies that are eligible for TruSEO analysis.
+	 */
+	public function getTruSeoEligibleTaxonomies() {
+		// NOTE: Each read walks the full path — the options getter resets its group state after
+		// returning a leaf, so reusing an intermediate group object resolves the second read wrong.
+		$allowedTaxonomies = aioseo()->options->advanced->truSeoObjects->taxonomies->all
+			? aioseo()->helpers->getPublicTaxonomies( true )
+			: (array) aioseo()->options->advanced->truSeoObjects->taxonomies->included;
+
+		// A taxonomy the user selected before deactivating the plugin that registers it must not
+		// leak through as eligible.
+		$allowedTaxonomies = array_filter( $allowedTaxonomies, 'taxonomy_exists' );
+		$allowedTaxonomies = array_diff( $allowedTaxonomies, $this->getTruSeoIneligibleTaxonomies() );
+
+		$dynamicOptions = aioseo()->dynamicOptions->noConflict();
+		foreach ( $allowedTaxonomies as $index => $taxonomy ) {
+			// NOTE: `has()` must hydrate the group here — passing false leaves `advanced` unset,
+			// so the showMetaBox read below would always come back null.
+			if (
+				! $dynamicOptions->searchAppearance->taxonomies->has( $taxonomy ) ||
+				! $dynamicOptions->searchAppearance->taxonomies->{$taxonomy}->advanced->showMetaBox
+			) {
+				unset( $allowedTaxonomies[ $index ] );
+			}
+		}
+
+		return apply_filters( 'aioseo_truseo_eligible_taxonomies', array_values( $allowedTaxonomies ) );
+	}
+
+	/**
+	 * Returns whether the term's taxonomy supports on-page analysis.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param  int  $termId Term ID.
+	 * @return bool         Whether the term's taxonomy supports on-page analysis.
+	 */
+	public function supportsTermPageAnalysis( $termId ) {
+		$term = $this->getTerm( $termId );
+		if ( ! is_a( $term, 'WP_Term' ) ) {
+			return false;
+		}
+
+		return in_array( $term->taxonomy, $this->getTruSeoEligibleTaxonomies(), true );
+	}
+
+	/**
+	 * Returns whether a term is eligible for being analyzed by TruSEO.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param  int  $termId Term ID.
+	 * @return bool         Whether a term is eligible for being analyzed by TruSEO.
+	 */
+	public function isTermTruSeoEligible( $termId ) {
+		if ( ! aioseo()->options->advanced->truSeo ) {
+			return false;
+		}
+
+		return $this->supportsTermPageAnalysis( $termId );
+	}
+
+	/**
+	 * Returns whether a term has anything for TruSEO to analyse.
+	 *
+	 * A term's description is its only body content, so with none there is nothing to score. The
+	 * editor already refuses to show a score in that state; this keeps the list and the batch
+	 * scanner in step with it, rather than showing a badge stuck on "N/A" for a term that is
+	 * deliberately never scanned.
+	 *
+	 * NOTE: This gates the *score*, not the Optimization tab — the tab has to stay reachable so a
+	 * description can be added in the first place.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param  int  $termId Term ID.
+	 * @return bool         Whether the term can be scored.
+	 */
+	public function isTermTruSeoAnalyzable( $termId ) {
+		if ( ! $this->isTermTruSeoEligible( $termId ) ) {
+			return false;
+		}
+
+		$term = $this->getTerm( $termId );
+
+		return is_a( $term, 'WP_Term' ) && '' !== trim( (string) $term->description );
+	}
+
+	/**
+	 * Returns the nouns TruSEO result copy uses for a taxonomy, e.g. "Your product category is 43 words long".
+	 *
+	 * NOTE: The taxonomy's own registered labels are used so the noun is right for every taxonomy and
+	 * already translated. Both the term editor and the term-list batch scanner read this, so the two
+	 * cannot describe the same term differently.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param  string $taxonomy The taxonomy name.
+	 * @return array            The singular and plural nouns.
+	 */
+	public function getTaxonomyContentNouns( $taxonomy ) {
+		$taxonomyObject = get_taxonomy( $taxonomy );
+		if ( ! $taxonomyObject ) {
+			return [
+				'singular' => __( 'term', 'all-in-one-seo-pack' ),
+				'plural'   => __( 'terms', 'all-in-one-seo-pack' )
+			];
+		}
+
+		// Lowercased: these nouns land mid-sentence in result copy ("Your category is 49 words long"),
+		// where the registered title case reads wrong.
+		return [
+			'singular' => ! empty( $taxonomyObject->labels->singular_name )
+				? aioseo()->helpers->lowercaseLabel( $taxonomyObject->labels->singular_name )
+				: __( 'term', 'all-in-one-seo-pack' ),
+			'plural'   => ! empty( $taxonomyObject->labels->name )
+				? aioseo()->helpers->lowercaseLabel( $taxonomyObject->labels->name )
+				: __( 'terms', 'all-in-one-seo-pack' )
+		];
+	}
+
+	/**
+	 * Returns the nouns result copy and notices use for a post type, e.g. "Successfully analyzed 3 pages".
+	 *
+	 * NOTE: The counterpart of {@see getTaxonomyContentNouns}. Lowercased for the same reason —
+	 * these land mid-sentence, where the registered title case reads wrong.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param  string $postType The post type name.
+	 * @return array            The singular and plural nouns.
+	 */
+	public function getPostTypeContentNouns( $postType ) {
+		$postTypeObject = $postType ? get_post_type_object( $postType ) : null;
+		if ( ! $postTypeObject ) {
+			return [
+				'singular' => __( 'post', 'all-in-one-seo-pack' ),
+				'plural'   => __( 'posts', 'all-in-one-seo-pack' )
+			];
+		}
+
+		return [
+			'singular' => ! empty( $postTypeObject->labels->singular_name )
+				? aioseo()->helpers->lowercaseLabel( $postTypeObject->labels->singular_name )
+				: __( 'post', 'all-in-one-seo-pack' ),
+			'plural'   => ! empty( $postTypeObject->labels->name )
+				? aioseo()->helpers->lowercaseLabel( $postTypeObject->labels->name )
+				: __( 'posts', 'all-in-one-seo-pack' )
+		];
 	}
 
 	/**
@@ -654,7 +1003,6 @@ trait WpContext {
 	 */
 	public function attachmentUrlToPostId( $url ) {
 		$cacheName = 'attachment_url_to_post_id_' . sha1( "aioseo_attachment_url_to_post_id_$url" );
-
 		$cachedId = aioseo()->core->cache->get( $cacheName );
 		if ( $cachedId ) {
 			return 'none' !== $cachedId && is_numeric( $cachedId ) ? (int) $cachedId : false;
@@ -894,7 +1242,9 @@ trait WpContext {
 	 *
 	 * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#filter-hierarchy
 	 *
-	 * @since 4.2.8
+	 * @since   4.2.8
+	 * @version 5.0.3 dynamic_home now covers any show_on_front value that is not 'page'.
+	 * @version 5.0.5 Ignores page_for_posts unless show_on_front is 'page'.
 	 *
 	 * @return string|null The template type or `null` if no match.
 	 */
@@ -911,7 +1261,8 @@ trait WpContext {
 			$type = 'single';
 		} elseif (
 			is_page() ||
-			$this->isStaticPostsPage() ||
+			// A saved page_for_posts outlives a switch away from show_on_front 'page'.
+			( $this->isStaticPostsPage() && ! $this->isBlogIndexHomePage() ) ||
 			$this->isWooCommerceShopPage()
 		) {
 			$type = 'page';
@@ -927,7 +1278,7 @@ trait WpContext {
 			$type = 'date';
 		} elseif ( is_archive() ) {
 			$type = 'archive';
-		} elseif ( is_home() && is_front_page() ) {
+		} elseif ( $this->isBlogIndexHomePage() ) {
 			$type = 'dynamic_home';
 		} elseif ( is_search() ) {
 			$type = 'search';
@@ -939,7 +1290,9 @@ trait WpContext {
 	/**
 	 * Sets the given post as the queried object of the main query.
 	 *
-	 * @since 4.3.0
+	 * @since   4.3.0
+	 * @version 5.0.3 Clears the 404 flag; sets queried_object_id instead of get_queried_object_id.
+	 * @version 5.0.3 Sets is_page or is_single by post type, never both; clears is_home.
 	 *
 	 * @param  \WP_Post|int $wpPost The post object or ID.
 	 * @return void
@@ -954,17 +1307,56 @@ trait WpContext {
 		$wp_query->posts                 = [ $wpPost ];
 		$wp_query->post                  = $wpPost;
 		$wp_query->post_count            = 1;
-		$wp_query->get_queried_object_id = (int) $wpPost->ID;
+		$wp_query->queried_object_id     = (int) $wpPost->ID;
 		$wp_query->queried_object        = $wpPost;
-		$wp_query->is_single             = true;
 		$wp_query->is_singular           = true;
+		$wp_query->is_404                = false;
 
-		if ( 'page' === $wpPost->post_type ) {
-			$wp_query->is_page = true;
-		}
+		// Match a real request: pages are never is_single, and is_front_page() is left to resolve from page_on_front.
+		$wp_query->is_page   = 'page' === $wpPost->post_type;
+		$wp_query->is_single = ! $wp_query->is_page;
+		$wp_query->is_home   = false;
 		// phpcs:enable Squiz.NamingConventions.ValidVariableName
 
 		$post = $wpPost;
+	}
+
+	/**
+	 * Sets the given term as the queried object of the main query.
+	 *
+	 * @since 4.9.3
+	 *
+	 * @param  \WP_Term|int $wpTerm   The term object or ID.
+	 * @param  string       $taxonomy The taxonomy name. Required if $wpTerm is an ID.
+	 * @return void
+	 */
+	public function setWpQueryTerm( $wpTerm, $taxonomy = '' ) {
+		$wpTerm = is_a( $wpTerm, 'WP_Term' ) ? $wpTerm : get_term( $wpTerm, $taxonomy );
+		if ( ! is_a( $wpTerm, 'WP_Term' ) ) {
+			return;
+		}
+
+		// phpcs:disable Squiz.NamingConventions.ValidVariableName
+		global $wp_query;
+		$this->originalQuery = $this->deepClone( $wp_query );
+
+		$wp_query->queried_object    = $wpTerm;
+		$wp_query->queried_object_id = (int) $wpTerm->term_id;
+		$wp_query->is_archive        = true;
+
+		// Set the appropriate taxonomy flag.
+		switch ( $wpTerm->taxonomy ) {
+			case 'category':
+				$wp_query->is_category = true;
+				break;
+			case 'post_tag':
+				$wp_query->is_tag = true;
+				break;
+			default:
+				$wp_query->is_tax = true;
+				break;
+		}
+		// phpcs:enable Squiz.NamingConventions.ValidVariableName
 	}
 
 	/**
@@ -1012,6 +1404,24 @@ trait WpContext {
 	}
 
 	/**
+	 * Gets the active theme version.
+	 *
+	 * @since 4.9.6
+	 *
+	 * @param  bool        $parent Whether to return the parent theme's version.
+	 * @return string|null         The theme version, or null if parent requested but not found.
+	 */
+	public function getThemeVersion( $parent = false ) {
+		$theme = wp_get_theme();
+
+		if ( $parent ) {
+			return ( is_child_theme() && $theme->parent() ) ? $theme->parent()->version : null;
+		}
+
+		return $theme->version;
+	}
+
+	/**
 	 * Returns whether the active theme is a block-based theme or not.
 	 *
 	 * @since 4.5.3
@@ -1020,7 +1430,7 @@ trait WpContext {
 	 */
 	public function isBlockTheme() {
 		if ( function_exists( 'wp_is_block_theme' ) ) {
-			return wp_is_block_theme(); // phpcs:ignore AIOSEO.WpFunctionUse.NewFunctions.wp_is_block_themeFound
+			return wp_is_block_theme(); // phpcs:ignore AIOSEO.WpFunctionUse.NewFunctions.wp_is_block_themeFound, @wp-since ignore
 		}
 
 		return false;
@@ -1037,5 +1447,56 @@ trait WpContext {
 		return aioseo()->options->searchAppearance->global->schema->websiteName
 			? aioseo()->tags->replaceTags( aioseo()->options->searchAppearance->global->schema->websiteName )
 			: aioseo()->helpers->decodeHtmlEntities( get_bloginfo( 'name' ) );
+	}
+
+	/**
+	 * Checks if WordPress is set to discourage search engines from indexing the site.
+	 *
+	 * @since 4.9.9
+	 *
+	 * @return boolean Whether search engines are discouraged from indexing the site.
+	 */
+	public function isSearchEnginesDiscouraged() {
+		return ! get_option( 'blog_public' );
+	}
+
+	/**
+	 * Polyfill for {@see wp_attachment_is()} since it uses `str_starts_with()` available only in PHP 8+ or WP 5.9+.
+	 *
+	 * @since 4.8.5
+	 *
+	 * @param  string       $type Attachment type. Accepts `image`, `audio`, `video`, or a file extension.
+	 * @param  int|\WP_Post $post Optional. Attachment ID or object. Default is global $post.
+	 * @return bool               True if an accepted type or a matching file extension, false otherwise.
+	 */
+	public function attachmentIs( $type, $post = null ) {
+		$post = get_post( $post );
+		$file = $post ? get_attached_file( $post->ID ) : false;
+		if ( ! $type || ! $post || ! $file ) {
+			return false;
+		}
+
+		if ( false !== stripos( $post->post_mime_type, $type . '/' ) ) {
+			return true;
+		}
+
+		$check = wp_check_filetype( $file );
+		if ( empty( $check['ext'] ) ) {
+			return false;
+		}
+
+		$ext = strtolower( $check['ext'] );
+
+		if ( ! in_array( $type, [ 'image', 'audio', 'video' ], true ) ) {
+			return strtolower( $type ) === $ext;
+		}
+
+		$extensionMap = [
+			'image' => [ 'jpg', 'jpeg', 'jpe', 'gif', 'png', 'webp', 'avif', 'heic' ],
+			'audio' => wp_get_audio_extensions(),
+			'video' => wp_get_video_extensions()
+		];
+
+		return in_array( $ext, $extensionMap[ $type ] ?? [], true );
 	}
 }

@@ -6,7 +6,7 @@ class Meow_MGCL_Core_Button_Native_Gallery {
   
 	public function __construct( $core ) {
     $this->core = $core;
-    add_filter( 'mgcl_linkers', array( $this, 'linker' ), 100, 7 );
+    add_filter( 'mgcl_linkers', array( $this, 'linker' ), 100, 8 );
     add_filter( 'mgcl_button_linker', array( $this, 'button_linker' ), 101, 6 );
 	}
 
@@ -15,12 +15,12 @@ class Meow_MGCL_Core_Button_Native_Gallery {
       padding: 2px 10px; box-shadow: 0px 0px 1px 0px rgba(0, 0, 0, 0.5);
       border-radius: 10px; width: calc(100% - 10px); text-align: center; background: rgba(15, 115, 239, 0.80); color: white;';
     $css_hover = 'background: rgba(15, 115, 239, 0.9);';
-    return "<style>#mgcl-${id} { position: relative; } #mgcl-${id} a { ${css} } #mgcl-${id} a:hover { ${css_hover} }</style>";
+    return "<style>#mgcl-$id { position: relative; } #mgcl-$id a { $css } #mgcl-$id a:hover { $css_hover }</style>";
   }
 
   function get_button_style( $id ) {
     return "<style>
-      #mgcl-${id} {
+      #mgcl-$id {
         box-sizing: border-box;
         height: 100%;
         width: 100%;
@@ -29,7 +29,7 @@ class Meow_MGCL_Core_Button_Native_Gallery {
         justify-content: end;
         padding: 5px;
       }
-      #mgcl-${id} a {
+      #mgcl-$id a {
         box-sizing: border-box;
         height: auto !important;
         flex: none !important;
@@ -42,13 +42,13 @@ class Meow_MGCL_Core_Button_Native_Gallery {
         background: rgba(15, 115, 239, 0.80);
         color: white;
       }
-      #mgcl-${id} a:hover { 
+      #mgcl-$id a:hover {
         background: rgba(15, 115, 239, 0.9);
       }
     </style>";
   }
 
-	function linker( $handled, $element, $parent, $mediaId, $url, $rel, $target ) {
+	function linker( $handled, $element, $parent, $mediaId, $url, $rel, $aria, $target ) {
 
     // Let's look for the closest link tag enclosing the image
     $elemGalleryIcon = $parent->parent();
@@ -72,9 +72,9 @@ class Meow_MGCL_Core_Button_Native_Gallery {
     $label = $value = get_option( 'mgcl_button_label', "Click here" );
     $url = $this->core->sanitize_url( $url );
     if ( $this->core->parsingEngine === 'HtmlDomParser' ) {
-      $elemGalleryItem->innertext = $elemGalleryItem->innertext . $style . '<div id="mgcl-' . $id . '"><a href="' . $url . 
-      '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . $target . '" rel="' . $rel . '">
-      ' . $label . '</a></div>';
+      $elemGalleryItem->innertext = $elemGalleryItem->innertext . $style . '<div id="mgcl-' . esc_attr( $id ) . '"><a href="' . esc_attr( $url ) .
+      '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . esc_attr( $target ) . '" rel="' . esc_attr( $rel ) . '">
+      ' . esc_html( $label ) . '</a></div>';
     }
     else {
       return false;
@@ -92,7 +92,7 @@ class Meow_MGCL_Core_Button_Native_Gallery {
     $style = $this->get_button_style( $id );
     $url = $this->core->sanitize_url( $url );
 
-    return $style . '<div id="mgcl-' . $id . '"><a href="' . $url . '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . $target . '" rel="' . $rel . '">
-    ' . $label . '</a></div>';
+    return $style . '<div id="mgcl-' . esc_attr( $id ) . '"><a href="' . esc_attr( $url ) . '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . esc_attr( $target ) . '" rel="' . esc_attr( $rel ) . '">
+    ' . esc_html( $label ) . '</a></div>';
   }
 }

@@ -1,5 +1,4 @@
 <?php
-
 namespace AIOSEO\Plugin\Common\Standalone\BuddyPress;
 
 // Exit if accessed directly.
@@ -195,7 +194,7 @@ class Component {
 	}
 
 	/**
-	 * Sets the component author.
+	 * Sets the component date.
 	 *
 	 * @since 4.7.6
 	 *
@@ -246,7 +245,9 @@ class Component {
 			// The `content_rendered` is AIOSEO specific.
 			$this->activity['content_rendered'] = $this->activity['content'] ?? '';
 			if ( ! empty( $this->activity['content'] ) ) {
+				// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 				$this->activity['content_rendered'] = apply_filters( 'bp_get_activity_content', $this->activity['content'] );
+				// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 			}
 
 			return;
@@ -382,12 +383,12 @@ class Component {
 	/**
 	 * Determines the schema type for the current component.
 	 *
-	 * @since 4.7.6
+	 * @since   4.7.6
+	 * @version 5.0.3 Removed the $contextInstance parameter.
 	 *
-	 * @param  \AIOSEO\Plugin\Common\Schema\Context $contextInstance The Context class instance.
 	 * @return void
 	 */
-	public function determineSchemaGraphsAndContext( $contextInstance ) {
+	public function determineSchemaGraphsAndContext() {
 		list( $postType ) = explode( '_', $this->templateType );
 
 		$dynamicOptions = aioseo()->dynamicOptions->noConflict();
@@ -407,8 +408,6 @@ class Component {
 
 		switch ( $this->templateType ) {
 			case 'bp-activity_single':
-				aioseo()->schema->graphs[] = 'DiscussionForumPosting';
-
 				$datePublished = $this->activity['date_recorded'];
 				$contextUrl    = BuddyPressIntegration::getComponentSingleUrl( 'activity', $this->activity['id'] );
 
@@ -429,8 +428,7 @@ class Component {
 			case 'bp-member_archive':
 				list( , $component ) = explode( '-', $postType );
 
-				$contextUrl     = BuddyPressIntegration::getComponentArchiveUrl( $component );
-				$breadcrumbType = 'CollectionPage';
+				$contextUrl = BuddyPressIntegration::getComponentArchiveUrl( $component );
 
 				break;
 			default:
@@ -444,23 +442,10 @@ class Component {
 		}
 
 		if ( ! empty( $contextUrl ) ) {
-			$name                = aioseo()->meta->title->getTitle();
-			$description         = aioseo()->meta->description->getDescription();
-			$breadcrumbPositions = [
-				'name'        => $name,
-				'description' => $description,
-				'url'         => $contextUrl,
-			];
-
-			if ( ! empty( $breadcrumbType ) ) {
-				$breadcrumbPositions['type'] = $breadcrumbType;
-			}
-
 			aioseo()->schema->context = [
-				'name'        => $name,
-				'description' => $description,
-				'url'         => $contextUrl,
-				'breadcrumb'  => $contextInstance->breadcrumb->setPositions( $breadcrumbPositions ),
+				'name'        => aioseo()->tags->escapeTags( aioseo()->meta->title->getTitle() ),
+				'description' => aioseo()->tags->escapeTags( aioseo()->meta->description->getDescription() ),
+				'url'         => $contextUrl
 			];
 		}
 	}

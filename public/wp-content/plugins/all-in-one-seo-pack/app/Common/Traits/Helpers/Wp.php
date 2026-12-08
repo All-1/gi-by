@@ -175,7 +175,7 @@ trait Wp {
 			'include' => [] // Post types to include.
 		], $args );
 
-		$postTypes   = [];
+		$postTypes       = [];
 		$postTypeObjects = get_post_types( [], 'objects' );
 		foreach ( $postTypeObjects as $postTypeObject ) {
 			if ( ! is_post_type_viewable( $postTypeObject ) ) {
@@ -612,7 +612,7 @@ trait Wp {
 			return aioseo()->standalone->pageBuilderIntegrations[ $pageBuilder ]->getEditUrl( $postId );
 		}
 
-		return get_edit_post_link( $postId );
+		return get_edit_post_link( $postId, 'raw' );
 	}
 
 	/**
@@ -650,27 +650,7 @@ trait Wp {
 			return $capabilities[ $postType ];
 		}
 
-		$capabilityType = $postTypeObject->capability_type;
-		if ( ! is_array( $capabilityType ) ) {
-			$capabilityType = [
-				$capabilityType,
-				$capabilityType . 's'
-			];
-		}
-
-		// Singular base for meta capabilities, plural base for primitive capabilities.
-		list( $singularBase, $pluralBase ) = $capabilityType;
-
-		$capabilities[ $postType ] = [
-			'edit_post'          => 'edit_' . $singularBase,
-			'read_post'          => 'read_' . $singularBase,
-			'delete_post'        => 'delete_' . $singularBase,
-			'edit_posts'         => 'edit_' . $pluralBase,
-			'edit_others_posts'  => 'edit_others_' . $pluralBase,
-			'delete_posts'       => 'delete_' . $pluralBase,
-			'publish_posts'      => 'publish_' . $pluralBase,
-			'read_private_posts' => 'read_private_' . $pluralBase,
-		];
+		$capabilities[ $postType ] = (array) $postTypeObject->cap;
 
 		return $capabilities[ $postType ];
 	}
@@ -746,34 +726,47 @@ trait Wp {
 	 * @return string        The JSON output.
 	 */
 	public function wpJsonEncode( $data, $flags = 0 ) {
-		$originalPrecision          = false;
-		$originalSerializePrecision = false;
-		if ( version_compare( PHP_VERSION, '7.1', '>=' ) ) {
-			$originalPrecision          = ini_get( 'precision' );
-			$originalSerializePrecision = ini_get( 'serialize_precision' );
-			ini_set( 'precision', 17 );
-			ini_set( 'serialize_precision', -1 );
-		}
+		$originalPrecision          = ini_get( 'precision' );
+		$originalSerializePrecision = ini_get( 'serialize_precision' );
+		ini_set( 'precision', 17 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+		ini_set( 'serialize_precision', -1 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
 		$json = wp_json_encode( $data, $flags );
 
-		if ( version_compare( PHP_VERSION, '7.1', '>=' ) ) {
-			ini_set( 'precision', $originalPrecision );
-			ini_set( 'serialize_precision', $originalSerializePrecision );
-		}
+		ini_set( 'precision', $originalPrecision ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+		ini_set( 'serialize_precision', $originalSerializePrecision ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 
 		return $json;
 	}
 
 	/**
+	 * Checks whether WordPress is currently serving a REST API request.
+	 *
+	 * @since 4.8.9
+	 *
+	 * @return bool Whether WordPress is currently serving a REST API request.
+	 */
+	public function isServingRestRequest() {
+		if ( function_exists( 'wp_is_serving_rest_request' ) ) {
+			return wp_is_serving_rest_request(); // phpcs:ignore WordPress.NamingConventions.ValidHookName, AIOSEO.WpFunctionUse.NewFunctions.wp_is_serving_rest_requestFound
+		}
+
+		return defined( 'REST_REQUEST' ) && REST_REQUEST;
+	}
+
+	/**
 	 * Returns the post title or a placeholder if there isn't one.
 	 *
-	 * @since 4.3.0
+	 * @since   4.3.0
+	 * @version 4.9.8 Casts $postId to int so a null/empty ID (e.g. a link row with no linked post) doesn't
+	 *                 trigger the "null array offset" deprecation on the static cache.
 	 *
 	 * @param  int    $postId The post ID.
 	 * @return string         The post title.
 	 */
 	public function getPostTitle( $postId ) {
+		$postId = (int) $postId;
+
 		static $titles = [];
 		if ( isset( $titles[ $postId ] ) ) {
 			return $titles[ $postId ];
@@ -781,13 +774,13 @@ trait Wp {
 
 		$post = aioseo()->helpers->getPost( $postId );
 		if ( ! is_a( $post, 'WP_Post' ) ) {
-			$titles[ $postId ] = __( '(no title)' ); // phpcs:ignore AIOSEO.Wp.I18n.MissingArgDomain
+			$titles[ $postId ] = __( '(no title)', 'default' ); // phpcs:ignore AIOSEO.Wp.I18n.TextDomainMismatch, WordPress.WP.I18n.TextDomainMismatch
 
 			return $titles[ $postId ];
 		}
 
 		$title = $post->post_title;
-		$title = $title ? $title : __( '(no title)' ); // phpcs:ignore AIOSEO.Wp.I18n.MissingArgDomain
+		$title = $title ? $title : __( '(no title)', 'default' ); // phpcs:ignore AIOSEO.Wp.I18n.TextDomainMismatch, WordPress.WP.I18n.TextDomainMismatch
 
 		$titles[ $postId ] = aioseo()->helpers->decodeHtmlEntities( $title );
 
@@ -845,6 +838,23 @@ trait Wp {
 	}
 
 	/**
+	 * Whether the current admin list table is filtered to the Trash view.
+	 * Mirrors how WordPress core determines the trash view in WP_Posts_List_Table and WP_Media_List_Table.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return bool Whether the current list view shows trashed items.
+	 */
+	public function isTrashListView() {
+		// phpcs:disable HM.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Recommended
+		$postStatus       = sanitize_text_field( wp_unslash( $_REQUEST['post_status'] ?? '' ) );
+		$attachmentFilter = sanitize_text_field( wp_unslash( $_REQUEST['attachment-filter'] ?? '' ) );
+		// phpcs:enable HM.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Recommended
+
+		return 'trash' === $postStatus || 'trash' === $attachmentFilter;
+	}
+
+	/**
 	 * Only register a legacy widget if the WP version is lower than 5.8 or the widget is being used.
 	 * The "Block-based Widgets Editor" was released in WP 5.8, so for WP versions below 5.8 it's okay to register them.
 	 * The main purpose here is to avoid blocks and widgets with the same name to be displayed on the Customizer,
@@ -871,7 +881,8 @@ trait Wp {
 	/**
 	 * Parses blocks for a given post.
 	 *
-	 * @since 4.6.8
+	 * @since   4.6.8
+	 * @version 5.0.2 Parse via {@see Blocks::parseBlocksSafely()}; fixed the memoization overwriting itself.
 	 *
 	 * @param  \WP_Post|int $post          The post or post ID.
 	 * @param  bool         $flattenBlocks Whether to flatten the blocks.
@@ -887,13 +898,13 @@ trait Wp {
 			return $parsedBlocks[ $post->ID ];
 		}
 
-		$parsedBlocks = parse_blocks( $post->post_content );
+		$blocks = $this->parseBlocksSafely( $post->post_content );
 
 		if ( $flattenBlocks ) {
-			$parsedBlocks = $this->flattenBlocks( $parsedBlocks );
+			$blocks = $this->flattenBlocks( $blocks );
 		}
 
-		$parsedBlocks[ $post->ID ] = $parsedBlocks;
+		$parsedBlocks[ $post->ID ] = $blocks;
 
 		return $parsedBlocks[ $post->ID ];
 	}
@@ -944,5 +955,575 @@ trait Wp {
 		}
 
 		return 'classic' === get_option( 'classic-editor-replace' );
+	}
+
+	/**
+	 * Redirects to a 404 Not Found page if the sitemap is disabled.
+	 *
+	 * @since 4.0.0
+	 * @version 4.8.0 Moved from the Sitemap class.
+	 *
+	 * @return void
+	 */
+	public function notFoundPage() {
+		global $wp_query; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		$wp_query->set_404(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		status_header( 404 );
+		include_once get_404_template();
+		exit;
+	}
+
+	/**
+	 * Retrieves the post type labels for the given post type.
+	 *
+	 * @since 4.8.2
+	 *
+	 * @param  string $postType The name of a registered post type.
+	 * @return object           Object with all the labels as member variables.
+	 */
+	public function getPostTypeLabels( $postType ) {
+		static $postTypeLabels = [];
+		if ( ! isset( $postTypeLabels[ $postType ] ) ) {
+			$postTypeObject = get_post_type_object( $postType );
+			if ( ! is_a( $postTypeObject, 'WP_Post_Type' ) ) {
+				return null;
+			}
+
+			$postTypeLabels[ $postType ] = $postTypeObject->labels;
+		}
+
+		return $postTypeLabels[ $postType ];
+	}
+
+	/**
+	 * Cleans the slug of the current request before we use it.
+	 *
+	 * @since 4.8.4
+	 *
+	 * @param  string $slug The slug.
+	 * @return string       The cleaned slug.
+	 */
+	public function cleanSlug( $slug ) {
+		$slug = strtolower( $slug );
+		$slug = aioseo()->helpers->unleadingSlashIt( $slug );
+		$slug = untrailingslashit( $slug );
+
+		return $slug;
+	}
+
+	/**
+	 * Returns the scannable post types.
+	 *
+	 * @since 4.8.6
+	 *
+	 * @return array The scannable post types.
+	 */
+	public function getScannablePostTypes() {
+		static $scannablePostTypes = null;
+		if ( null !== $scannablePostTypes ) {
+			return $scannablePostTypes;
+		}
+
+		// We exclude these post types to optimize performance.
+		$nonSupportedPostTypes = [ 'attachment' ];
+		$scannablePostTypes    = array_diff(
+			$this->getPublicPostTypes( true ),
+			$nonSupportedPostTypes
+		);
+
+		return $scannablePostTypes;
+	}
+
+	/**
+	 * Returns the user data.
+	 *
+	 * @since 4.8.7
+	 *
+	 * @param  int $userId The user ID.
+	 * @return \WP_User|null The user data.
+	 */
+	public function getUserData( $userId ) {
+		$userData = get_userdata( $userId );
+		if ( ! is_a( $userData, 'WP_User' ) ) {
+			return null;
+		}
+
+		$toUnset = [
+			'user_pass',
+			'user_activation_key'
+		];
+
+		foreach ( $toUnset as $key ) {
+			if ( isset( $userData->$key ) ) {
+				unset( $userData->$key );
+			}
+		}
+
+		return $userData;
+	}
+
+	/**
+	 * Returns whether Application Passwords can be used and, if not, what is blocking them.
+	 *
+	 * NOTE: `scope` separates a site-wide block from one that only applies to the given user,
+	 * since the two need different advice — the latter can't be solved by the user themselves.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  int|null $userId The user to check. Defaults to the current user. Pass 0 to check the site only.
+	 * @return array            Keys: `available`, `supported`, `scope`, `cause`, `plugin`, `pluginName`, `settingsUrl`, `networkAdmin`, `canManage`.
+	 */
+	public function applicationPasswordsStatus( $userId = null ) {
+		$status = [
+			'available'    => false,
+			'supported'    => false,
+			'scope'        => '',
+			'cause'        => '',
+			'plugin'       => '',
+			'pluginName'   => '',
+			'settingsUrl'  => '',
+			// Whether only a network administrator can lift the block.
+			'networkAdmin' => false,
+			// Whether the current user can lift a site-wide block themselves (deactivate or reconfigure the blocker).
+			'canManage'    => aioseo()->addons->canActivate()
+		];
+
+		if ( ! class_exists( '\WP_Application_Passwords' ) || ! function_exists( 'wp_is_application_passwords_available' ) ) {
+			$status['cause'] = 'unsupported';
+
+			return $status;
+		}
+
+		// Core's HTTPS/local-env gate, replicated inline — the core helper is WP 5.9+.
+		$status['supported'] = is_ssl() || 'local' === wp_get_environment_type();
+
+		if ( ! wp_is_application_passwords_available() ) {
+			$status['scope'] = 'site';
+
+			// Core feeds the HTTPS gate in as the filter's default, so an unsupported site is off
+			// for that reason unless a plugin forced it back on — report HTTPS before looking further.
+			if ( ! $status['supported'] ) {
+				$status['cause'] = 'https';
+
+				return $status;
+			}
+
+			$status = $this->mergeApplicationPasswordsBlocker( $status, $this->getApplicationPasswordsBlocker( 'wp_is_application_passwords_available', 0 ) );
+			if ( ! $status['canManage'] ) {
+				$status['settingsUrl'] = '';
+			}
+
+			return $status;
+		}
+
+		$userId = null === $userId ? get_current_user_id() : (int) $userId;
+		if ( ! $userId ) {
+			$status['available'] = true;
+
+			return $status;
+		}
+
+		if ( wp_is_application_passwords_available_for_user( $userId ) ) {
+			$status['available'] = true;
+
+			return $status;
+		}
+
+		$status['scope'] = 'user';
+
+		return $this->mergeApplicationPasswordsBlocker( $status, $this->getApplicationPasswordsBlocker( 'wp_is_application_passwords_available_for_user', $userId ) );
+	}
+
+	/**
+	 * Merges the blocker into the status, narrowing `canManage` to network administrators when only they can lift it.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  array $status  The status from {@see applicationPasswordsStatus()}.
+	 * @param  array $blocker The blocker from {@see getApplicationPasswordsBlocker()}.
+	 * @return array          The merged status.
+	 */
+	private function mergeApplicationPasswordsBlocker( $status, $blocker ) {
+		$status = array_merge( $status, $blocker );
+		if ( $status['networkAdmin'] ) {
+			$status['canManage'] = current_user_can( 'manage_network_plugins' );
+		}
+
+		return $status;
+	}
+
+	/**
+	 * Checks whether only a network administrator can deactivate or reconfigure the given plugin.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  string $slug The plugin directory slug.
+	 * @return bool         Whether the plugin is managed at the network level.
+	 */
+	private function isNetworkManagedPlugin( $slug ) {
+		if ( ! is_multisite() || ! $slug ) {
+			return false;
+		}
+
+		foreach ( array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) as $basename ) {
+			if ( 0 === strpos( $basename, $slug . '/' ) ) {
+				return true;
+			}
+		}
+
+		// Without the network's Plugins menu, site administrators can't deactivate plugins either.
+		$menuItems = (array) get_site_option( 'menu_items', [] );
+
+		return empty( $menuItems['plugins'] );
+	}
+
+	/**
+	 * Identifies which known security plugin is blocking the given Application Passwords filter.
+	 *
+	 * Disabling the feature is only possible through these filters, so whoever is hooked is the
+	 * only candidate. The `cause` stays generic when no plugin we have advice for is found.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  string $hook   The filter name to inspect.
+	 * @param  int    $userId The user being checked, or 0 for the site-wide filter.
+	 * @return array          The `cause`, `plugin`, `pluginName`, `settingsUrl` and `networkAdmin` describing the blocker.
+	 */
+	private function getApplicationPasswordsBlocker( $hook, $userId ) {
+		$unknown = [
+			'cause'        => 'unknown',
+			'plugin'       => '',
+			'pluginName'   => '',
+			'settingsUrl'  => '',
+			'networkAdmin' => false
+		];
+
+		// Plugins that hook `__return_false` leave no trace in the callback, so ask them directly first.
+		if ( 'wp_is_application_passwords_available' === $hook ) {
+			$probed = $this->probeApplicationPasswordsPlugins();
+			if ( $probed ) {
+				return $probed;
+			}
+		}
+
+		global $wp_filter; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		if ( empty( $wp_filter[ $hook ]->callbacks ) ) { // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+			return $unknown;
+		}
+
+		// Keyed off the callback's own class rather than a directory name: the Solid Security
+		// codebase ships under several slugs (better-wp-security, plus the Pro variants) and has
+		// been rebranded more than once, but these class prefixes are stable across all of them.
+		$classPrefixes = [ 'iThemesSecurity\\', 'ITSEC_' ];
+
+		// Copied because a callback may remove and re-add itself when we invoke it below.
+		$priorities = $wp_filter[ $hook ]->callbacks; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		foreach ( $priorities as $callbacks ) {
+			if ( ! is_array( $callbacks ) ) {
+				continue;
+			}
+
+			foreach ( $callbacks as $callback ) {
+				if ( ! isset( $callback['function'] ) ) {
+					continue;
+				}
+
+				$class = $this->getCallbackClassName( $callback['function'] );
+				foreach ( $classPrefixes as $prefix ) {
+					if ( 0 !== strpos( $class, $prefix ) ) {
+						continue;
+					}
+
+					// These plugins hook the filter even for users they allow, so only blame one that denies.
+					if ( ! $this->callbackDeniesApplicationPasswords( $callback, $userId ) ) {
+						break;
+					}
+
+					$slug = $this->getPluginSlugFromCallback( $callback['function'] );
+
+					return [
+						'cause'        => 'plugin',
+						'plugin'       => 'solidSecurity',
+						'pluginName'   => $this->getPluginNameFromSlug( $slug, 'Solid Security' ),
+						'settingsUrl'  => '',
+						'networkAdmin' => $this->isNetworkManagedPlugin( $slug )
+					];
+				}
+			}
+		}
+
+		return $unknown;
+	}
+
+	/**
+	 * Checks whether a hooked availability callback returns false on its own for the given user.
+	 *
+	 * NOTE: The callback is fed `true` so a false result can only come from the callback itself.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  array $callback The hooked callback, as stored by `WP_Hook`.
+	 * @param  int   $userId   The user being checked, or 0 for the site-wide filter.
+	 * @return bool            Whether the callback disables Application Passwords.
+	 */
+	private function callbackDeniesApplicationPasswords( $callback, $userId ) {
+		$args = [ true ];
+		if ( $userId ) {
+			$user = get_userdata( $userId );
+			if ( ! $user ) {
+				return false;
+			}
+
+			$args[] = $user;
+		}
+
+		$acceptedArgs = isset( $callback['accepted_args'] ) ? (int) $callback['accepted_args'] : 1;
+
+		try {
+			return ! call_user_func_array( $callback['function'], array_slice( $args, 0, max( 1, $acceptedArgs ) ) );
+		} catch ( \Throwable $e ) {
+			return false;
+		}
+	}
+
+	/**
+	 * Asks the known site-wide blockers directly whether they are the ones disabling the feature.
+	 *
+	 * NOTE: Both plugins hook `__return_false`, which reflects to WordPress core rather than to
+	 * them, so the callback carries no identity and their own state is the only signal left.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @return array The `cause`, `plugin`, `pluginName`, `settingsUrl` and `networkAdmin` of the blocker, or an empty array if neither is.
+	 */
+	private function probeApplicationPasswordsPlugins() {
+		// Wordfence registers the filter only while this option is on, so it is a definitive answer.
+		if ( class_exists( 'wfConfig' ) ) {
+			$disabled = aioseo()->helpers->callFunc( [ 'wfConfig', 'get' ], 'loginSec_disableApplicationPasswords' );
+			if ( $disabled ) {
+				// Wordfence reads `#<option>#<section>` to expand the collapsed Brute Force section and scroll to the option.
+				$optionUrl = 'admin.php?page=WordfenceWAF&subpage=waf_options#wf-option-loginSec-disableApplicationPasswords#waf-options-bruteforce';
+
+				return [
+					'cause'        => 'plugin',
+					'plugin'       => 'wordfence',
+					'pluginName'   => $this->getPluginNameFromSlug( 'wordfence', 'Wordfence' ),
+					'settingsUrl'  => is_multisite() ? network_admin_url( $optionUrl ) : admin_url( $optionUrl ),
+					// Wordfence keeps its settings in the Network Admin on multisite.
+					'networkAdmin' => is_multisite()
+				];
+			}
+		}
+
+		// This plugin's only job is disabling the feature, so being active is a definitive answer.
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		if ( aioseo()->helpers->isPluginActive( 'disable-application-passwords/disable-application-passwords.php' ) ) {
+			return [
+				'cause'        => 'plugin',
+				'plugin'       => 'disableApplicationPasswords',
+				'pluginName'   => $this->getPluginNameFromSlug(
+					'disable-application-passwords',
+					'Disable Application Passwords'
+				),
+				'settingsUrl'  => '',
+				'networkAdmin' => $this->isNetworkManagedPlugin( 'disable-application-passwords' )
+			];
+		}
+
+		return [];
+	}
+
+	/**
+	 * Returns the installed plugin's own name for the given plugin directory slug.
+	 *
+	 * NOTE: Reading the header keeps the message accurate across rebrands and Pro/Basic variants —
+	 * the `better-wp-security` slug has shipped as iThemes Security, Solid Security and Kadence
+	 * Security, and naming a plugin the user can't find in their list is worse than not naming one.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  string $slug     The plugin directory slug.
+	 * @param  string $fallback The name to fall back to when the header can't be read.
+	 * @return string           The plugin's own name, or the fallback.
+	 */
+	private function getPluginNameFromSlug( $slug, $fallback ) {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		foreach ( get_plugins() as $pluginFile => $data ) {
+			if ( 0 === strpos( $pluginFile, $slug . '/' ) && ! empty( $data['Name'] ) ) {
+				return $data['Name'];
+			}
+		}
+
+		return $fallback;
+	}
+
+	/**
+	 * Returns the class name a hooked callback belongs to.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  callable $callback The hooked callback.
+	 * @return string             The class name, or an empty string for plain functions.
+	 */
+	private function getCallbackClassName( $callback ) {
+		if ( is_array( $callback ) && 2 === count( $callback ) ) {
+			return is_object( $callback[0] ) ? get_class( $callback[0] ) : (string) $callback[0];
+		}
+
+		if ( is_string( $callback ) && false !== strpos( $callback, '::' ) ) {
+			return strstr( $callback, '::', true );
+		}
+
+		if ( $callback instanceof \Closure ) {
+			try {
+				$scope = ( new \ReflectionFunction( $callback ) )->getClosureScopeClass();
+			} catch ( \ReflectionException $e ) {
+				return '';
+			}
+
+			return $scope ? $scope->getName() : '';
+		}
+
+		if ( is_object( $callback ) ) {
+			return get_class( $callback );
+		}
+
+		return '';
+	}
+
+	/**
+	 * Returns the plugin directory slug that declared the given callback.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  callable $callback The hooked callback.
+	 * @return string             The plugin directory slug, or an empty string if it isn't a plugin's.
+	 */
+	private function getPluginSlugFromCallback( $callback ) {
+		$file = '';
+		try {
+			if ( $callback instanceof \Closure ) {
+				$file = ( new \ReflectionFunction( $callback ) )->getFileName();
+			} elseif ( is_string( $callback ) && false !== strpos( $callback, '::' ) ) {
+				list( $class, $method ) = explode( '::', $callback, 2 );
+				$file                   = ( new \ReflectionMethod( $class, $method ) )->getFileName();
+			} elseif ( is_string( $callback ) ) {
+				$file = function_exists( $callback ) ? ( new \ReflectionFunction( $callback ) )->getFileName() : '';
+			} elseif ( is_array( $callback ) && 2 === count( $callback ) ) {
+				$file = ( new \ReflectionMethod( $callback[0], $callback[1] ) )->getFileName();
+			} elseif ( is_object( $callback ) && method_exists( $callback, '__invoke' ) ) {
+				$file = ( new \ReflectionMethod( $callback, '__invoke' ) )->getFileName();
+			}
+		} catch ( \ReflectionException $e ) {
+			return '';
+		}
+
+		$file = wp_normalize_path( (string) $file );
+		if ( '' === $file ) {
+			return '';
+		}
+
+		// A symlinked plugin root resolves to its target, so match the real path too.
+		$roots = [ wp_normalize_path( WP_PLUGIN_DIR ) ];
+		$real  = realpath( WP_PLUGIN_DIR );
+		if ( $real ) {
+			$roots[] = wp_normalize_path( $real );
+		}
+
+		foreach ( array_unique( $roots ) as $root ) {
+			$root = trailingslashit( $root );
+			if ( 0 !== strpos( $file, $root ) ) {
+				continue;
+			}
+
+			$parts = explode( '/', substr( $file, strlen( $root ) ) );
+
+			return isset( $parts[1] ) ? $parts[0] : '';
+		}
+
+		return '';
+	}
+
+	/**
+	 * Checks whether a tagline is the WordPress default in English or any installed language.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  string $tagline The tagline, as stored.
+	 * @return bool            Whether it's the default.
+	 */
+	public function isDefaultTagline( $tagline ) {
+		// The stored tagline is HTML-escaped, while the translations are raw.
+		$tagline = wp_specialchars_decode( (string) $tagline, ENT_QUOTES );
+
+		return in_array( $tagline, $this->getWordPressDefaultVariants( 'Just another WordPress site' ), true );
+	}
+
+	/**
+	 * Returns a WordPress install default along with its translations in every installed language.
+	 *
+	 * NOTE: Defaults are written in the install language, which can differ from the current site and user languages.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  string $text    The untranslated core string.
+	 * @param  string $context The gettext context, if the string has one.
+	 * @return array           The unique variants, English first.
+	 */
+	public function getWordPressDefaultVariants( $text, $context = '' ) {
+		$variants = [ $text ];
+		$locales  = array_unique( array_merge( [ get_locale() ], get_available_languages() ) );
+		foreach ( $locales as $locale ) {
+			$domain = $this->loadCoreTranslations( $locale );
+			if ( ! $domain ) {
+				continue;
+			}
+
+			// phpcs:disable WordPress.WP.I18n, AIOSEO.Wp.I18n
+			$variants[] = $context
+				? translate_with_gettext_context( $text, $context, $domain )
+				: translate( $text, $domain );
+			// phpcs:enable
+		}
+
+		return array_values( array_unique( $variants ) );
+	}
+
+	/**
+	 * Loads WordPress core's translations for a locale into a private text domain.
+	 *
+	 * NOTE: A private domain keeps another language out of 'default', which the admin UI itself uses.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  string       $locale The locale.
+	 * @return string|false         The text domain, or false if there are no translations to load.
+	 */
+	public function loadCoreTranslations( $locale ) {
+		static $domains = [];
+		if ( isset( $domains[ $locale ] ) ) {
+			return $domains[ $locale ];
+		}
+
+		$domains[ $locale ] = false;
+		if ( empty( $locale ) || 'en_US' === $locale ) {
+			return false;
+		}
+
+		// Install defaults live in the admin catalog, which isn't loaded during REST requests.
+		$domain = 'aioseo-wp-core-' . $locale;
+		foreach ( [ "admin-{$locale}.mo", "{$locale}.mo" ] as $file ) {
+			if ( load_textdomain( $domain, WP_LANG_DIR . '/' . $file ) ) {
+				$domains[ $locale ] = $domain;
+			}
+		}
+
+		return $domains[ $locale ];
 	}
 }

@@ -13,6 +13,7 @@
   - `[materials_block]`: Interactive comparison chart (Chart.js) for materials (LDSP, Acrylic, Wood, etc.).
 - **Modals**:
   - `[cities_window]`: City selection popup.
+  - `[salon_cities]`: Same moderated salon countries and cities as `[cities_window]`, drawn inline with the same country tabs. Belarus opens first. City links go to `/gde-zakazat/{alias}/`.
 
 ## Architecture
 - **Main File**: `index.php`.

@@ -973,11 +973,11 @@ function replaceSymbols($string){
 }
 
 function setVSite(){
-	$version = '?v=1.1.2';
+	$version = '?v=1.1.4';
 	return $version;
 }
 function setVPC()
 {
-	$version = '?v=1.8.2';
+	$version = '?v=1.9.0';
 	return $version;
 }

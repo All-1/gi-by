@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use AIOSEO\Plugin\Common\Integrations\BuddyPress as BuddyPressIntegration;
+use AIOSEO\Plugin\Common\Integrations\BbPress as BbPressIntegration;
 
 /**
  * Builds our schema.
@@ -83,11 +84,13 @@ class Schema {
 	 * @var array
 	 */
 	public $nullableFields = [
-		'price',       // Needs to be 0 if free for Software Application.
-		'ratingValue', // Needs to be 0 for 0 star ratings.
-		'value',       // Needs to be 0 if free for product shipping details.
-		'minValue',    // Needs to be 0 for product delivery time.
-		'maxValue'     // Needs to be 0 for product delivery time.
+		'price',                // Needs to be 0 if free for Software Application.
+		'ratingValue',          // Needs to be 0 for 0-star ratings.
+		'value',                // Needs to be 0 if free for product shipping details.
+		'minValue',             // Needs to be 0 for product delivery time.
+		'maxValue',             // Needs to be 0 for product delivery time.
+		'suggestedMinAge',      // Needs to be 0 for PeopleAudience minimum age.
+		'valueAddedTaxIncluded' // Needs to be `false` for WooCommerce products with tax-exclusive pricing.
 	];
 
 	/**
@@ -219,9 +222,10 @@ class Schema {
 	}
 
 	/**
-	 * Determines the smart graphs that need to be output by default, as well as the current context for the breadcrumbs.
+	 * Determines the smart graphs that need to be output by default, as well as the current context.
 	 *
-	 * @since 4.2.5
+	 * @since   4.2.5
+	 * @version 5.0.3 Homepage branch now runs whenever show_on_front is not 'page'.
 	 *
 	 * @return void
 	 */
@@ -232,12 +236,18 @@ class Schema {
 		$this->context   = $contextInstance->defaults();
 
 		if ( BuddyPressIntegration::isComponentPage() ) {
-			aioseo()->standalone->buddyPress->component->determineSchemaGraphsAndContext( $contextInstance );
+			aioseo()->standalone->buddyPress->component->determineSchemaGraphsAndContext();
 
 			return;
 		}
 
-		if ( aioseo()->helpers->isDynamicHomePage() ) {
+		if ( BbPressIntegration::isComponentPage() ) {
+			aioseo()->standalone->bbPress->component->determineSchemaGraphsAndContext();
+
+			return;
+		}
+
+		if ( aioseo()->helpers->isBlogIndexHomePage() ) {
 			$this->graphs[] = 'CollectionPage';
 			$this->context  = $contextInstance->home();
 

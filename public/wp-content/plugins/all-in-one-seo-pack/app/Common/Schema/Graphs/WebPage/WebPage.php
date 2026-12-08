@@ -28,7 +28,8 @@ class WebPage extends Graphs\Graph {
 	/**
 	 * Returns the graph data.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.3 about now follows {@see isHomePage()} instead of is_front_page().
 	 *
 	 * @return array $data The graph data.
 	 */
@@ -38,12 +39,16 @@ class WebPage extends Graphs\Graph {
 			'@type'       => $this->type,
 			'@id'         => aioseo()->schema->context['url'] . '#' . strtolower( $this->type ),
 			'url'         => aioseo()->schema->context['url'],
-			'name'        => aioseo()->meta->title->getTitle(),
+			'name'        => aioseo()->tags->escapeTags( aioseo()->meta->title->getTitle() ),
 			'description' => aioseo()->schema->context['description'],
 			'inLanguage'  => aioseo()->helpers->currentLanguageCodeBCP47(),
-			'isPartOf'    => [ '@id' => $homeUrl . '#website' ],
-			'breadcrumb'  => [ '@id' => aioseo()->schema->context['url'] . '#breadcrumblist' ]
+			'isPartOf'    => [ '@id' => $homeUrl . '#website' ]
 		];
+
+		$breadcrumbs = aioseo()->breadcrumbs->frontend->getBreadcrumbs() ?? [];
+		if ( ! empty( $breadcrumbs ) ) {
+			$data['breadcrumb'] = [ '@id' => aioseo()->schema->context['url'] . '#breadcrumblist' ];
+		}
 
 		if ( is_singular() && 'page' !== get_post_type() ) {
 			$post = aioseo()->helpers->getPost();
@@ -66,9 +71,7 @@ class WebPage extends Graphs\Graph {
 
 		if ( is_singular() ) {
 			if ( ! isset( aioseo()->schema->context['object'] ) || ! aioseo()->schema->context['object'] ) {
-				$data = $this->getAddonData( $data, 'webPage' );
-
-				return $data;
+				return $this->getAddonData( $data, 'webPage' );
 			}
 
 			$post = aioseo()->schema->context['object'];
@@ -85,17 +88,13 @@ class WebPage extends Graphs\Graph {
 			$data['datePublished'] = mysql2date( DATE_W3C, $post->post_date, false );
 			$data['dateModified']  = mysql2date( DATE_W3C, $post->post_modified, false );
 
-			$data = $this->getAddonData( $data, 'webPage' );
-
-			return $data;
+			return $this->getAddonData( $data, 'webPage' );
 		}
 
-		if ( is_front_page() ) {
+		if ( aioseo()->helpers->isHomePage() ) {
 			$data['about'] = [ '@id' => trailingslashit( home_url() ) . '#' . aioseo()->options->searchAppearance->global->schema->siteRepresents ];
 		}
 
-		$data = $this->getAddonData( $data, 'webPage' );
-
-		return $data;
+		return $this->getAddonData( $data, 'webPage' );
 	}
 }

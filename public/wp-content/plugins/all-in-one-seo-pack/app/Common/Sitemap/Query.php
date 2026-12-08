@@ -6,8 +6,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use AIOSEO\Plugin\Common\Utils as CommonUtils;
-
 /**
  * Handles all complex queries for the sitemap.
  *
@@ -15,15 +13,48 @@ use AIOSEO\Plugin\Common\Utils as CommonUtils;
  */
 class Query {
 	/**
-	 * Returns all eligble sitemap entries for a given post type.
+	 * Returns the eligible sitemap posts of the given post type(s), or their count.
 	 *
 	 * @since 4.0.0
 	 *
-	 * @param  mixed $postTypes      The post type(s). Either a singular string or an array of strings.
-	 * @param  array $additionalArgs Any additional arguments for the post query.
-	 * @return array|int             The post objects or the post count.
+	 * @param  string|string[] $postTypes      The post type, or an array of post types.
+	 * @param  array           $additionalArgs Overrides for the query defaults (e.g. `orderBy`, `maxAge`), plus the
+	 *                                         `root` (index fields, no paging) and `count` flags.
+	 * @return object[]|int                    The posts, or their count when `count` is set.
 	 */
 	public function posts( $postTypes, $additionalArgs = [] ) {
+		$query = $this->postsQuery( $postTypes, $additionalArgs );
+		if ( ! $query ) {
+			return [];
+		}
+
+		// Return the total if we are just counting the posts.
+		if ( ! empty( $additionalArgs['count'] ) ) {
+			return (int) $query->run( true, 'var' )
+				->result();
+		}
+
+		$posts = $query->run()
+			->result();
+
+		// Convert ID from string to int.
+		foreach ( $posts as $post ) {
+			$post->ID = (int) $post->ID;
+		}
+
+		return $this->filterPosts( $posts );
+	}
+
+	/**
+	 * Returns the unexecuted query behind {@see posts()}.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  string|string[]                           $postTypes      The post type, or an array of post types.
+	 * @param  array                                     $additionalArgs Query overrides, as in {@see posts()}.
+	 * @return \AIOSEO\Plugin\Common\Utils\Database|null                 The query, or null if there is nothing to query.
+	 */
+	public function postsQuery( $postTypes, $additionalArgs = [] ) {
 		$includedPostTypes = $postTypes;
 		$postTypesArray    = ! is_array( $postTypes ) ? [ $postTypes ] : $postTypes;
 		if ( is_array( $postTypes ) ) {
@@ -34,45 +65,74 @@ class Query {
 			empty( $includedPostTypes ) ||
 			( 'attachment' === $includedPostTypes && 'disabled' !== aioseo()->dynamicOptions->searchAppearance->postTypes->attachment->redirectAttachmentUrls )
 		) {
-			return [];
+			return null;
 		}
 
 		// Set defaults.
-		$fields  = '`p`.`ID`, `p`.`post_title`, `p`.`post_content`, `p`.`post_excerpt`, `p`.`post_type`, `p`.`post_password`, ';
-		$fields .= '`p`.`post_parent`, `p`.`post_date_gmt`, `p`.`post_modified_gmt`, `ap`.`priority`, `ap`.`frequency`';
-		$maxAge  = '';
+		$maxAge = '';
+		$fields = implode( ', ', [
+			'p.ID',
+			'p.post_excerpt',
+			'p.post_type',
+			'p.post_password',
+			'p.post_parent',
+			'p.post_date_gmt',
+			'p.post_modified_gmt',
+			'ap.priority',
+			'ap.frequency'
+		] );
 
-		if ( ! aioseo()->sitemap->helpers->excludeImages() ) {
-			$fields .= ', `ap`.`images`';
+		if ( in_array( aioseo()->sitemap->type, [ 'html', 'rss', 'llms' ], true ) ) {
+			$fields .= ', p.post_title';
+		}
+
+		if ( 'general' !== aioseo()->sitemap->type || ! aioseo()->sitemap->helpers->excludeImages() ) {
+			$fields .= ', ap.images';
 		}
 
 		// Order by highest priority first (highest priority at the top),
 		// then by post modified date (most recently updated at the top).
-		$orderBy = '`ap`.`priority` DESC, `p`.`post_modified_gmt` DESC';
+		// Default-priority posts store NULL, so substitute the post type's resolved
+		// default priority; otherwise NULL sorts last and pushes them out of order.
+		$priorityColumn = is_array( $postTypes ) ? 'ap.priority' : $this->priorityOrderColumn( $includedPostTypes );
+
+		// The ID breaks ties so that every page of a sub-sitemap, and the index built from it, sees the same order.
+		$orderBy = $priorityColumn . ' DESC, p.post_modified_gmt DESC, p.ID DESC';
+
+		// For llms sitemap type, prioritize posts with pillar_content = 1
+		if ( 'llms' === aioseo()->sitemap->type ) {
+			$orderBy = 'ap.pillar_content DESC, ' . $orderBy;
+		}
 
 		// Override defaults if passed as additional arg.
 		foreach ( $additionalArgs as $name => $value ) {
 			// Attachments need to be fetched with all their fields because we need to get their post parent further down the line.
 			$$name = esc_sql( $value );
 			if ( 'root' === $name && $value && 'attachment' !== $includedPostTypes ) {
-				$fields = '`p`.`ID`, `p`.`post_type`';
+				$fields = 'p.ID, p.post_type, p.post_date_gmt, p.post_modified_gmt';
 			}
 			if ( 'count' === $name && $value ) {
-				$fields = 'count(`p`.`ID`) as total';
+				$fields = 'count(p.ID) as total';
 			}
 		}
 
 		$query = aioseo()->core->db
 			->start( aioseo()->core->db->db->posts . ' as p', true )
 			->select( $fields )
-			->leftJoin( 'aioseo_posts as ap', '`ap`.`post_id` = `p`.`ID`' )
+			->leftJoin( 'aioseo_posts as ap', 'ap.post_id = p.ID' )
 			->where( 'p.post_status', 'attachment' === $includedPostTypes ? 'inherit' : 'publish' )
-			->whereRaw( "p.post_type IN ( '$includedPostTypes' )" );
+			->where( 'p.post_password', '' )
+			->whereIn( 'p.post_type', $postTypesArray );
 
-		$homePageId = (int) get_option( 'page_on_front' );
+		// The front page is only exempt from the robots filter while it is in effect. WordPress keeps
+		// page_on_front after the Customizer switches the homepage back to the latest posts, so a raw
+		// read exempts a plain page that merely used to be the front page.
+		$homePageId = (int) aioseo()->helpers->getHomePageId();
 
+		// Note the effective check: a post type that only inherits the site-wide noindex still needs
+		// the restrictive branch, or one explicitly indexed post pulls the whole type's posts back in.
 		if ( ! is_array( $postTypes ) ) {
-			if ( ! aioseo()->helpers->isPostTypeNoindexed( $includedPostTypes ) ) {
+			if ( ! aioseo()->sitemap->helpers->isPostTypeEffectivelyNoindexed( $includedPostTypes ) ) {
 				$query->whereRaw( "( `ap`.`robots_noindex` IS NULL OR `ap`.`robots_default` = 1 OR `ap`.`robots_noindex` = 0 OR post_id = $homePageId )" );
 			} else {
 				$query->whereRaw( "( `ap`.`robots_default` = 0 AND `ap`.`robots_noindex` = 0 OR post_id = $homePageId )" );
@@ -80,7 +140,7 @@ class Query {
 		} else {
 			$robotsMetaSql = [];
 			foreach ( $postTypes as $postType ) {
-				if ( ! aioseo()->helpers->isPostTypeNoindexed( $postType ) ) {
+				if ( ! aioseo()->sitemap->helpers->isPostTypeEffectivelyNoindexed( $postType ) ) {
 					$robotsMetaSql[] = "( `p`.`post_type` = '$postType' AND ( `ap`.`robots_noindex` IS NULL OR `ap`.`robots_default` = 1 OR `ap`.`robots_noindex` = 0 OR post_id = $homePageId ) )";
 				} else {
 					$robotsMetaSql[] = "( `p`.`post_type` = '$postType' AND ( `ap`.`robots_default` = 0 AND `ap`.`robots_noindex` = 0 OR post_id = $homePageId ) )";
@@ -91,15 +151,50 @@ class Query {
 
 		$excludedPosts = aioseo()->sitemap->helpers->excludedPosts();
 
+		if ( $excludedPosts ) {
+			$query->whereRaw( "( `p`.`ID` NOT IN ( $excludedPosts ) OR post_id = $homePageId )" );
+		}
+
+		// Exclude posts assigned to excluded terms.
+		$excludedTerms = aioseo()->sitemap->helpers->excludedTerms();
+		if ( $excludedTerms ) {
+			$termRelationshipsTable = aioseo()->core->db->db->prefix . 'term_relationships';
+			$termTaxonomyTable      = aioseo()->core->db->db->prefix . 'term_taxonomy';
+			$query->whereRaw("
+				( `p`.`ID` NOT IN
+					(
+						SELECT `tr`.`object_id`
+						FROM `$termRelationshipsTable` as tr
+						INNER JOIN `$termTaxonomyTable` as tt ON `tt`.`term_taxonomy_id` = `tr`.`term_taxonomy_id`
+						WHERE `tt`.`term_id` IN ( $excludedTerms )
+					)
+				)" );
+		}
+
+		if ( $maxAge ) {
+			$query->where( 'p.post_date_gmt >=', $maxAge );
+		}
+
+		if (
+			'rss' === aioseo()->sitemap->type ||
+			(
+				aioseo()->sitemap->indexes &&
+				empty( $additionalArgs['root'] ) &&
+				empty( $additionalArgs['count'] )
+			)
+		) {
+			$query->limit( aioseo()->sitemap->linksPerIndex, aioseo()->sitemap->offset );
+		}
+
 		$isStaticHomepage = 'page' === get_option( 'show_on_front' );
 		if ( $isStaticHomepage ) {
-			$excludedPostIds = explode( ',', $excludedPosts );
+			$excludedPostIds = array_map( 'intval', explode( ',', $excludedPosts ) );
 			$blogPageId      = (int) get_option( 'page_for_posts' );
 
 			if ( in_array( 'page', $postTypesArray, true ) ) {
 				// Exclude the blog page from the pages post type.
 				if ( $blogPageId ) {
-					$query->whereRaw( "`p`.`ID` != $blogPageId" );
+					$query->where( 'p.ID !=', $blogPageId );
 				}
 
 				// Custom order by statement to always move the home page to the top.
@@ -124,57 +219,28 @@ class Query {
 			}
 		}
 
-		if ( $excludedPosts ) {
-			$query->whereRaw( "( `p`.`ID` NOT IN ( $excludedPosts ) OR post_id = $homePageId )" );
-		}
+		$query->orderByRaw( $orderBy );
 
-		// Exclude posts assigned to excluded terms.
-		$excludedTerms = aioseo()->sitemap->helpers->excludedTerms();
-		if ( $excludedTerms ) {
-			$termRelationshipsTable = aioseo()->core->db->db->prefix . 'term_relationships';
-			$query->whereRaw("
-				( `p`.`ID` NOT IN
-					(
-						SELECT `tr`.`object_id`
-						FROM `$termRelationshipsTable` as tr
-						WHERE `tr`.`term_taxonomy_id` IN ( $excludedTerms )
-					)
-				)" );
-		}
+		return $this->filterPostQuery( $query, $postTypes );
+	}
 
-		if ( $maxAge ) {
-			$query->whereRaw( "( `p`.`post_date_gmt` >= '$maxAge' )" );
-		}
+	/**
+	 * Returns the SQL expression for ordering posts by priority, substituting the post
+	 * type's resolved default priority for NULL so default-priority posts sort correctly.
+	 *
+	 * @since 5.0.2
+	 *
+	 * @param  string $postType The post type.
+	 * @return string           The COALESCE expression wrapping `ap.priority`.
+	 */
+	public function priorityOrderColumn( $postType ) {
+		$defaultPriority = (float) aioseo()->sitemap->priority->priority( 'postTypes', false, $postType );
 
-		if (
-			'rss' === aioseo()->sitemap->type ||
-			(
-				aioseo()->sitemap->indexes &&
-				empty( $additionalArgs['root'] ) &&
-				( empty( $additionalArgs['count'] ) || ! $additionalArgs['count'] )
-			)
-		) {
-			$query->limit( aioseo()->sitemap->linksPerIndex, aioseo()->sitemap->offset );
-		}
-
-		$query->orderBy( $orderBy );
-		$query = $this->filterPostQuery( $query, $postTypes );
-
-		// Return the total if we are just counting the posts.
-		if ( ! empty( $additionalArgs['count'] ) && $additionalArgs['count'] ) {
-			return (int) $query->run( true, 'var' )
-				->result();
-		}
-
-		$posts = $query->run()
-			->result();
-
-		// Convert ID from string to int.
-		foreach ( $posts as $post ) {
-			$post->ID = (int) $post->ID;
-		}
-
-		return $this->filterPosts( $posts );
+		// The column is a single-precision FLOAT, so a stored 0.7 widens to 0.699999988...
+		// and would sort below an exact decimal substitute instead of tying with it. Casting
+		// the column to the same exact type as the substitute keeps equal priorities tied.
+		// %F is locale-independent (always a dot decimal separator).
+		return sprintf( 'COALESCE( CAST( ap.priority AS DECIMAL(10,6) ), %F )', $defaultPriority );
 	}
 
 	/**
@@ -215,27 +281,31 @@ class Query {
 
 		static $hiddenProductIds = null;
 		if ( null === $hiddenProductIds ) {
-			$tempDb         = new CommonUtils\Database();
-			$hiddenProducts = $tempDb->start( 'term_relationships as tr' )
-				->select( 'tr.object_id' )
-				->join( 'term_taxonomy as tt', 'tr.term_taxonomy_id = tt.term_taxonomy_id' )
-				->join( 'terms as t', 'tt.term_id = t.term_id' )
-				->where( 't.name', 'exclude-from-catalog' )
-				->run()
-				->result();
+			$termRelationshipsTable = aioseo()->core->db->db->prefix . 'term_relationships';
+			$termTaxonomyTable      = aioseo()->core->db->db->prefix . 'term_taxonomy';
+			$termsTable             = aioseo()->core->db->db->prefix . 'terms';
 
-			if ( empty( $hiddenProducts ) ) {
-				return $query;
-			}
+			// Exclude products when excluded from both catalog and search.
+			$hiddenProducts = aioseo()->core->db->execute(
+				"SELECT tr.object_id
+				FROM {$termRelationshipsTable} AS tr
+				JOIN {$termTaxonomyTable} AS tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
+				JOIN {$termsTable} AS t ON tt.term_id = t.term_id
+				WHERE t.name IN ('exclude-from-catalog', 'exclude-from-search')
+				GROUP BY tr.object_id
+				HAVING COUNT(DISTINCT t.name) = 2",
+				true
+			)->result();
 
 			$hiddenProductIds = [];
 			foreach ( $hiddenProducts as $hiddenProduct ) {
 				$hiddenProductIds[] = (int) $hiddenProduct->object_id;
 			}
-			$hiddenProductIds = esc_sql( implode( ', ', $hiddenProductIds ) );
 		}
 
-		$query->whereRaw( "p.ID NOT IN ( $hiddenProductIds )" );
+		if ( ! empty( $hiddenProductIds ) ) {
+			$query->whereNotIn( 'p.ID', $hiddenProductIds );
+		}
 
 		return $query;
 	}
@@ -298,16 +368,22 @@ class Query {
 	/**
 	 * Returns all eligible sitemap entries for a given taxonomy.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.2 Compare excluded term IDs to term_id directly.
 	 *
-	 * @param  string    $taxonomy       The taxonomy.
-	 * @param  array     $additionalArgs Any additional arguments for the term query.
-	 * @return array|int                 The term objects or the term count.
+	 * @param  string           $taxonomy       The taxonomy.
+	 * @param  array            $additionalArgs Any additional arguments for the term query.
+	 * @return array[object|int]                The term objects or the term count.
 	 */
 	public function terms( $taxonomy, $additionalArgs = [] ) {
 		// Set defaults.
 		$fields  = 't.term_id';
 		$offset  = aioseo()->sitemap->offset;
+
+		// Include term name for llms sitemap type
+		if ( 'llms' === aioseo()->sitemap->type ) {
+			$fields .= ', t.name';
+		}
 
 		// Override defaults if passed as additional arg.
 		foreach ( $additionalArgs as $name => $value ) {
@@ -320,60 +396,46 @@ class Query {
 			}
 		}
 
-		$termRelationshipsTable = aioseo()->core->db->db->prefix . 'term_relationships';
-		$termTaxonomyTable      = aioseo()->core->db->db->prefix . 'term_taxonomy';
+		$termTaxonomyTable = aioseo()->core->db->db->prefix . 'term_taxonomy';
 
 		// Include all terms that have assigned posts or whose children have assigned posts.
 		$query = aioseo()->core->db
 			->start( aioseo()->core->db->db->terms . ' as t', true )
 			->select( $fields )
 			->leftJoin( 'term_taxonomy as tt', '`tt`.`term_id` = `t`.`term_id`' )
+			->where( 'tt.taxonomy', $taxonomy )
 			->whereRaw( "
-			( `t`.`term_id` IN
 				(
-					SELECT `tt`.`term_id`
-					FROM `$termTaxonomyTable` as tt
-					WHERE `tt`.`taxonomy` = '$taxonomy'
-					AND 
-						(
-							`tt`.`count` > 0 OR
-							EXISTS (
-								SELECT 1
-								FROM `$termTaxonomyTable` as tt2
-								WHERE `tt2`.`parent` = `tt`.`term_id` 
-								AND `tt2`.`count` > 0
-							)
-						)
+					`tt`.`count` > 0 OR
+					EXISTS (
+						SELECT 1
+						FROM `$termTaxonomyTable` as tt2
+						WHERE `tt2`.`parent` = `tt`.`term_id` 
+						AND `tt2`.`count` > 0
+					)
 				)
-			)" );
+			" );
 
 		$excludedTerms = aioseo()->sitemap->helpers->excludedTerms();
 		if ( $excludedTerms ) {
-			$query->whereRaw("
-				( `t`.`term_id` NOT IN
-					(
-						SELECT `tr`.`term_taxonomy_id`
-						FROM `$termRelationshipsTable` as tr
-						WHERE `tr`.`term_taxonomy_id` IN ( $excludedTerms )
-					)
-				)" );
+			$query->whereRaw( "( `t`.`term_id` NOT IN ( $excludedTerms ) )" );
 		}
 
 		if (
 			aioseo()->sitemap->indexes &&
 			empty( $additionalArgs['root'] ) &&
-			( empty( $additionalArgs['count'] ) || ! $additionalArgs['count'] )
+			empty( $additionalArgs['count'] )
 		) {
 			$query->limit( aioseo()->sitemap->linksPerIndex, $offset );
 		}
 
 		// Return the total if we are just counting the terms.
-		if ( ! empty( $additionalArgs['count'] ) && $additionalArgs['count'] ) {
+		if ( ! empty( $additionalArgs['count'] ) ) {
 			return (int) $query->run( true, 'var' )
 				->result();
 		}
 
-		$terms = $query->orderBy( '`t`.`term_id` ASC' )
+		$terms = $query->orderBy( 't.term_id ASC' )
 			->run()
 			->result();
 

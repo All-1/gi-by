@@ -21,7 +21,7 @@ class Notices {
 	 *
 	 * @var string
 	 */
-	private $url = 'https://plugin-cdn.aioseo.com/wp-content/notifications.json';
+	private $url = 'https://plugin-cdn.aioseo.com/notifications.json';
 
 	/**
 	 * Review class instance.
@@ -69,12 +69,23 @@ class Notices {
 	private $conflictingPlugins = null;
 
 	/**
+	 * The action name for the notifications update.
+	 *
+	 * @since 4.9.4.2
+	 *
+	 * @var string
+	 */
+	private $actionName = 'aioseo_admin_notifications_update';
+
+	/**
 	 * Class Constructor.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 4.9.4.2 Schedule notifications update as a daily recurring action.
 	 */
 	public function __construct() {
-		add_action( 'aioseo_admin_notifications_update', [ $this, 'update' ] );
+		add_action( 'admin_init', [ $this, 'scheduleNotificationsUpdate' ] );
+		add_action( $this->actionName, [ $this, 'update' ] );
 
 		if ( ! is_admin() ) {
 			return;
@@ -93,6 +104,21 @@ class Notices {
 	}
 
 	/**
+	 * Schedules the daily recurring notifications update.
+	 *
+	 * @since 4.9.4.2
+	 *
+	 * @return void
+	 */
+	public function scheduleNotificationsUpdate() {
+		if ( aioseo()->actionScheduler->isScheduled( $this->actionName ) ) {
+			return;
+		}
+
+		aioseo()->actionScheduler->scheduleRecurrent( $this->actionName, 0, DAY_IN_SECONDS );
+	}
+
+	/**
 	 * Initialize notifications.
 	 *
 	 * @since 4.0.0
@@ -105,29 +131,8 @@ class Notices {
 			aioseo()->updates->addInitialCustomTablesForV4();
 		}
 
-		$this->maybeUpdate();
 		$this->initInternalNotices();
 		$this->deleteInternalNotices();
-	}
-
-	/**
-	 * Checks if we should update our notifications.
-	 *
-	 * @since 4.0.0
-	 *
-	 * @return void
-	 */
-	private function maybeUpdate() {
-		$nextRun = aioseo()->core->networkCache->get( 'admin_notifications_update' );
-		if ( null !== $nextRun && time() < $nextRun ) {
-			return;
-		}
-
-		// Schedule the action.
-		aioseo()->actionScheduler->scheduleAsync( 'aioseo_admin_notifications_update' );
-
-		// Update the cache.
-		aioseo()->core->networkCache->update( 'admin_notifications_update', time() + DAY_IN_SECONDS );
 	}
 
 	/**
@@ -140,6 +145,23 @@ class Notices {
 	public function update() {
 		$notifications = $this->fetch();
 		foreach ( $notifications as $notification ) {
+			$fields = Models\Notification::sanitizeRemoteFields( [
+				'title'          => isset( $notification->title ) ? $notification->title : '',
+				'content'        => $notification->content,
+				'type'           => ! empty( $notification->notification_type ) ? $notification->notification_type : 'info',
+				'level'          => $notification->type,
+				'start'          => ! empty( $notification->start ) ? $notification->start : null,
+				'end'            => ! empty( $notification->end ) ? $notification->end : null,
+				'button1_label'  => ! empty( $notification->btns->main->text ) ? $notification->btns->main->text : null,
+				'button1_action' => ! empty( $notification->btns->main->url ) ? $notification->btns->main->url : null,
+				'button2_label'  => ! empty( $notification->btns->alt->text ) ? $notification->btns->alt->text : null,
+				'button2_action' => ! empty( $notification->btns->alt->url ) ? $notification->btns->alt->url : null
+			] );
+
+			if ( '' === $fields['content'] ) {
+				continue;
+			}
+
 			// First, let's check to see if this notification already exists. If so, we want to override it.
 			$n = aioseo()->core->db
 				->start( 'aioseo_notifications' )
@@ -147,51 +169,24 @@ class Notices {
 				->run()
 				->model( 'AIOSEO\\Plugin\\Common\\Models\\Notification' );
 
-			$buttons = [
-				'button1' => [
-					'label' => ! empty( $notification->btns->main->text ) ? $notification->btns->main->text : null,
-					'url'   => ! empty( $notification->btns->main->url ) ? $notification->btns->main->url : null
-				],
-				'button2' => [
-					'label' => ! empty( $notification->btns->alt->text ) ? $notification->btns->alt->text : null,
-					'url'   => ! empty( $notification->btns->alt->url ) ? $notification->btns->alt->url : null
-				]
-			];
-
-			if ( $n->exists() ) {
-				$n->title           = $notification->title;
-				$n->content         = $notification->content;
-				$n->type            = ! empty( $notification->notification_type ) ? $notification->notification_type : 'info';
-				$n->level           = $notification->type;
-				$n->notification_id = $notification->id;
-				$n->start           = ! empty( $notification->start ) ? $notification->start : null;
-				$n->end             = ! empty( $notification->end ) ? $notification->end : null;
-				$n->button1_label   = $buttons['button1']['label'];
-				$n->button1_action  = $buttons['button1']['url'];
-				$n->button2_label   = $buttons['button2']['label'];
-				$n->button2_action  = $buttons['button2']['url'];
-				$n->save();
-				continue;
+			$isNew = ! $n->exists();
+			if ( $isNew ) {
+				$n            = new Models\Notification();
+				$n->slug      = uniqid();
+				$n->dismissed = 0;
 			}
 
-			$n                  = new Models\Notification();
-			$n->slug            = uniqid();
-			$n->title           = $notification->title;
-			$n->content         = $notification->content;
-			$n->type            = ! empty( $notification->notification_type ) ? $notification->notification_type : 'info';
-			$n->level           = $notification->type;
+			foreach ( $fields as $field => $value ) {
+				$n->$field = $value;
+			}
+
 			$n->notification_id = $notification->id;
-			$n->start           = ! empty( $notification->start ) ? $notification->start : null;
-			$n->end             = ! empty( $notification->end ) ? $notification->end : null;
-			$n->button1_label   = $buttons['button1']['label'];
-			$n->button1_action  = $buttons['button1']['url'];
-			$n->button2_label   = $buttons['button2']['label'];
-			$n->button2_action  = $buttons['button2']['url'];
-			$n->dismissed       = 0;
 			$n->save();
 
-			// Since we've added a new remote notification, let's show the notification drawer.
-			aioseo()->core->cache->update( 'show_notifications_drawer', true );
+			if ( $isNew ) {
+				// Since we've added a new remote notification, let's show the notification drawer.
+				aioseo()->core->cache->update( 'show_notifications_drawer', true );
+			}
 		}
 	}
 
@@ -203,6 +198,13 @@ class Notices {
 	 * @return array An array of notifications.
 	 */
 	private function fetch() {
+		$cacheKey = 'notifications_last_fetched';
+		if ( null !== aioseo()->core->cache->get( $cacheKey ) ) {
+			return [];
+		}
+
+		aioseo()->core->cache->update( $cacheKey, true, 12 * HOUR_IN_SECONDS );
+
 		$response = aioseo()->helpers->wpRemoteGet( $this->getUrl() );
 
 		if ( is_wp_error( $response ) ) {
@@ -210,7 +212,6 @@ class Notices {
 		}
 
 		$body = wp_remote_retrieve_body( $response );
-
 		if ( empty( $body ) ) {
 			return [];
 		}
@@ -234,9 +235,16 @@ class Notices {
 
 		foreach ( $notifications as $notification ) {
 			// The message and license should never be empty, if they are, ignore.
-			if ( empty( $notification->content ) || empty( $notification->type ) ) {
+			if ( ! is_object( $notification ) || empty( $notification->content ) || empty( $notification->type ) ) {
 				continue;
 			}
+
+			$id = isset( $notification->id ) ? filter_var( $notification->id, FILTER_VALIDATE_INT, [ 'options' => [ 'min_range' => 1 ] ] ) : false;
+			if ( false === $id ) {
+				continue;
+			}
+
+			$notification->id = $id;
 
 			if ( ! is_array( $notification->type ) ) {
 				$notification->type = [ $notification->type ];
@@ -449,7 +457,7 @@ class Notices {
 	 */
 	private function blogVisibility() {
 		$notification = Models\Notification::getNotificationByName( 'blog-visibility' );
-		if ( get_option( 'blog_public' ) ) {
+		if ( ! aioseo()->helpers->isSearchEnginesDiscouraged() ) {
 			if ( $notification->exists() ) {
 				Models\Notification::deleteNotificationByName( 'blog-visibility' );
 			}

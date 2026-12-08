@@ -158,7 +158,7 @@ get_header();
 									<button type='submit' class='roshchupkin_white_btn' style='margin-top:10px;'>Отправить</button>
 									<span style='font-size:12px; display:block; margin-top:24px; line-height:1.3;'>Нажимая кнопку
 										\"Отправить\" вы даете согласие на обработку персональных данных согласно нашей <a
-											href='/privacy-policy/' target='_blank' rel='nofollow' style='text-decoration:underline;'>политике
+											href='/privacy-policy/' target='_blank' rel='nofollow' style='text-decoration:underline;' class='privacy-policy-link'>политике
 											конфиденциальности</a></span>
 								</form>
 							</div>
