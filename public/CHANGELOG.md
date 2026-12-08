@@ -6,6 +6,18 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] Legacy file list, scope rule, and test-harness recommendation updated
+**Author**: AI Assistant
+**Logic**:
+- The containment rule said "huge `modal_window.js`, etc.", leaving room to argue a file was not on the list. The scope of a bug fix was unstated, so a fix could grow into a multi-file refactor.
+- RECOMMENDATIONS still prescribed PHPUnit, contradicting the CLI harness that now runs in CI.
+- Two knowledge-tests classes exceeded the 120-line cap with no recorded disposition, teaching the next change to ignore §11.
+**Changes**:
+- `DEVELOPMENT_RULES.md` §2.3: named legacy monolith list; scope rule — a fix touches the failing file plus its test
+- `DEVELOPMENT_RULES.md` §2.11: tests live next to the code they protect
+- `DEVELOPMENT_RULES.md` §2.12: [NEW] accepted over-cap files with a track/split disposition
+- `RECOMMENDATIONS.md` §1: extend CLI scripts per §2.11; PHPUnit deferred until a step needs it
+
 ### [2026-12-08] CI runs through the test stage
 **Author**: AI Assistant
 **Logic**:

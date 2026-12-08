@@ -1,6 +1,6 @@
 # Development Rules (GeoS Ideal WordPress `public/`)
 
-**Version**: 2.12 | **Last Updated**: 2026-12-08
+**Version**: 2.13 | **Last Updated**: 2026-12-08
 
 Global rules — security baseline, precedence, GRASP, SOLID, composition, documentation principles, CHANGELOG format, debugging workflow, code size limits, git/PR conduct — live in **Cursor Settings → Rules** only. **This file is not a copy of Settings**; it adds WordPress and this repository.
 
@@ -80,9 +80,26 @@ Known issues are in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md). **Do not weaken*
 
 | Rule | Meaning |
 |------|---------|
-| **Containment** | Do not add **new business logic** (≈30+ lines) to monoliths (`bp_kitchen_add/index.php`, huge `modal_window.js`, etc.) without an extraction plan in CHANGELOG or ticket. |
+| **Containment** | Do not add **new business logic** (≈30+ lines) to a legacy monolith without an extraction plan in CHANGELOG or ticket. |
 | **Extract** | New logic → framework or plugin `src/` class; legacy file only wires hooks/shortcodes/WS titles. |
 | **bp_contracts** | Trait-heavy user model is legacy; new cross-cutting behavior → injected Workers/Services when practical. |
+| **Scope** | A bug fix touches the failing file plus its test. A refactor of an untouched neighbor is a separate change with its own CHANGELOG entry. |
+
+**Legacy monolith list** (no `etc.`; update when a file is extracted):
+
+| File | Lines (2026-12) |
+|------|-----------------|
+| `bp_shortcodes/index.php` | ~2160 |
+| `bp_kitchen_add/index.php` | ~1790 |
+| `bp_add_salon/index.php` | ~1750 |
+| `bp_samples/index.php` | ~1340 |
+| `bp_kitchen_print/index.php` | ~1260 |
+| `bp_wardrobe_add/index.php` | ~1140 |
+| `bp_dealer_files/index.php` | ~1080 |
+| `bp_contracts/index.php` | ~1000 |
+| `bp_contracts/src/Controler/UserControler.php` | ~1090 |
+| `bp_contracts/src/Chat.php` | ~930 |
+| `bp_contracts/js/modal_window.js` | large, shared |
 
 ### 2.4 Code duplication
 
@@ -167,11 +184,21 @@ Educational Materials specs live in [bp_materials_for_dealers/spec/](./wp-conten
 
 User Rules §8.3 decide **when** a test is required. This section decides **how**, for every feature under `public/`.
 
-Add one CLI script per behavior group in the owning plugin’s `tests/` folder: `php tests/run_<name>_tests.php`, non-zero exit on failure. Follow [bp_knowledge_tests/tests](./wp-content/plugins/bp_knowledge_tests/tests/PROJECT_CONTEXT.md). Domain and service tests do not load `wp-load.php`.
+Add one CLI script per behavior group in the owning plugin’s `tests/` folder: `php tests/run_<name>_tests.php`, non-zero exit on failure. Tests live next to the code they protect — a class in `plugin/src/` gets its test in that same plugin’s `tests/`, not a shared root folder. Follow [bp_knowledge_tests/tests](./wp-content/plugins/bp_knowledge_tests/tests/PROJECT_CONTEXT.md). Domain and service tests do not load `wp-load.php`.
 
 A class file path is the namespace with `\` turned into `/`, including case. `Tests\Support` is `tests/Support/File.php`. Linux treats `support` and `Support` as different directories, so a Windows pass does not prove the path. `bp_knowledge_tests/tests/support/` is the existing lowercase directory, and its two scripts already fall back to that spelling. New classes match the namespace case.
 
 PHPUnit, a WordPress test library, browser end-to-end, and corpus fixtures are added in the same step as the feature that needs them. A new plugin activation does not add a test runner (§2.8).
+
+### 2.12 Accepted over-cap files (track, do not ignore)
+
+New code respects User Rules §11. These existing files exceed the 120-line class cap with a recorded reason; they must not grow further without a decomposition note in CHANGELOG:
+
+| File | Lines | Disposition |
+|------|-------|-------------|
+| `bp_knowledge_tests/src/Infrastructure/SchemaDefiner.php` | ~259 | DDL catalog — §2.8 exception |
+| `bp_knowledge_tests/src/Services/Attempt/CompleteAttempt.php` | ~229 | Accepted; extraction candidate ([RECOMMENDATIONS.md](./RECOMMENDATIONS.md)) |
+| `bp_knowledge_tests/src/Infrastructure/Repository/AnswerRepository.php` | ~193 | Accepted; split by read/write next touch |
 
 ---
 
@@ -220,7 +247,8 @@ Record ongoing debt in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) (Critical Issu
 
 ### 4.1 Pull request checklist (this repo)
 
-- [ ] §1–§2 respected (including §2.8–§2.11, and class paths match namespace case)
+- [ ] §1–§2 respected (including §2.8–§2.12, and class paths match namespace case)
+- [ ] Bug fix touched only the failing file plus its test (§2.3 scope rule)
 - [ ] New tables / WS commands / shortcodes documented in PROJECT_CONTEXT
 - [ ] `public/CHANGELOG.md` updated when significant (User Rules CHANGELOG section)
 - [ ] Global PR checklist (User Rules) satisfied
