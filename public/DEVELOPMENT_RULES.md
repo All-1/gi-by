@@ -1,6 +1,6 @@
 # Development Rules (GeoS Ideal WordPress `public/`)
 
-**Version**: 2.11 | **Last Updated**: 2026-12-08
+**Version**: 2.12 | **Last Updated**: 2026-12-08
 
 Global rules — security baseline, precedence, GRASP, SOLID, composition, documentation principles, CHANGELOG format, debugging workflow, code size limits, git/PR conduct — live in **Cursor Settings → Rules** only. **This file is not a copy of Settings**; it adds WordPress and this repository.
 
@@ -227,7 +227,17 @@ Record ongoing debt in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) (Critical Issu
 
 ### 4.2 GitHub checks
 
-[`.github/workflows/tests.yml`](../.github/workflows/tests.yml) runs every `tests/run_*_tests.php` script under `wp-content/plugins/` on push and pull request (PHP 8.3, §2.11). It does not deploy. Publishing to a server stays a manual step.
+[`.github/workflows/tests.yml`](../.github/workflows/tests.yml) runs on push and pull request:
+
+| Stage | This repository |
+|-------|-----------------|
+| Trigger | Push or pull request |
+| Checkout | `actions/checkout@v5` |
+| Setup | PHP 8.3 |
+| Static checks | `php -l` on `bp_*`, `wordpress_framework`, and `public/websocket_server.php`; `git diff --check` on the change; gitleaks on those plugins and `.github` ([`.gitleaks.toml`](../.gitleaks.toml)) |
+| Test | Every `tests/run_*_tests.php` (§2.11) |
+
+It does not deploy. Publishing to a server stays a manual step.
 
 ---
 

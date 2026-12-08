@@ -1,0 +1,13 @@
+title = "First-party plugins"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Analytics metric names, and reCAPTCHA site keys that are already public in page HTML."
+paths = [
+  '''bp_contracts/js/analytics\.js''',
+]
+regexes = [
+  '''6L[0-9A-Za-z_-]{38}''',
+]

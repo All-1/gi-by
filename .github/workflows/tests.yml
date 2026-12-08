@@ -1,4 +1,4 @@
-name: Tests
+name: CI
 
 on:
   push:
@@ -8,19 +8,61 @@ permissions:
   contents: read
 
 jobs:
-  cli-tests:
-    name: CLI test scripts
+  check:
+    name: Lint, scan, and test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
 
-      - uses: shivammathur/setup-php@v2
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
           coverage: none
           ini-values: zend.assertions=1, assert.exception=1
 
-      - name: Run plugin CLI scripts
+      - name: Lint first-party PHP
+        run: |
+          set -eu
+          fail=0
+          while IFS= read -r file; do
+            php -l "$file" || fail=1
+          done < <(find public/wp-content/plugins -type f -name '*.php' \( -path '*/bp_*/*' -o -path '*/wordpress_framework/*' \))
+          if [ -f public/websocket_server.php ]; then
+            php -l public/websocket_server.php || fail=1
+          fi
+          exit "$fail"
+
+      - name: Check formatting of the change
+        run: |
+          set -eu
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+            git diff --check FETCH_HEAD...HEAD
+          elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            git diff --check HEAD^ HEAD
+          else
+            echo "No parent commit to compare."
+          fi
+
+      - name: Scan first-party code for secrets
+        run: |
+          set -eu
+          version=8.30.1
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          fail=0
+          while IFS= read -r dir; do
+            echo "== $dir"
+            /tmp/gitleaks detect --no-git --redact --config .gitleaks.toml --source "$dir" --exit-code 1 || fail=1
+          done < <(find public/wp-content/plugins -mindepth 1 -maxdepth 1 -type d \( -name 'bp_*' -o -name 'wordpress_framework' \) | sort)
+          echo "== .github"
+          /tmp/gitleaks detect --no-git --redact --config .gitleaks.toml --source .github --exit-code 1 || fail=1
+          exit "$fail"
+
+      - name: Run CLI tests
         run: |
           set -eu
           found=0
