@@ -14,14 +14,14 @@
 
 ## Why this exists
 
-Scoring, retake, validity, and finish flows must stay correct across refactors. These scripts assert behavior against **real service classes** with in-memory or stubbed `DBWorker` ([support/](./support/PROJECT_CONTEXT.md)), so CI or a developer can run:
+Scoring, retake, validity, and finish flows must stay correct across refactors. These scripts assert behavior against **real service classes** with in-memory or stubbed `DBWorker` ([support/](./support/PROJECT_CONTEXT.md)).
+
+GitHub runs every `tests/run_*_tests.php` on push and pull request: [tests.yml](../../../../../.github/workflows/tests.yml) ([DEVELOPMENT_RULES.md](../../../../DEVELOPMENT_RULES.md) §4.2). Locally:
 
 ```bash
 cd public/wp-content/plugins/bp_knowledge_tests
 php tests/run_scoring_tests.php
 ```
-
-Run all critical scripts before merging changes to `Domain/` or `Services/Attempt/`.
 
 ---
 

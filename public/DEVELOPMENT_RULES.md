@@ -1,6 +1,6 @@
 # Development Rules (GeoS Ideal WordPress `public/`)
 
-**Version**: 2.7 | **Last Updated**: 2026-12-08
+**Version**: 2.10 | **Last Updated**: 2026-12-08
 
 Global rules — security baseline, precedence, GRASP, SOLID, composition, documentation principles, CHANGELOG format, debugging workflow, code size limits, git/PR conduct — live in **Cursor Settings → Rules** only. **This file is not a copy of Settings**; it adds WordPress and this repository.
 
@@ -22,9 +22,9 @@ Global rules — security baseline, precedence, GRASP, SOLID, composition, docum
 | § | Topic (this repo) |
 |---|-------------------|
 | **§1** | Uploads, `security_hook`, high-risk endpoints |
-| **§2** | Plugins, framework, DB, legacy, new-plugin bootstrap (§2.8–§2.10) |
+| **§2** | Plugins, framework, DB, legacy, new-plugin bootstrap (§2.8–§2.10), tests for every feature (§2.11) |
 | **§3** | PROJECT_CONTEXT hierarchy |
-| **§4** | WP workflow, WebSocket server |
+| **§4** | WP workflow, GitHub checks, WebSocket server |
 | **§5** | WS debugging addendum |
 
 ---
@@ -128,7 +128,7 @@ User Rules cover YAGNI, minimal diffs, and when to add tests. **This repo’s de
 | **Hooks** | Use instance callables: `register_activation_hook(__FILE__, [$bootstrap, 'activate'])`, `add_action('plugins_loaded', [$plugin, 'boot'])`. |
 | **Activation** | Versioned steps in **one visible place** (e.g. `PluginBootstrap::activate()` calling `SchemaDefiner` + `Seeder` in order). |
 | **Schema** | DDL/FKs in a dedicated class (e.g. `SchemaDefiner`); seed data in `Seeder`; track version via a WP option (e.g. `*_schema_version`). Reference SQL in `migrations/` when useful. |
-| **Layers** | Add **Domain**, **Repository**, DTOs, and test runners only when the **current phase** or task needs call sites—not at “plugin activates” milestone. |
+| **Layers** | Add **Domain**, **Repository**, DTOs, and test runners only when the **current phase** or task needs call sites—not at “plugin activates” milestone. Test shape: §2.11. |
 | **Scale** | Do **not** copy `bp_contracts` `SystemConstructor` / deep DI until integration requires it. Small plugins stay simpler than the personal account. |
 | **Docs** | Plugin `PROJECT_CONTEXT.md` **status** must match what is actually in the tree (no listed folders for deleted or not-yet-built code). |
 
@@ -153,16 +153,23 @@ Large **DDL/FK catalog** classes may exceed the usual line cap; note in CHANGELO
 
 ### 2.10 `bp_materials_for_dealers`
 
-Educational Materials specs live in [bp_materials_for_dealers/spec/](./wp-content/plugins/bp_materials_for_dealers/spec/PROJECT_CONTEXT.md). There is no PHPUnit config, WordPress test suite, or browser end-to-end project under `public/`. The existing PHP harness is the knowledge-tests pattern: `php tests/run_*.php`, without `wp-load.php`.
+Educational Materials specs live in [bp_materials_for_dealers/spec/](./wp-content/plugins/bp_materials_for_dealers/spec/PROJECT_CONTEXT.md).
 
 | Topic | Rule |
 |-------|------|
 | **Directory** | `wp-content/plugins/bp_materials_for_dealers`. `bp_materials` is the kitchen accessories plugin and stays untouched. |
-| **Precedence** | User Rules and this file win on bootstrap, class size, and test tooling. The Materials spec wins on product behavior, the account-access boundary, and the data model. |
+| **Precedence** | User Rules and this file win on bootstrap and class size. §2.11 wins on tests. The Materials spec wins on product behavior, the account-access boundary, and the data model. |
 | **Entry** | `index.php`, as in §2.8. The spec’s `bp-materials.php` is a proposal. |
 | **Ownership** | This plugin owns the `material` type, the importer, and the server-side content provider. `bp_contracts` owns the reader and the existing account check. This plugin must not call into `bp_contracts`. |
 | **Step size** | A step’s 800–1,000 line budget is a review limit. It does not raise the method and class limits in User Rules §11. |
-| **Tests** | Follow User Rules §8.3. When a test is required, add a CLI script in the plugin’s `tests/` folder, same pattern as [bp_knowledge_tests/tests](./wp-content/plugins/bp_knowledge_tests/tests/PROJECT_CONTEXT.md). Add PHPUnit, a WordPress test library, or `tests/phpunit`, `tests/e2e`, and `tests/pdf-corpus` only in the step that needs that harness. |
+
+### 2.11 Tests for every feature
+
+User Rules §8.3 decide **when** a test is required. This section decides **how**, for every feature under `public/`.
+
+Add one CLI script per behavior group in the owning plugin’s `tests/` folder: `php tests/run_<name>_tests.php`, non-zero exit on failure. Follow [bp_knowledge_tests/tests](./wp-content/plugins/bp_knowledge_tests/tests/PROJECT_CONTEXT.md). Domain and service tests do not load `wp-load.php`.
+
+PHPUnit, a WordPress test library, browser end-to-end, and corpus fixtures are added in the same step as the feature that needs them. A new plugin activation does not add a test runner (§2.8).
 
 ---
 
@@ -177,7 +184,7 @@ Global documentation principles are in User Rules. **Paths and canonical files h
 | **Strategy** | [ARCHITECTURE_PROPOSAL.md](./ARCHITECTURE_PROPOSAL.md), [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md), [REBUILD_ESTIMATE_AND_RISKS.md](./REBUILD_ESTIMATE_AND_RISKS.md) | Roadmap and estimates (not duplicated in plugins) |
 | **Component** | `wp-content/plugins/<plugin>/PROJECT_CONTEXT.md` | Plugin-specific design |
 | **Nested** | e.g. `bp_contracts/src/Workers/Analytics/PROJECT_CONTEXT.md` | Deep dives |
-| **Product spec** | `bp_knowledge_tests/spec/*.md`, `bp_materials_for_dealers/spec/*.md` | Requirements and engineering plans. Materials execution rules: §2.10 |
+| **Product spec** | `bp_knowledge_tests/spec/*.md`, `bp_materials_for_dealers/spec/*.md` | Requirements and engineering plans |
 
 **Rules**
 
@@ -211,10 +218,14 @@ Record ongoing debt in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) (Critical Issu
 
 ### 4.1 Pull request checklist (this repo)
 
-- [ ] §1–§2 respected (including §2.8–§2.10 for new plugin work)
+- [ ] §1–§2 respected (including §2.8–§2.11)
 - [ ] New tables / WS commands / shortcodes documented in PROJECT_CONTEXT
 - [ ] `public/CHANGELOG.md` updated when significant (User Rules CHANGELOG section)
 - [ ] Global PR checklist (User Rules) satisfied
+
+### 4.2 GitHub checks
+
+[`.github/workflows/tests.yml`](../.github/workflows/tests.yml) runs every `tests/run_*_tests.php` script under `wp-content/plugins/` on push and pull request (PHP 8.3, §2.11). It does not deploy. Publishing to a server stays a manual step.
 
 ---
 

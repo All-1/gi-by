@@ -34,7 +34,7 @@ Educational, technical, and informational **Materials** for dealers: a `material
 | **Execution** | [Implementation plan v1.2](./spec/Materials_Plugin_Implementation_Plan_2026-12-03_v1.2.md) | Task order only |
 | **Index** | [spec/PROJECT_CONTEXT.md](./spec/PROJECT_CONTEXT.md) | Map and editing rules |
 
-**Rule:** The implementation plan does not change product or architecture decisions. [DEVELOPMENT_RULES.md](../../../DEVELOPMENT_RULES.md) §2.10 wins on bootstrap, class size, and test tooling. The Materials spec wins on product behavior, the account-access boundary, and the data model. Behavior that is later built belongs in the lowest `PROJECT_CONTEXT.md` that covers that code, plus [CHANGELOG.md](../../../CHANGELOG.md) when the change is significant.
+**Rule:** The implementation plan does not change product or architecture decisions. Execution: [DEVELOPMENT_RULES.md](../../../DEVELOPMENT_RULES.md) §2.10 and §2.11. Behavior that is later built belongs in the lowest `PROJECT_CONTEXT.md` that covers that code, plus [CHANGELOG.md](../../../CHANGELOG.md) when the change is significant.
 
 ---
 
@@ -45,6 +45,6 @@ Educational, technical, and informational **Materials** for dealers: a `material
 | `bp_materials_for_dealers` | This plugin. Educational Materials and the PDF importer. Directory and slug agreed 2026-12-08. |
 | [`bp_materials`](../bp_materials/PROJECT_CONTEXT.md) | Existing kitchen accessories and the `gi_kitchen_material` dictionary. |
 
-Table names `gi_new_material_*` remain **Proposed**. The spec still uses REST namespace `bp-materials/v1` and PHP namespace `BpMaterials`. The repo entry file is `index.php` ([DEVELOPMENT_RULES.md](../../../DEVELOPMENT_RULES.md) §2.10); the spec’s `bp-materials.php` is a proposal.
+Table names `gi_new_material_*` remain **Proposed**. The spec still uses REST namespace `bp-materials/v1` and PHP namespace `BpMaterials`. Entry file: [DEVELOPMENT_RULES.md](../../../DEVELOPMENT_RULES.md) §2.10.
 
 **Status:** specs linked; plugin directory agreed; implementation not started.

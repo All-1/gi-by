@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cli-tests:
+    name: CLI test scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          ini-values: zend.assertions=1, assert.exception=1
+
+      - name: Run plugin CLI scripts
+        run: |
+          set -eu
+          found=0
+          while IFS= read -r script; do
+            found=1
+            echo "== $script"
+            php "$script"
+          done < <(find public/wp-content/plugins -type f -path '*/tests/run_*_tests.php' | sort)
+          if [ "$found" -eq 0 ]; then
+            echo "No CLI test scripts found."
+            exit 1
+          fi

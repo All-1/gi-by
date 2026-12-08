@@ -25,15 +25,9 @@ Source-of-truth order is top to bottom. A lower document must not silently chang
 
 ## Where the work lands
 
-Nothing in this folder is implemented. When a phase starts, code follows [DEVELOPMENT_RULES.md](../../../../DEVELOPMENT_RULES.md) §2.8–§2.10 and the code architecture. §2.10 wins on bootstrap, class size, and test tooling. The spec wins on product behavior, the account-access boundary, and the data model.
+Nothing in this folder is implemented. Execution: [DEVELOPMENT_RULES.md](../../../../DEVELOPMENT_RULES.md) §2.10–§2.11 and [../PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md).
 
-| Spec area | Intended location |
-|-----------|-------------------|
-| CPT, importer, commit, content provider | This plugin (`bp_materials_for_dealers`) |
-| Account reader and authorization check | [`bp_contracts`](../../bp_contracts/PROJECT_CONTEXT.md) — specified, not built |
-| Testing System §§2.9, 21, 22, 24, 25 | [`Testing System — Project Documentation.md`](../../bp_knowledge_tests/spec/Testing%20System%20%E2%80%94%20Project%20Documentation.md) |
-
-The dealer **Материалы** page in knowledge tests is topic explanations for a test. It is not this Materials plugin.
+Related product text: [Testing System — Project Documentation.md](../../bp_knowledge_tests/spec/Testing%20System%20%E2%80%94%20Project%20Documentation.md) §§2.9, 21, 22, 24, and 25. The dealer **Материалы** page in knowledge tests is topic explanations for a test. It is not this Materials plugin.
 
 ---
 

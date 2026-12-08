@@ -6,6 +6,36 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] GitHub runs the CLI test scripts
+**Author**: AI Assistant
+**Logic**:
+- Pull requests had no automated check. The repo already has CLI scripts that do not load WordPress.
+- GitHub Actions runs those scripts on PHP 8.3. It does not deploy; there is no production target in the repo.
+- The achievement-repository script failed before `PersonalAccount` classes were loaded, and it constructed `DBUtilities` with the wrong argument. It now loads those classes and uses a `Container`, same as the complete-attempt fixture.
+**Changes**:
+- `.github/workflows/tests.yml`: [NEW] push and pull request CLI tests
+- `DEVELOPMENT_RULES.md`: §4.2
+- `bp_knowledge_tests/tests/PROJECT_CONTEXT.md`: link to the workflow
+- `bp_knowledge_tests/tests/run_achievement_repository_tests.php`: load `bp_contracts` classes and pass a `Container` into `DBUtilities`
+
+### [2026-12-08] Materials docs point at the rules instead of repeating them
+**Author**: AI Assistant
+**Logic**:
+- Precedence, the entry file, test shape, and ownership were copied into the plugin context after §2.10 and §2.11 became the canonical text.
+- Those copies now link to the rules. §2.11 no longer repeats User Rules §8.3 or §2.8.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: shorter §2.11; product-spec row is an index again
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`, `bp_contracts/PROJECT_CONTEXT.md`: links to §2.10–§2.11
+
+### [2026-12-08] Test harness rule applies to every feature
+**Author**: AI Assistant
+**Logic**:
+- The CLI test shape was written only for Materials. The same harness is how this repo tests every feature.
+- User Rules §8.3 still decide when a test is required. DEVELOPMENT_RULES §2.11 decides the script shape.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: §2.11 for every feature; §2.10 points at it
+- `bp_materials_for_dealers/PROJECT_CONTEXT.md`, `spec/PROJECT_CONTEXT.md`: test precedence is §2.11
+
 ### [2026-12-08] Materials execution rules in DEVELOPMENT_RULES
 **Author**: AI Assistant
 **Logic**:
