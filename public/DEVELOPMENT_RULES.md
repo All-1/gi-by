@@ -1,6 +1,6 @@
 # Development Rules (GeoS Ideal WordPress `public/`)
 
-**Version**: 2.10 | **Last Updated**: 2026-12-08
+**Version**: 2.11 | **Last Updated**: 2026-12-08
 
 Global rules — security baseline, precedence, GRASP, SOLID, composition, documentation principles, CHANGELOG format, debugging workflow, code size limits, git/PR conduct — live in **Cursor Settings → Rules** only. **This file is not a copy of Settings**; it adds WordPress and this repository.
 
@@ -169,6 +169,8 @@ User Rules §8.3 decide **when** a test is required. This section decides **how*
 
 Add one CLI script per behavior group in the owning plugin’s `tests/` folder: `php tests/run_<name>_tests.php`, non-zero exit on failure. Follow [bp_knowledge_tests/tests](./wp-content/plugins/bp_knowledge_tests/tests/PROJECT_CONTEXT.md). Domain and service tests do not load `wp-load.php`.
 
+A class file path is the namespace with `\` turned into `/`, including case. `Tests\Support` is `tests/Support/File.php`. Linux treats `support` and `Support` as different directories, so a Windows pass does not prove the path. `bp_knowledge_tests/tests/support/` is the existing lowercase directory, and its two scripts already fall back to that spelling. New classes match the namespace case.
+
 PHPUnit, a WordPress test library, browser end-to-end, and corpus fixtures are added in the same step as the feature that needs them. A new plugin activation does not add a test runner (§2.8).
 
 ---
@@ -218,7 +220,7 @@ Record ongoing debt in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) (Critical Issu
 
 ### 4.1 Pull request checklist (this repo)
 
-- [ ] §1–§2 respected (including §2.8–§2.11)
+- [ ] §1–§2 respected (including §2.8–§2.11, and class paths match namespace case)
 - [ ] New tables / WS commands / shortcodes documented in PROJECT_CONTEXT
 - [ ] `public/CHANGELOG.md` updated when significant (User Rules CHANGELOG section)
 - [ ] Global PR checklist (User Rules) satisfied

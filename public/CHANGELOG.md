@@ -6,6 +6,14 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] Class paths must match namespace case
+**Author**: AI Assistant
+**Logic**:
+- Linux CI failed because `Tests\Support` was loaded from `tests/support/`. Windows treats those as the same directory, so the rules never mentioned case.
+- §2.11 now requires the directory spelling to match the namespace. The existing lowercase `support/` folder stays the one fallback.
+**Changes**:
+- `DEVELOPMENT_RULES.md`: path case in §2.11 and the pull-request checklist
+
 ### [2026-12-08] GitHub CLI tests find support classes on Linux
 **Author**: AI Assistant
 **Logic**:
