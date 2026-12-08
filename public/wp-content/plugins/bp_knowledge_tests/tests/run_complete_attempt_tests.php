@@ -21,7 +21,11 @@ if (is_readable($autoload)) {
             $relative = substr($class, strlen($prefix));
             $testsPrefix = 'Tests\\';
             if (strncmp($relative, $testsPrefix, strlen($testsPrefix)) === 0) {
-                $path = $pluginRoot . '/tests/' . str_replace('\\', '/', substr($relative, strlen($testsPrefix))) . '.php';
+                $relativePath = str_replace('\\', '/', substr($relative, strlen($testsPrefix)));
+                $path = $pluginRoot . '/tests/' . $relativePath . '.php';
+                if (!is_readable($path)) {
+                    $path = $pluginRoot . '/tests/' . lcfirst($relativePath) . '.php';
+                }
                 if (is_readable($path)) {
                     require $path;
                 }

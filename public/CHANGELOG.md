@@ -6,6 +6,15 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] GitHub CLI tests find support classes on Linux
+**Author**: AI Assistant
+**Logic**:
+- The job exited 255 on `run_complete_attempt_tests.php`. Linux could not load `Tests\Support\...` from `tests/support/` because the path case did not match.
+- `actions/checkout@v4` also warned that Node.js 20 is deprecated on the runner.
+**Changes**:
+- `bp_knowledge_tests/tests/run_complete_attempt_tests.php`, `run_outcome_maximum_scope_tests.php`: fall back to the lowercase `support/` directory
+- `.github/workflows/tests.yml`: `actions/checkout@v5`
+
 ### [2026-12-08] GitHub runs the CLI test scripts
 **Author**: AI Assistant
 **Logic**:
