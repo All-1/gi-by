@@ -3915,6 +3915,7 @@ margin-bottom:1.5rem;
 .coop_feedback_otdel{font-size:21px; font-weight:600; color:#3C3C3B;}
 .dealersform2 input, .dealersform2 textarea{width:100%; margin-bottom:16px; padding:8px 16px; font-size:14px; border:1px solid #dea993;}
 .dealersform2 textarea{height:80px;}
+.dealersform2 .privacy-policy-link{text-decoration:underline; color:#3C3C3B;}
 .coop_contacts a, .coop_contacts b {color:#3C3C3B; font-size:14px;}
 .coop_facrtory_contacts{background:#ffffff; display:inline-block; vertical-align:top; width:calc(50% - 19px); min-height:max-content; margin-left:16px;}
 

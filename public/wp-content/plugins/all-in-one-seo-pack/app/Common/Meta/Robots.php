@@ -17,13 +17,22 @@ class Robots {
 	/**
 	 * The robots meta tag attributes.
 	 *
-	 * We'll already set the keys on construction so that we always output the attributes in the same order.
-	 *
 	 * @since 4.0.0
 	 *
 	 * @var array
 	 */
-	protected $attributes = [
+	protected $attributes = [];
+
+	/**
+	 * The attributes every evaluation starts from.
+	 *
+	 * NOTE: The keys are preset so that we always output the attributes in the same order.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @var array
+	 */
+	protected $defaultAttributes = [
 		'noindex'           => '',
 		'nofollow'          => '',
 		'noarchive'         => '',
@@ -42,6 +51,8 @@ class Robots {
 	 * @since 4.0.16
 	 */
 	public function __construct() {
+		$this->resetAttributes();
+
 		add_action( 'wp_loaded', [ $this, 'unregisterWooCommerceNoindex' ] );
 		add_action( 'template_redirect', [ $this, 'noindexFeed' ] );
 		add_action( 'wp_head', [ $this, 'disableWpRobotsCore' ], -1 );
@@ -90,13 +101,27 @@ class Robots {
 	}
 
 	/**
+	 * Clears the attributes left over from a previous evaluation.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @return void
+	 */
+	protected function resetAttributes() {
+		$this->attributes = $this->defaultAttributes;
+	}
+
+	/**
 	 * Returns the robots meta tag value.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.6 Resets the attributes before evaluating.
 	 *
 	 * @return mixed The robots meta tag value or false.
 	 */
 	public function meta() {
+		$this->resetAttributes();
+
 		// We need this check to happen first as spammers can attempt to make the page appear like a post or term by using URL params e.g. "cat=".
 		if ( is_search() ) {
 			$this->globalValues( [ 'archives', 'search' ] );
@@ -114,7 +139,7 @@ class Robots {
 			return $this->metaHelper();
 		}
 
-		if ( is_home() && 'page' !== get_option( 'show_on_front' ) ) {
+		if ( aioseo()->helpers->isBlogIndexHomePage() ) {
 			$this->globalValues();
 
 			return $this->metaHelper();
@@ -155,7 +180,9 @@ class Robots {
 	 *
 	 * Acts as a helper for meta().
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.3 Homepage guardrail now follows {@see isHomePage()}.
+	 * @version 5.0.6 Resets the attributes after building the value.
 	 *
 	 * @param  bool         $array Whether or not to return the value as an array.
 	 * @return array|string        The robots meta tag value.
@@ -179,30 +206,36 @@ class Robots {
 		}
 
 		// Never allow users to noindex the first page of the homepage.
-		if ( is_front_page() && 1 === $pageNumber ) {
+		if ( aioseo()->helpers->isHomePage() && 1 === $pageNumber ) {
 			$this->attributes['noindex'] = '';
 		}
 
 		// Because we prevent WordPress Core from outputting a robots tag in disableWpRobotsCore(), we need to noindex/nofollow non-public sites ourselves.
-		if ( ! get_option( 'blog_public' ) ) {
+		if ( aioseo()->helpers->isSearchEnginesDiscouraged() ) {
 			$this->attributes['noindex']  = 'noindex';
 			$this->attributes['nofollow'] = 'nofollow';
 		}
 
-		$this->attributes = array_filter( (array) apply_filters( 'aioseo_robots_meta', $this->attributes ) );
+		$attributes = array_filter( (array) apply_filters( 'aioseo_robots_meta', $this->attributes ) );
 
-		return $array ? $this->attributes : implode( ', ', $this->attributes );
+		// This object is shared for the whole request, so the next post or term (e.g. in a REST collection) has to start clean.
+		$this->resetAttributes();
+
+		return $array ? $attributes : implode( ', ', $attributes );
 	}
 
 	/**
 	 * Sets the attributes for the current post.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.6 Resets the attributes before evaluating.
 	 *
 	 * @param  \WP_Post|null $post The post object.
 	 * @return void
 	 */
 	public function post( $post = null ) {
+		$this->resetAttributes();
+
 		$dynamicOptions = aioseo()->dynamicOptions->noConflict();
 		$post           = aioseo()->helpers->getPost( $post );
 		$metaData       = aioseo()->meta->metaData->getMetaData( $post );
@@ -221,12 +254,15 @@ class Robots {
 	/**
 	 * Returns the robots meta tag value for the current term.
 	 *
-	 * @since 4.0.6
+	 * @since   4.0.6
+	 * @version 5.0.6 Resets the attributes before evaluating.
 	 *
 	 * @param  \WP_Term|null $term The term object if any.
 	 * @return void
 	 */
 	public function term( $term = null ) {
+		$this->resetAttributes();
+
 		$dynamicOptions = aioseo()->dynamicOptions->noConflict();
 		$term           = is_a( $term, 'WP_Term' ) ? $term : aioseo()->helpers->getTerm();
 
@@ -237,11 +273,63 @@ class Robots {
 
 		if ( $dynamicOptions->searchAppearance->taxonomies->has( $term->taxonomy ) ) {
 			$this->globalValues( [ 'taxonomies', $term->taxonomy ], true );
-
-			return;
+		} else {
+			$this->globalValues();
 		}
 
-		$this->globalValues();
+		$this->noindexEmptyCategory( $term );
+	}
+
+	/**
+	 * Sets noindex on empty category archives when the "noindex empty categories" option is enabled.
+	 *
+	 * @since   5.0.4
+	 *
+	 * @param  \WP_Term|null $term The term being evaluated.
+	 * @return void
+	 */
+	protected function noindexEmptyCategory( $term ) {
+		// Empty categories add no value in search results, so honour the option when set.
+		if (
+			is_a( $term, 'WP_Term' ) &&
+			'category' === $term->taxonomy &&
+			aioseo()->options->searchAppearance->advanced->noIndexEmptyCat &&
+			! $this->categoryHasPosts( $term )
+		) {
+			$this->attributes['noindex'] = 'noindex';
+		}
+	}
+
+	/**
+	 * Checks whether a category archive lists any posts.
+	 *
+	 * NOTE: $term->count only covers directly assigned posts, but the archive also lists every descendant's.
+	 *
+	 * @since 5.0.4
+	 *
+	 * @param  \WP_Term $term The category.
+	 * @return bool           True if the category or any of its descendants has posts.
+	 */
+	protected function categoryHasPosts( $term ) {
+		if ( ! empty( $term->count ) ) {
+			return true;
+		}
+
+		$descendantIds = get_term_children( $term->term_id, 'category' );
+		if ( empty( $descendantIds ) || is_wp_error( $descendantIds ) ) {
+			return false;
+		}
+
+		$nonEmptyIds = get_terms( [
+			'taxonomy'     => 'category',
+			'include'      => $descendantIds,
+			'hide_empty'   => true,
+			'hierarchical' => false,
+			'fields'       => 'ids',
+			'number'       => 1
+		] );
+
+		return ! empty( $nonEmptyIds ) && ! is_wp_error( $nonEmptyIds );
 	}
 
 	/**
@@ -287,9 +375,22 @@ class Robots {
 				$this->attributes['noindex'] = 'noindex';
 			}
 
-			$robotsMeta = $options->advanced->robotsMeta->all();
-			if ( $robotsMeta['default'] ) {
+			// Probe with has() rather than a chained isset(): the latter runs both __isset()
+			// and __get(), each pushing the sub-group, so the traversal lands on
+			// `advanced.advanced` and the object's own robots meta is never found.
+			$hasRobotsMeta = $options->has( 'advanced', false );
+			if ( $hasRobotsMeta ) {
+				$options       = $options->advanced;
+				$hasRobotsMeta = $options->has( 'robotsMeta', false );
+			}
+
+			if ( ! $hasRobotsMeta ) {
 				$robotsMeta = aioseo()->options->searchAppearance->advanced->globalRobotsMeta->all();
+			} else {
+				$robotsMeta = $options->robotsMeta->all();
+				if ( $robotsMeta['default'] ) {
+					$robotsMeta = aioseo()->options->searchAppearance->advanced->globalRobotsMeta->all();
+				}
 			}
 		} else {
 			$robotsMeta = aioseo()->options->searchAppearance->advanced->globalRobotsMeta->all();

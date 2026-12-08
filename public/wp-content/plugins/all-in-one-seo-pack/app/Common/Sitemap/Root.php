@@ -127,7 +127,7 @@ class Root {
 			)
 		) {
 			$result = aioseo()->core->db->execute(
-				"SELECT count(*) as amountOfUrls FROM (
+				"SELECT (COUNT(DISTINCT YEAR(post_date)) + COUNT(*)) as amountOfUrls FROM (
 					SELECT post_date
 					FROM {$postsTable}
 					WHERE post_type = 'post' AND post_status = 'publish'
@@ -163,7 +163,8 @@ class Root {
 	/**
 	 * Returns the additional page indexes.
 	 *
-	 * @since 4.2.1
+	 * @since   4.2.1
+	 * @version 5.0.3 Homepage entry now follows {@see Helpers::shouldIncludeHomepage()}.
 	 *
 	 * @return array
 	 */
@@ -191,8 +192,7 @@ class Root {
 			$entries = apply_filters( 'aioseo_sitemap_additional_pages', $entries );
 		}
 
-		$postTypes             = aioseo()->sitemap->helpers->includedPostTypes();
-		$shouldIncludeHomepage = 'posts' === get_option( 'show_on_front' ) || ! in_array( 'page', $postTypes, true );
+		$shouldIncludeHomepage = aioseo()->sitemap->helpers->shouldIncludeHomepage();
 		if ( ! $shouldIncludeHomepage && ! count( $entries ) ) {
 			return [];
 		}
@@ -265,7 +265,8 @@ class Root {
 	/**
 	 * Builds the author archive indexes.
 	 *
-	 * @since 4.3.1
+	 * @since   4.3.1
+	 * @version 4.9.9 Use getAuthorPostTypes() instead of includedPostTypes() for consistent lastmod with author-sitemap.xml.
 	 *
 	 * @param  integer $amountOfAuthors The amount of author archives.
 	 * @return array                    The indexes.
@@ -275,7 +276,7 @@ class Root {
 			return [];
 		}
 
-		$postTypes = aioseo()->sitemap->helpers->includedPostTypes();
+		$postTypes = aioseo()->sitemap->helpers->getAuthorPostTypes();
 		$filename  = aioseo()->sitemap->filename;
 		$chunks    = $amountOfAuthors / aioseo()->sitemap->linksPerIndex;
 		if ( $chunks < 1 ) {
@@ -321,132 +322,34 @@ class Root {
 	 * @return array            The indexes.
 	 */
 	private function buildIndexesPostType( $postType ) {
-		$prefix                 = aioseo()->core->db->prefix;
-		$postsTable             = $prefix . 'posts';
-		$aioseoPostsTable       = $prefix . 'aioseo_posts';
-		$termRelationshipsTable = $prefix . 'term_relationships';
-		$termTaxonomyTable      = $prefix . 'term_taxonomy';
-		$termsTable             = $prefix . 'terms';
-		$linksPerIndex          = aioseo()->sitemap->linksPerIndex;
-
 		if ( 'attachment' === $postType && 'disabled' !== aioseo()->dynamicOptions->searchAppearance->postTypes->attachment->redirectAttachmentUrls ) {
 			return [];
 		}
 
-		$excludedPostIds = [];
-		$excludedTermIds = aioseo()->sitemap->helpers->excludedTerms();
-		if ( ! empty( $excludedTermIds ) ) {
-			$excludedTermIds = explode( ', ', $excludedTermIds );
-			$excludedPostIds = aioseo()->core->db->start( 'term_relationships' )
-				->select( 'object_id' )
-				->whereIn( 'term_taxonomy_id', $excludedTermIds )
-				->run()
-				->result();
-
-			$excludedPostIds = array_map( function( $post ) {
-				return $post->object_id;
-			}, $excludedPostIds );
-		}
-
-		$whereClause         = '';
-		$excludedPostsString = aioseo()->sitemap->helpers->excludedPosts();
-		if ( ! empty( $excludedPostsString ) ) {
-			$excludedPostIds = array_merge( $excludedPostIds, explode( ', ', $excludedPostsString ) );
-		}
-
-		if ( ! empty( $excludedPostIds ) ) {
-			$implodedPostIds = aioseo()->helpers->implodeWhereIn( $excludedPostIds, true );
-			$whereClause     = "AND p.ID NOT IN ( $implodedPostIds )";
-		}
-
-		if (
-			apply_filters( 'aioseo_sitemap_woocommerce_exclude_hidden_products', true ) &&
-			aioseo()->helpers->isWooCommerceActive() &&
-			'product' === $postType
-		) {
-			$whereClause .= " AND p.ID NOT IN (
-				SELECT CONVERT(tr.object_id, unsigned) AS object_id
-				FROM {$termRelationshipsTable} AS tr
-				JOIN {$termTaxonomyTable} AS tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
-				JOIN {$termsTable} AS t ON tt.term_id = t.term_id
-				WHERE t.name = 'exclude-from-catalog'
-			)";
-		}
-
-		$posts = aioseo()->core->db->execute(
-			aioseo()->core->db->db->prepare(
-				"SELECT ID, post_modified_gmt
-				FROM (
-					SELECT @row := @row + 1 AS rownum, ID, post_modified_gmt
-					FROM (
-						SELECT p.ID, ap.priority, p.post_modified_gmt
-						FROM {$postsTable} AS p
-						LEFT JOIN {$aioseoPostsTable} AS ap ON p.ID = ap.post_id
-						WHERE p.post_status IN ( 'publish', 'inherit' )
-							AND p.post_type = %s
-							AND p.post_password = ''
-							AND (ap.robots_noindex IS NULL OR ap.robots_default = 1 OR ap.robots_noindex = 0)
-							{$whereClause}
-						ORDER BY ap.priority DESC, p.post_modified_gmt DESC
-					) AS x
-					CROSS JOIN (SELECT @row := 0) AS vars
-					ORDER BY post_modified_gmt DESC
-				) AS y
-				WHERE rownum = 1 OR rownum % %d = 1;",
-				[
-					$postType,
-					$linksPerIndex
-				]
-			),
-			true
-		)->result();
-
-		$totalPosts = aioseo()->core->db->execute(
-			aioseo()->core->db->db->prepare(
-				"SELECT COUNT(*) as count
-				FROM {$postsTable} as p
-				LEFT JOIN {$aioseoPostsTable} as ap ON p.ID = ap.post_id
-				WHERE p.post_status IN ( 'publish', 'inherit' )
-					AND p.post_type = %s
-					AND p.post_password = ''
-					AND (ap.robots_noindex IS NULL OR ap.robots_default = 1 OR ap.robots_noindex = 0)
-					{$whereClause}
-				",
-				[
-					$postType
-				]
-			),
-			true
-		)->result();
-
-		if ( $posts ) {
+		$pages = $this->postTypePages( $postType );
+		if ( $pages ) {
 			$indexes   = [];
 			$filename  = aioseo()->sitemap->filename;
-			$postCount = count( $posts );
-			for ( $i = 0; $i < $postCount; $i++ ) {
-				$indexNumber = 0 !== $i && 1 < $postCount ? $i + 1 : '';
+			$pageCount = count( $pages );
+			foreach ( $pages as $i => $page ) {
+				$indexNumber = 0 !== $i && 1 < $pageCount ? $i + 1 : '';
 
 				$indexes[] = [
 					'loc'     => aioseo()->helpers->localizedUrl( "/$postType-$filename$indexNumber.xml" ),
-					'lastmod' => aioseo()->helpers->dateTimeToIso8601( $posts[ $i ]->post_modified_gmt ),
-					'count'   => $linksPerIndex
+					'lastmod' => aioseo()->helpers->dateTimeToIso8601( $page->lastmod ),
+					'count'   => (int) $page->total
 				];
 			}
-
-			// We need to update the count of the last index since it won't necessarily be the same as the links per index.
-			$indexes[ count( $indexes ) - 1 ]['count'] = $totalPosts[0]->count - ( $linksPerIndex * ( $postCount - 1 ) );
 
 			return $indexes;
 		}
 
-		if ( ! $posts ) {
-			$addonsPosts = aioseo()->addons->doAddonFunction( 'root', 'buildIndexesPostType', [ $postType ] );
-
-			foreach ( $addonsPosts as $addonPosts ) {
-				if ( $addonPosts ) {
-					$posts = $addonPosts;
-					break;
-				}
+		$posts       = [];
+		$addonsPosts = aioseo()->addons->doAddonFunction( 'root', 'buildIndexesPostType', [ $postType ] );
+		foreach ( $addonsPosts as $addonPosts ) {
+			if ( $addonPosts ) {
+				$posts = $addonPosts;
+				break;
 			}
 		}
 
@@ -455,6 +358,39 @@ class Root {
 		}
 
 		return $this->buildIndexes( $postType, $posts );
+	}
+
+	/**
+	 * Returns the newest lastmod and the post count of each sub-sitemap page of a post type.
+	 *
+	 * @since 5.0.6
+	 *
+	 * @param  string   $postType The post type.
+	 * @return object[]           One row per page, in page order.
+	 */
+	private function postTypePages( $postType ) {
+		$query = aioseo()->sitemap->query->postsQuery( $postType, [ 'root' => true ] );
+		if ( ! $query ) {
+			return [];
+		}
+
+		// Number the rows of the exact query the sub-sitemaps page through, so the page boundaries can't drift
+		// from it. The LIMIT keeps the subquery materialized; without it, MariaDB merges it and drops its ORDER BY.
+		$postsQuery    = $query->limit( PHP_INT_MAX )->preparedQuery();
+		$linksPerIndex = (int) aioseo()->sitemap->linksPerIndex;
+
+		// GREATEST() mirrors Content::getLastModified(), which the sub-sitemap entries use.
+		return aioseo()->core->db->execute(
+			"SELECT MAX(lastmod) AS lastmod, COUNT(*) AS total
+			FROM (
+				SELECT @row := @row + 1 AS rownum, GREATEST(x.post_modified_gmt, x.post_date_gmt) AS lastmod
+				FROM ( {$postsQuery} ) AS x
+				CROSS JOIN (SELECT @row := 0) AS vars
+			) AS y
+			GROUP BY CEIL(rownum / {$linksPerIndex})
+			ORDER BY CEIL(rownum / {$linksPerIndex})",
+			true
+		)->result();
 	}
 
 	/**
@@ -491,7 +427,8 @@ class Root {
 	 *
 	 * Acts as a helper function for buildIndexesPostTypes() and buildIndexesTaxonomies().
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.2 Match term IDs through term_taxonomy for the lastmod lookup.
 	 *
 	 * @param  string $name    The name of the object parent.
 	 * @param  array  $entries The sitemap entries.
@@ -514,14 +451,13 @@ class Root {
 				$ids = array_map( function( $post ) {
 					return $post->ID;
 				}, $chunk );
-				$ids = implode( "', '", $ids );
 
 				$lastModified = null;
 				if ( ! apply_filters( 'aioseo_sitemap_lastmod_disable', false ) ) {
 					$lastModified = aioseo()->core->db
 						->start( aioseo()->core->db->db->posts . ' as p', true )
 						->select( 'MAX(`p`.`post_modified_gmt`) as last_modified' )
-						->whereRaw( "( `p`.`ID` IN ( '$ids' ) )" )
+						->whereIn( 'p.ID', $ids )
 						->run()
 						->result();
 				}
@@ -540,18 +476,21 @@ class Root {
 			$termIds = implode( "', '", $termIds );
 
 			$termRelationshipsTable = aioseo()->core->db->db->prefix . 'term_relationships';
+			$termTaxonomyTable      = aioseo()->core->db->db->prefix . 'term_taxonomy';
 
 			$lastModified = null;
 			if ( ! apply_filters( 'aioseo_sitemap_lastmod_disable', false ) ) {
 				$lastModified = aioseo()->core->db
 					->start( aioseo()->core->db->db->posts . ' as p', true )
 					->select( 'MAX(`p`.`post_modified_gmt`) as last_modified' )
+					->where( 'p.post_status', 'publish' )
 					->whereRaw( "
 					( `p`.`ID` IN
 						(
 							SELECT CONVERT(`tr`.`object_id`, unsigned)
 							FROM `$termRelationshipsTable` as tr
-							WHERE `tr`.`term_taxonomy_id` IN ( '$termIds' )
+							JOIN `$termTaxonomyTable` as tt ON `tr`.`term_taxonomy_id` = `tt`.`term_taxonomy_id`
+							WHERE `tt`.`term_id` IN ( '$termIds' )
 						)
 					)" )
 					->run()

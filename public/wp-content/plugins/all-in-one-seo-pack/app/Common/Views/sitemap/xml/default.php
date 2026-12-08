@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 <?php endif; ?>
 >
+<?php aioseo()->sitemap->xsl->printScript(); ?>
 <?php foreach ( $entries as $entry ) {
 	if ( empty( $entry['loc'] ) ) {
 		continue;
@@ -57,7 +58,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 
 		<image:image>
-			<image:loc><?php aioseo()->sitemap->output->escapeAndEcho( $image['image:loc'] ); ?></image:loc>
+			<image:loc>
+				<?php
+				if ( aioseo()->helpers->isRelativeUrl( $image['image:loc'] ) ) {
+					$image['image:loc'] = aioseo()->helpers->makeUrlAbsolute( $image['image:loc'] );
+				}
+
+				aioseo()->sitemap->output->escapeAndEcho( $image['image:loc'] );
+				?>
+			</image:loc>
 		</image:image><?php
 		}
 	}

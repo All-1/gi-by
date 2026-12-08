@@ -1,108 +1,101 @@
 <?php
 /**
- * The base configuration for WordPress
+ * Основные параметры WordPress.
  *
- * The wp-config.php creation script uses this file during the installation.
- * You don't have to use the website, you can copy this file to "wp-config.php"
- * and fill in the values.
+ * Скрипт для создания wp-config.php использует этот файл в процессе установки.
+ * Необязательно использовать веб-интерфейс, можно скопировать файл в "wp-config.php"
+ * и заполнить значения вручную.
  *
- * This file contains the following configurations:
+ * Этот файл содержит следующие параметры:
  *
- * * Database settings
- * * Secret keys
- * * Database table prefix
+ * * Настройки базы данных
+ * * Секретные ключи
+ * * Префикс таблиц базы данных
  * * ABSPATH
  *
- * @link https://developer.wordpress.org/advanced-administration/wordpress/wp-config/
+ * @link https://ru.wordpress.org/support/article/editing-wp-config-php/
  *
  * @package WordPress
  */
 
-// ** Database settings - You can get this info from your web host ** //
-/** The name of the database for WordPress */
+// ** Параметры базы данных: Эту информацию можно получить у вашего хостинг-провайдера ** //
+/** Имя базы данных для WordPress */
 define( 'DB_NAME', 'dev-local.gi.by' );
 
-/** Database username */
+/** Имя пользователя базы данных */
 define( 'DB_USER', 'root' );
 
-/** Database password */
+/** Пароль к базе данных */
 define( 'DB_PASSWORD', '' );
 
-/** Database hostname */
+/** Имя сервера базы данных */
 define( 'DB_HOST', 'mysql-8.0' );
 
-/** Database charset to use in creating database tables. */
+/** Кодировка базы данных для создания таблиц. */
 define( 'DB_CHARSET', 'utf8mb4' );
 
-/** The database collate type. Don't change this if in doubt. */
+/** Схема сопоставления. Не меняйте, если не уверены. */
 define( 'DB_COLLATE', '' );
 
 /**#@+
- * Authentication unique keys and salts.
+ * Уникальные ключи и соли для аутентификации.
  *
- * Change these to different unique phrases! You can generate these using
- * the {@link https://api.wordpress.org/secret-key/1.1/salt/ WordPress.org secret-key service}.
+ * Смените значение каждой константы на уникальную фразу. Можно сгенерировать их с помощью
+ * {@link https://api.wordpress.org/secret-key/1.1/salt/ сервиса ключей на WordPress.org}.
  *
- * You can change these at any point in time to invalidate all existing cookies.
- * This will force all users to have to log in again.
+ * Можно изменить их, чтобы сделать существующие файлы cookies недействительными.
+ * Пользователям потребуется авторизоваться снова.
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         'dhx R) e2NYI&fGa05]s[diBO_P#&G<R[^iXMW&Qge`?-1OU%q*Co5p)^a 5kvnE' );
-define( 'SECURE_AUTH_KEY',  '~~RaP&5#} v#HU=p}g58I_x=oEMHne0J!5VLCj6B.EwIywm%CI9c 2)F#llru?2S' );
-define( 'LOGGED_IN_KEY',    'WlU[-gG1jD8O(}:QqjeWH[Y5?.[3s[Y6s(b;.~%|em`?w~V|R=K_55;e5ieC2yo=' );
-define( 'NONCE_KEY',        'CVddaNAZ9Yl3xvde^sRxbI]O8;1uJRc</#6<VuR$S &?0PHUi0M&VABsOr7J%HKH' );
-define( 'AUTH_SALT',        'u`@c.?-a]]zk)<q>T{iAqt]*5lCP,DTbAZzLaP*,^daIz]s@R(M`!XaOJ9e0&:/!' );
-define( 'SECURE_AUTH_SALT', 'Ym~Y38&9tM4t|!BXD 705UXk{*ZvuLfcBs~#afp*hu_8S:#02VU>O{KH^G|ZJCw-' );
-define( 'LOGGED_IN_SALT',   '/^e{[,ZkSTftc8!^lUM&tD`v@X.<We^gf05V,xuAv$#2EyWkrt[%oE#H|/LXOQH<' );
-define( 'NONCE_SALT',       ',u[a( 79|]9of>_12xbc3D+n<U.7~3B~fQ!#!n62[E&5U|`EGFE<S|&A]tPHUj!6' );
+define( 'AUTH_KEY',         '~7$)))j&iM~$w<|Q0!p]Is4xZ8V%79fO;6<~9cE0KHRqj3g9U{$@<AbHVJJqQ;bx' );
+define( 'SECURE_AUTH_KEY',  '|/^Xzrq^%goSF_Ix;#` WS?K{jx-g@Di.u4mE_7:2F/7rIi5xkAAM_Kyd6$q~6F!' );
+define( 'LOGGED_IN_KEY',    '@v J3li<Boca?fUgP;)MYKH1yAhY98dt]]9H]C<ASi)@O/VpJyes{[R*p#U/<v*h' );
+define( 'NONCE_KEY',        '#[?mU!@N]uz4&<&/$SPlbGfrC#=nuRU/5Zc@buSj2Md[;^DuCfoYYL4:[ h_fC4T' );
+define( 'AUTH_SALT',        'Hm(C SPk _*x+yFr=ngt>`~6!sJgO8`5NnfFQX~.>m]$Zln+D]&nBH2&[3Y(~nfI' );
+define( 'SECURE_AUTH_SALT', '|N!xJ(s|2B#eKGuurAZYS<zVl(s<Be6NAnxIjxjF|GH/-Fi*AxS&n# f/MweRk[o' );
+define( 'LOGGED_IN_SALT',   'upE>Mo `^L~;nO|*U)kHSO,E@/G398)zU`$RGXn*&z@U8w?sEA{z>!IllL=Ap?$l' );
+define( 'NONCE_SALT',       '..(a2+lw34yjpf#WQF}@Ort^jX!ub|m_]aVNX@jvc:zV~vl:!e.]tR+|:0+b$+AV' );
 
 /**#@-*/
 
 /**
- * WordPress database table prefix.
+ * Префикс таблиц в базе данных WordPress.
  *
- * You can have multiple installations in one database if you give each
- * a unique prefix. Only numbers, letters, and underscores please!
+ * Можно установить несколько сайтов в одну базу данных, если использовать
+ * разные префиксы. Пожалуйста, указывайте только цифры, буквы и знак подчеркивания.
  *
- * At the installation time, database tables are created with the specified prefix.
- * Changing this value after WordPress is installed will make your site think
- * it has not been installed.
+ * В процессе установки указанный префикс добавляется к именам таблиц базы данных.
+ * Если изменить это значение после установки WordPress, то сайт снова перейдёт
+ * в режим установки.
  *
  * @link https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#table-prefix
  */
 $table_prefix = 'wp_';
 
 /**
- * For developers: WordPress debugging mode.
+ * Для разработчиков: Режим отладки WordPress.
  *
- * Change this to true to enable the display of notices during development.
- * It is strongly recommended that plugin and theme developers use WP_DEBUG
- * in their development environments.
+ * Измените это значение на true, чтобы включить отображение уведомлений при разработке.
+ * Разработчикам плагинов и тем настоятельно рекомендуется использовать WP_DEBUG
+ * в своём рабочем окружении.
  *
- * For information on other constants that can be used for debugging,
- * visit the documentation.
+ * Информацию о других отладочных константах можно найти в документации.
  *
- * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
+ * @link https://ru.wordpress.org/support/article/debugging-in-wordpress/
  */
 define( 'WP_DEBUG', false );
-define( 'WP_DEBUG_LOG', false );
-define( 'WP_DEBUG_DISPLAY', false );
-/* Add any custom values between this line and the "stop editing" line. */
+
+/* Произвольные значения добавляйте между этой строкой и надписью "дальше не редактируем". */
 
 
 
-/* That's all, stop editing! Happy publishing. */
+/* Это всё, дальше не редактируем. Успехов! */
 
-/** Absolute path to the WordPress directory. */
+/** Абсолютный путь к директории WordPress. */
 if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
 
-/** Sets up WordPress vars and included files. */
+/** Инициализирует переменные WordPress и подключает файлы. */
 require_once ABSPATH . 'wp-settings.php';
-define('WP_HOME', 'https://dev-local.gi.by');
-define('WP_SITEURL', 'https://dev-local.gi.by');
-
-// Set timezone to Europe/Minsk (Belarus)
-// date_default_timezone_set('Europe/Minsk');

@@ -3,9 +3,11 @@ Contributors: TigrouMeow
 Tags: custom, links, gallery, gutenberg
 Donate link: https://www.patreon.com/meowapps
 Requires at least: 6.0
-Tested up to: 6.7
-Requires PHP: 7.4
-Stable tag: 2.2.3
+Tested up to: 7.1
+Requires PHP: 8.1
+Stable tag: 2.3.7
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Gallery Custom Links allows you to link images to a specified URL. Tested with WordPress Gallery, Gutenberg, the Meow Gallery and others.
 
@@ -47,6 +49,70 @@ Languages: English.
 Replace all the files. Nothing else to do.
 
 == Changelog ==
+
+= 2.3.7 (2026/11/10) =
+* Update: Images without an ID now reuse a cached lookup for a day instead of querying the database on every page view.
+* Update: Faster image lookup queries when resolving media IDs from URLs.
+* Update: Synced the Meow Apps common library (admin, licenses and ratings).
+* Fix: Images with an empty src no longer match a random attachment through an incorrect database query.
+
+= 2.3.6 (2026/10/30) =
+* Fix: Security: Prevent a duplicated attribute from being written unquoted by the page parser.
+
+= 2.3.5 (2026/10/30) =
+* Fix: Link buttons show again on Meow Gallery 5 layouts.
+* Fix: The button target no longer uses the aria label.
+* Fix: Call-to-action buttons stay inside each gallery image instead of overflowing its right edge.
+* Fix: The link settings endpoint now only accepts valid image IDs.
+* 🎵 Discuss with others about Gallery Custom Links on [the Discord](https://discord.gg/bHDGh38).
+* 🌴 Keep us motivated with [a little review here](https://wordpress.org/support/plugin/gallery-custom-links/reviews/). Thank you!
+* 🥰 If you want to help us, check our [Patreon](https://www.patreon.com/meowapps). Thank you!
+
+= 2.3.4 (2026/10/10) =
+* Fix: Security: Prevent crafted text from injecting scripts through the HTML page parser.
+* Fix: Security: Prevent text in a comment from being turned into a script when the page is parsed for gallery links.
+* Fix: Validate option names correctly when updating settings through the REST API.
+
+= 2.3.3 (2026/08/20) =
+* Add: Report in the page source showing how many images were scanned and linked.
+* Fix: Javascript parsing engine was not detecting any images.
+* Update: Common library and rebuilt assets.
+
+= 2.3.2 (2026/08/15) =
+* Add: Per-page linking, so the same media can point to different targets on different pages.
+* Fix: Links being ignored when a lightbox was active, including the WordPress built-in one.
+* Fix: Links in galleries loaded dynamically.
+* Update: Common library with the new dashboard, a notice modal replacing native browser dialogs, and AI site analysis.
+* 🎵 Discuss with others about Gallery Custom Links on [the Discord](https://discord.gg/bHDGh38).
+* 🌴 Keep us motivated with [a little review here](https://wordpress.org/support/plugin/gallery-custom-links/reviews/). Thank you!
+* 🥰 If you want to help us, check our [Patreon](https://www.patreon.com/meowapps). Thank you!
+
+= 2.3.1 (2026/05/30) =
+* Add: Option to skip linking when the target URL matches the current page.
+* 🎵 Discuss with others about Gallery Custom Links on [the Discord](https://discord.gg/bHDGh38).
+* 🌴 Keep us motivated with [a little review here](https://wordpress.org/support/plugin/gallery-custom-links/reviews/). Thank you!
+* 🥰 If you want to help us, check our [Patreon](https://www.patreon.com/meowapps). Thank you!
+
+= 2.3.0 (2026/04/25) =
+* Fix: Ensure plugin settings now save and update correctly.
+* Update: Improve multisite compatibility.
+* 🎵 Discuss with others about Gallery Custom Links on [the Discord](https://discord.gg/bHDGh38).
+* 🌴 Keep us motivated with [a little review here](https://wordpress.org/support/plugin/gallery-custom-links/reviews/). Thank you!
+* 🥰 If you want to help us, check our [Patreon](https://www.patreon.com/meowapps). Thank you!
+
+= 2.2.8 (2025/12/03) =
+* Fix: Corrected deprecated button classes.
+
+= 2.2.6 (2025/10/01) =
+* Fix: Resolved DiDom engine crash when parent element is a Document object.
+* Fix: Addressed security vulnerabilities by implementing input sanitization and output escaping.
+
+= 2.2.5 (2025/09/20) =
+* Update: Fresh components.
+* Update: Updated Common library.
+
+= 2.2.4 (2025/07/03) =
+* Update: Common libraries have been updated to improve stability and performance.
 
 = 2.2.3 (2025/02/02) =
 * Fix: New URL sanitization was causing issues with some URLs.
@@ -199,4 +265,8 @@ Replace all the files. Nothing else to do.
 
 == Screenshots ==
 
-1. The fields.
+
+1. Link any gallery photo to a page or a URL, here with a call-to-action button on each image.
+2. Set the link right in the Media Library: URL, target, rel and an aria label for each image.
+3. Pick the parsing engine, and turn on call-to-action buttons with your own label.
+

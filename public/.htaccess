@@ -1,5 +1,7 @@
+
+
 RewriteEngine On
-RewriteCond %{HTTPS} =off 
+RewriteCond %{HTTPS} =off
 RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [QSA,L]
 
 <IfModule mod_rewrite.c>
@@ -23,9 +25,7 @@ RewriteRule . /index.php [L]
 
 # END WordPress
 
-
-
-#<ifModule mod_deflate.c> 
+#<ifModule mod_deflate.c>
 ## Включение GZIP-сжатия для различных типов файлов: TXT, SVG, RSS, javascript
 #   AddOutputFilterByType DEFLATE text/html text/xml text/css text/plain
 #   AddOutputFilterByType DEFLATE image/svg+xml application/xhtml+xml application/xml
@@ -34,13 +34,13 @@ RewriteRule . /index.php [L]
 #   AddOutputFilterByType DEFLATE application/x-font-ttf application/x-font-truetype application/x-font-opentype application/font-woff
 #   BrowserMatch ^Mozilla/4 gzip-only-text/html
 #   BrowserMatch ^Mozilla/4\.0[678] no-gzip
-#   BrowserMatch \bMSIE !no-gzip !gzip-only-text/html 
+#   BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
 #</ifModule>
 
-#<ifModule mod_expires.c>  
+#<ifModule mod_expires.c>
 ##включение заголовка Expires, указывающего время устаревания файла
 #   ExpiresActive On
-#   ExpiresDefault "access plus 3600 seconds" 
+#   ExpiresDefault "access plus 3600 seconds"
 ## по умолчанию время устаревания составляет час, но для некоторых типов файлов мы его переопределим
 #   ExpiresByType image/x-icon "access plus 2592000 seconds"
 #   ExpiresByType image/jpeg "access plus 2592000 seconds"
@@ -63,41 +63,33 @@ RewriteRule . /index.php [L]
 #   ExpiresByType application/xhtml+xml "access plus 1600 seconds"
 #</ifModule>
 
-<ifModule mod_headers.c> 
+<ifModule mod_headers.c>
 # Самая главная часть: выдача заголовка, разрешающего кеш определенных типов файлов
-   <filesMatch "\.(ico|jpe?g|png|gif|swf|svg|webp|ttf|otf|woff|woff2|eot|sfnt)$">
-     Header set Cache-Control "max-age=31104000"
-   </filesMatch>
-   <filesMatch "\.(css)$">
-     Header set Cache-Control "max-age=31104000"
-   </filesMatch>
-   <filesMatch "\.(js)$">
-     Header set Cache-Control "max-age=2592000"
-   </filesMatch>
+<filesMatch "\.(ico|jpe?g|png|gif|swf|svg|webp|ttf|otf|woff|woff2|eot|sfnt)$">
+Header set Cache-Control "max-age=31104000"
+</filesMatch>
+<filesMatch "\.(css)$">
+Header set Cache-Control "max-age=31104000"
+</filesMatch>
+<filesMatch "\.(js)$">
+Header set Cache-Control "max-age=2592000"
+</filesMatch>
 </ifModule>
-
-
-
-
 
 #<ifModule mod_deflate.c>
 #AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml application/xhtml+xml text/css text/javascript application/javascript application/x-javascript
 #</ifModule>
 
-
 #<FilesMatch ".(flv|gif|jpg|jpeg|png|ico|swf|js|css|pdf)$">
 #  Header set Cache-Control "max-age=2592000"
 #</FilesMatch>
-
-
-
 
 #AddHandler application/x-httpd-php .html
 #AddHandler cgi-script .pl .py .jsp .asp .htm .shtml .sh .cgi
 #AddType application/x-javascript .js
 #AddType text/css .css
 #AddType text/xml .xml
-#AddType application/octet-stream .doc .mov .avi .pdf .xls 
+#AddType application/octet-stream .doc .mov .avi .pdf .xls
 ## ForceType application/x-httpd-php
 
 #<ifModule mod_deflate.c>
@@ -144,10 +136,8 @@ RewriteRule . /index.php [L]
 #    ExpiresByType application/xhtml+xml "access plus 600 seconds"
 #</ifModule>
 
-
 #Options +FollowSymlinks
 RewriteEngine On
-
 
 # Block WordPress xmlrpc.php requests
 <Files xmlrpc.php>
@@ -241,7 +231,6 @@ Redirect 301 /gde_zakazat/belarus/borisov https://gi.by/gde-zakazat/borisov/
 Redirect 301 /gde_zakazat/belarus/borisov https://gi.by/gde-zakazat/borisov/
 Redirect 301  /gde_zakazat/belarus/minsk.html https://gi.by/gde-zakazat/minsk/
 
-
 Redirect 301 /katalog/komody/modern/komody_arli https://gi.by/komody/
 Redirect 301 /katalog/komody/klassika/komody_simona https://gi.by/komody/
 Redirect 301 /katalog/komody https://gi.by/komody/
@@ -279,7 +268,6 @@ Redirect 301 /fabrika/kontakty/ostavit_otzyv https://gi.by/contacts/
 Redirect 301 /fabrika/kontakty/fabrika https://gi.by/contacts/
 Redirect 301 /fabrika/kontakty/distribyutory https://gi.by/contacts/distribyutory/
 Redirect 301 /fabrika/kontakty/fabrika1.html https://gi.by/contacts/
-
 
 Redirect 301 /fabrika/novosti/vistavka_v_moskve https://gi.by/news/
 Redirect 301 /fabrika/novosti/prodazha_kuhni_–_iskusstvo https://gi.by/news/
@@ -360,3 +348,4 @@ Redirect 301 /akcii/akcii1.html https://gi.by/akcii/
 Redirect 301 /category/новости/ https://gi.by/news/
 Redirect 301 /donate https://gi.by/go.php/
 Redirect 301 /donate/ https://gi.by/go.php/
+

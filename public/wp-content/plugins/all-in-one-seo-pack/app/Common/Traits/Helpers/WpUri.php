@@ -70,12 +70,13 @@ trait WpUri {
 			return $url;
 		}
 
-		global $wp, $wp_rewrite; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
-		// Permalink url without the query string.
-		$url = user_trailingslashit( home_url( $wp->request ) );
+		global $wp;
+		// Permalink url without the query string. A raw "#" from the request line can't be a
+		// fragment here, and left as is it would start a smart tag when the schema is parsed.
+		$url = user_trailingslashit( home_url( str_replace( '#', '%23', (string) $wp->request ) ) );
 
 		// If permalinks are not being used we need to append the query string to the home url.
-		if ( ! $wp_rewrite->using_permalinks() ) { // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		if ( ! $this->usingPermalinks() ) {
 			$url = home_url( ! empty( $wp->query_string ) ? '?' . $wp->query_string : '' );
 		}
 
@@ -85,7 +86,8 @@ trait WpUri {
 	/**
 	 * Gets the canonical URL for the current page/post.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.2 Use getTermLink() so orphaned ancestors cannot break the URL.
 	 *
 	 * @return string $url The canonical URL.
 	 */
@@ -112,12 +114,12 @@ trait WpUri {
 
 		if ( is_category() || is_tag() || is_tax() ) {
 			$metaData     = aioseo()->meta->metaData->getMetaData( $queriedObject );
-			$url[ $hash ] = get_term_link( $queriedObject, $queriedObject->taxonomy ?? '' );
+			$url[ $hash ] = aioseo()->helpers->getTermLink( $queriedObject, $queriedObject->taxonomy ?? '' );
 
 			// Add pagination to the URL. We need to do this here because get_term_link() doesn't handle pagination.
 			// We'll strip it further down if no pagination for canonical is enabled.
 			if ( $this->getPageNumber() > 1 ) {
-				$url[ $hash ] = user_trailingslashit( $url[ $hash ] . 'page/' . $this->getPageNumber() );
+				$url[ $hash ] = user_trailingslashit( rtrim( $url[ $hash ], '/' ) . '/page/' . $this->getPageNumber() );
 			}
 		}
 
@@ -140,9 +142,8 @@ trait WpUri {
 			in_array( 'noPaginationForCanonical', aioseo()->internalOptions->deprecatedOptions, true ) &&
 			aioseo()->options->deprecated->searchAppearance->advanced->noPaginationForCanonical
 		) {
-			global $wp_rewrite; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
 			if ( 1 < $pageNumber ) {
-				if ( $wp_rewrite->using_permalinks() ) { // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+				if ( $this->usingPermalinks() ) {
 					// Replace /page/3 and /page/3/.
 					$url[ $hash ] = preg_replace( "@(?<=/)page/$pageNumber(/|)$@", '', (string) $url[ $hash ] );
 					// Replace /3 and /3/.
@@ -171,31 +172,6 @@ trait WpUri {
 		$url[ $hash ] = apply_filters( 'aioseo_canonical_url', $url[ $hash ] );
 
 		return $url[ $hash ];
-	}
-
-	/**
-	 * Formats a given URL as an absolute URL if it is relative.
-	 *
-	 * @since 4.0.0
-	 *
-	 * @param  string $url The URL.
-	 * @return string $url The absolute URL.
-	 */
-	public function makeUrlAbsolute( $url ) {
-		if ( 0 !== strpos( $url, 'http' ) && '/' !== $url ) {
-			$url = $this->sanitizeDomain( $url );
-			if ( $this->isDomainWithPaths( $url ) ) {
-				$scheme = wp_parse_url( home_url(), PHP_URL_SCHEME );
-				$url    = $scheme . '://' . $url;
-			} elseif ( 0 === strpos( $url, '//' ) ) {
-				$scheme = wp_parse_url( home_url(), PHP_URL_SCHEME );
-				$url    = $scheme . ':' . $url;
-			} else {
-				$url = home_url( $url );
-			}
-		}
-
-		return $url;
 	}
 
 	/**
@@ -273,14 +249,22 @@ trait WpUri {
 	* Retrieves a post by its given path.
 	* Based on the built-in get_page_by_path() function, but only checks ancestry if the post type is actually hierarchical.
 	*
-	* @since 4.1.4
+	* @since   4.1.4
+	* @version 4.9.9 Validate URL prefix against the post type's rewrite slug.
+	*
+	* NOTE: Expects a path relative to the home URL; on subdirectory installs the caller strips the home path.
 	*
 	* @param  string       $path     The path.
 	* @param  string       $output   The output type. OBJECT, ARRAY_A, or ARRAY_N.
 	* @param  string|array $postType The post type(s) to check against.
 	* @return object|false           The post or false on failure.
 	*/
-	public function getPostByPath( $path, $output = OBJECT, $postType = 'page' ) {
+	public function getPostByPath( $path, $output = OBJECT, $postType = null ) {
+		// If no post type specified, use all public post types
+		if ( null === $postType ) {
+			$postType = $this->getPublicPostTypes( true );
+		}
+
 		$lastChanged = wp_cache_get_last_changed( 'aioseo_posts_by_path' );
 		$hash        = md5( $path . serialize( $postType ) );
 		$cacheKey    = "get_page_by_path:$hash:$lastChanged";
@@ -295,33 +279,47 @@ trait WpUri {
 			return get_post( $cached, $output );
 		}
 
-		$path          = rawurlencode( urldecode( $path ) );
-		$path          = str_replace( '%2F', '/', $path );
+		// post_name is stored lowercase while rawurlencode() emits uppercase hex, so percent-encoded (non-Latin) slugs need the lowercase.
+		$path          = strtolower( rawurlencode( urldecode( $path ) ) );
+		$path          = str_replace( '%2f', '/', $path );
 		$path          = str_replace( '%20', ' ', $path );
 		$parts         = explode( '/', trim( $path, '/' ) );
 		$reversedParts = array_reverse( $parts );
-		$postNames     = "'" . implode( "','", $parts ) . "'";
 
-		$postTypes = is_array( $postType ) ? $postType : [ $postType, 'attachment' ];
-		$postTypes = "'" . implode( "','", $postTypes ) . "'";
+		$postTypes = is_array( $postType ) ? $postType : [ $postType ];
 
 		$posts = aioseo()->core->db->start( 'posts' )
 			->select( 'ID, post_name, post_parent, post_type' )
-			->whereRaw( "post_name in ( $postNames )" )
-			->whereRaw( "post_type in ( $postTypes )" )
+			->whereIn( 'post_name', $parts )
+			->whereIn( 'post_type', $postTypes )
+			->whereIn( 'post_status', [ 'publish' ] )
 			->run()
 			->result();
 
+		if ( empty( $posts ) ) {
+			wp_cache_set( $cacheKey, 0, 'aioseo_posts_by_path' );
+
+			return false;
+		}
+
+		// Create a lookup array for posts by ID for efficient parent lookups
+		$postsById = [];
+		foreach ( $posts as $post ) {
+			$postsById[ $post->ID ] = $post;
+		}
+
 		$foundId = 0;
+		$targetPostTypes = is_array( $postType ) ? $postType : [ $postType ];
+
 		foreach ( $posts as $post ) {
 			if ( $post->post_name === $reversedParts[0] ) {
 				$count = 0;
 				$p     = $post;
 
 				// Loop through the given path parts from right to left, ensuring each matches the post ancestry.
-				while ( 0 !== (int) $p->post_parent && isset( $posts[ $p->post_parent ] ) ) {
+				while ( 0 !== (int) $p->post_parent && isset( $postsById[ $p->post_parent ] ) ) {
 					$count++;
-					$parent = $posts[ $p->post_parent ];
+					$parent = $postsById[ $p->post_parent ];
 					if ( ! isset( $reversedParts[ $count ] ) || $parent->post_name !== $reversedParts[ $count ] ) {
 						break;
 					}
@@ -330,11 +328,17 @@ trait WpUri {
 
 				if (
 					0 === (int) $p->post_parent &&
-					( ! is_post_type_hierarchical( $p->post_type ) || count( $reversedParts ) === $count + 1 ) &&
+					$this->urlPathMatchesPostType( $post, $reversedParts, $count ) &&
 					$p->post_name === $reversedParts[ $count ]
 				) {
 					$foundId = $post->ID;
-					if ( $post->post_type === $postType ) {
+
+					// If we're looking for specific post types, prefer exact matches
+					if ( ! is_array( $postType ) && $post->post_type === $postType ) {
+						break;
+					}
+					// If we're looking for multiple post types, any match is good
+					if ( is_array( $postType ) && in_array( $post->post_type, $targetPostTypes, true ) ) {
 						break;
 					}
 				}
@@ -345,6 +349,47 @@ trait WpUri {
 		wp_cache_set( $cacheKey, $foundId, 'aioseo_posts_by_path' );
 
 		return $foundId ? get_post( $foundId, $output ) : false;
+	}
+
+	/**
+	 * Checks that a candidate post's real permalink matches the requested URL path.
+	 *
+	 * Validating against the candidate's own permalink — rather than a type-level prefix — is correct
+	 * under every permalink structure, including date/category fronts where a post's prefix is per-post,
+	 * while still preventing a built-in Post from shadowing a CPT that shares its slug.
+	 *
+	 * @since   4.9.9
+	 * @version 5.0.3 Validate against the candidate's real permalink instead of a type-level prefix.
+	 *
+	 * @param  \WP_Post|object $post          The candidate post.
+	 * @param  array           $reversedParts The path segments in reverse order.
+	 * @param  int             $count         The ancestry depth already consumed.
+	 * @return bool                           True if the URL path resolves to the candidate.
+	 */
+	private function urlPathMatchesPostType( $post, $reversedParts, $count ) {
+		$permalink = get_permalink( $post->ID );
+
+		// Pretty permalinks: compare the candidate's own permalink path to the requested path.
+		if ( false === strpos( (string) $permalink, '?' ) ) {
+			$permalinkPath = $this->decodeUrl( trim( str_replace( home_url(), '', $permalink ), '/' ) );
+			$requestedPath = $this->decodeUrl( implode( '/', array_reverse( $reversedParts ) ) );
+
+			return $permalinkPath === $requestedPath;
+		}
+
+		// Plain permalinks (e.g. `?p=123`) expose no pretty path; fall back to the type-level prefix.
+		$expectedPrefix = $this->getPostTypeUrlPrefix( $post->post_type );
+
+		// Not served from a pretty path (e.g. built-in `page`, rewrite-less CPTs): keep historical behavior.
+		if ( null === $expectedPrefix ) {
+			return is_post_type_hierarchical( $post->post_type )
+				? count( $reversedParts ) === $count + 1
+				: true;
+		}
+
+		$actualPrefix = implode( '/', array_reverse( array_slice( $reversedParts, $count + 1 ) ) );
+
+		return $actualPrefix === $expectedPrefix;
 	}
 
 	/**
@@ -446,12 +491,13 @@ trait WpUri {
 	/**
 	 * Returns the home URL.
 	 *
-	 * @since 4.7.3
+	 * @since   4.7.3
+	 * @version 5.0.2 Changed visibility to public.
 	 *
 	 * @param  bool   $unfiltered Whether to get the unfiltered value.
 	 * @return string             The home URL.
 	 */
-	private function getHomeUrl( $unfiltered = false ) {
+	public function getHomeUrl( $unfiltered = false ) {
 		$homeUrl = home_url();
 		if ( $unfiltered ) {
 			// We want to get this value straight from the DB to prevent plugins like WPML from filtering it.
@@ -515,12 +561,17 @@ trait WpUri {
 	 *
 	 * @since   1.2.3 Moved from aioseo-redirects.
 	 * @version 4.5.8
+	 * @version 5.0.3 Added $ignoreCase and $homePath parameters; the home path is now regex-escaped.
 	 *
-	 * @param  string $path The original path.
-	 * @return string       The path without WP's home path.
+	 * @param  string      $path       The original path.
+	 * @param  bool        $ignoreCase Whether to match the home path ignoring case, as WP::parse_request() does.
+	 * @param  string|null $homePath   The home path to remove. Defaults to {@see getHomePath()}.
+	 * @return string                  The path without WP's home path.
 	 */
-	public function excludeHomePath( $path ) {
-		return preg_replace( '@^' . $this->getHomePath() . '@', '/', (string) $path );
+	public function excludeHomePath( $path, $ignoreCase = false, $homePath = null ) {
+		$homePath = null === $homePath ? $this->getHomePath() : $homePath;
+
+		return preg_replace( '@^' . preg_quote( $homePath, '@' ) . '@' . ( $ignoreCase ? 'i' : '' ), '/', (string) $path );
 	}
 
 	/**
@@ -529,7 +580,8 @@ trait WpUri {
 	 * posts with paginated comment pages return the wrong canonical URL due to how WordPress sets the cpage var.
 	 * We can remove this once trac ticket 60806 is resolved.
 	 *
-	 * @since 4.6.9
+	 * @since   4.6.9
+	 * @version 5.0.2 Paginated static front page now uses the /page/N/ format instead of /N/.
 	 *
 	 * @param  \WP_Post|int|null $post The post object or ID.
 	 * @return string|false            The post's canonical URL, or false if the post is not published.
@@ -545,25 +597,43 @@ trait WpUri {
 			return false;
 		}
 
-		$canonical_url = get_permalink( $post ); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		$canonicalUrl = get_permalink( $post );
 
 		// If a canonical is being generated for the current page, make sure it has pagination if needed.
 		if ( get_queried_object_id() === $post->ID ) {
 			$page = get_query_var( 'page', 0 );
 			if ( $page >= 2 ) {
 				if ( ! get_option( 'permalink_structure' ) ) {
-					$canonical_url = add_query_arg( 'page', $page, $canonical_url ); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+					$canonicalUrl = add_query_arg( 'page', $page, $canonicalUrl );
+				} elseif ( (int) get_option( 'page_on_front' ) === $post->ID ) {
+					// The static front page paginates at /page/N/, not /N/, since its permalink is home_url('/').
+					global $wp_rewrite; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+					$pagedSegment = $wp_rewrite->pagination_base . '/' . $page; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+					$canonicalUrl = trailingslashit( $canonicalUrl ) . user_trailingslashit( $pagedSegment, 'paged' );
 				} else {
-					$canonical_url = trailingslashit( $canonical_url ) . user_trailingslashit( $page, 'single_paged' ); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+					$canonicalUrl = trailingslashit( $canonicalUrl ) . user_trailingslashit( $page, 'single_paged' );
 				}
 			}
 
 			$cpage = aioseo()->helpers->getCommentPageNumber(); // We're calling our own function here to get the correct cpage number.
 			if ( $cpage ) {
-				$canonical_url = get_comments_pagenum_link( $cpage ); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+				$canonicalUrl = get_comments_pagenum_link( $cpage );
 			}
 		}
 
-		return apply_filters( 'get_canonical_url', $canonical_url, $post ); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+		return apply_filters( 'get_canonical_url', $canonicalUrl, $post ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	}
+
+	/**
+	 * Checks if permalinks are enabled.
+	 *
+	 * @since 4.8.3
+	 *
+	 * @return bool Whether permalinks are enabled.
+	 */
+	public function usingPermalinks() {
+		global $wp_rewrite; // phpcs:ignore Squiz.NamingConventions.ValidVariableName
+
+		return $wp_rewrite->using_permalinks(); // phpcs:ignore Squiz.NamingConventions.ValidVariableName
 	}
 }

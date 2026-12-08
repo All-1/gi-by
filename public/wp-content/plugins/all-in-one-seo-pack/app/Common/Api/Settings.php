@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use AIOSEO\Plugin\Common\Admin\Notices\Review as ReviewNotice;
 use AIOSEO\Plugin\Common\Models;
 use AIOSEO\Plugin\Common\Migration;
 
@@ -25,17 +26,62 @@ class Settings {
 	public static $importFile = [];
 
 	/**
-	 * Update the settings.
+	 * The `advanced` option keys that are surfaced under their own Content Optimization settings tab.
 	 *
-	 * @since 4.0.0
+	 * @since 5.0.0
 	 *
-	 * @return \WP_REST_Response The response.
+	 * @var array
 	 */
-	public static function getOptions() {
-		return new \WP_REST_Response( [
-			'options'  => aioseo()->options->all(),
-			'settings' => aioseo()->settings->all()
-		], 200 );
+	const CONTENT_OPTIMIZATION_OPTIONS = [ 'truSeo', 'truSeoObjects', 'headlineAnalyzer', 'seoAnalysis', 'spellChecker', 'highlighter', 'highlighterStyle' ];
+
+	/**
+	 * Retrieves the plugin options.
+	 *
+	 * @since   4.0.0
+	 * @version 5.0.2 Restore the current blog and refresh the options before returning.
+	 * @version 5.0.6 Strips the SEO Alerts contacts for users without Tools access.
+	 *
+	 * @param  \WP_REST_Request  $request The REST Request.
+	 * @return \WP_REST_Response          The response containing all plugin options.
+	 */
+	public static function getOptions( $request ) {
+		$siteId = (int) $request->get_param( 'siteId' );
+		if ( $siteId ) {
+			// Ensure the user has access to the target site.
+			if (
+				is_multisite() &&
+				(
+					! is_user_member_of_blog( get_current_user_id(), $siteId ) &&
+					! is_super_admin()
+				)
+			) {
+				return new \WP_REST_Response( [
+					'success' => false,
+					'message' => 'You do not have permission to access this site.'
+				], 403 );
+			}
+
+			aioseo()->helpers->switchToBlog( $siteId );
+
+			try {
+				// Re-initialize the options for this site.
+				aioseo()->options->init();
+
+				$options = aioseo()->options->removeNotAllowedSensitiveData( aioseo()->options->all() );
+			} finally {
+				aioseo()->options->refreshAfterRestore();
+			}
+
+			return new \WP_REST_Response( [
+				'success' => true,
+				'options' => $options
+			], 200 );
+		}
+
+		return new \WP_REST_Response([
+			'success' => true,
+			'options' => aioseo()->options->removeNotAllowedSensitiveData( aioseo()->options->all() )
+		], 200);
 	}
 
 	/**
@@ -49,8 +95,8 @@ class Settings {
 	public static function toggleCard( $request ) {
 		$body  = $request->get_json_params();
 		$card  = ! empty( $body['card'] ) ? sanitize_text_field( $body['card'] ) : null;
-		$cards = aioseo()->settings->toggledCards;
-		if ( array_key_exists( $card, $cards ) ) {
+		$cards = aioseo()->settings->toggledCards ?? [];
+		if ( $card && array_key_exists( $card, $cards ) ) {
 			$cards[ $card ] = ! $cards[ $card ];
 			aioseo()->settings->toggledCards = $cards;
 		}
@@ -72,8 +118,8 @@ class Settings {
 		$body   = $request->get_json_params();
 		$radio  = ! empty( $body['radio'] ) ? sanitize_text_field( $body['radio'] ) : null;
 		$value  = ! empty( $body['value'] ) ? sanitize_text_field( $body['value'] ) : null;
-		$radios = aioseo()->settings->toggledRadio;
-		if ( array_key_exists( $radio, $radios ) ) {
+		$radios = aioseo()->settings->toggledRadio ?? [];
+		if ( $radio && array_key_exists( $radio, $radios ) ) {
 			$radios[ $radio ] = $value;
 			aioseo()->settings->toggledRadio = $radios;
 		}
@@ -94,10 +140,44 @@ class Settings {
 	public static function dismissAlert( $request ) {
 		$body   = $request->get_json_params();
 		$alert  = ! empty( $body['alert'] ) ? sanitize_text_field( $body['alert'] ) : null;
-		$alerts = aioseo()->settings->dismissedAlerts;
-		if ( array_key_exists( $alert, $alerts ) ) {
+		$alerts = aioseo()->settings->dismissedAlerts ?? [];
+		if ( $alert && array_key_exists( $alert, $alerts ) ) {
 			$alerts[ $alert ] = true;
 			aioseo()->settings->dismissedAlerts = $alerts;
+		}
+
+		return new \WP_REST_Response( [
+			'success' => true
+		], 200 );
+	}
+
+	/**
+	 * Dismisses or snoozes the post editor 5-star review CTA.
+	 *
+	 * NOTE: The state is stored in the same user meta as the admin review notice, so acting on
+	 * either prompt silences (or snoozes) both.
+	 *
+	 * @since 5.0.2
+	 *
+	 * @param  \WP_REST_Request  $request The REST Request.
+	 * @return \WP_REST_Response          The response.
+	 */
+	public static function dismissReviewCta( $request ) {
+		$body = $request->get_json_params();
+
+		// Without the flag we can't tell a snooze from an opt-out, and guessing would silence the
+		// review prompts for good.
+		if ( ! isset( $body['delay'] ) ) {
+			return new \WP_REST_Response( [
+				'success' => false
+			], 400 );
+		}
+
+		// Snoozing brings the prompts back after a week; every other action opts the user out.
+		if ( $body['delay'] ) {
+			ReviewNotice::snooze();
+		} else {
+			update_user_meta( get_current_user_id(), ReviewNotice::DISMISSED_META_KEY, ReviewNotice::DISMISSED_OPTED_OUT );
 		}
 
 		return new \WP_REST_Response( [
@@ -161,33 +241,66 @@ class Settings {
 	/**
 	 * Save options from the front end.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 4.9.10 Strip option groups the caller cannot manage and gate the network-wide write.
+	 * @version 5.0.6 Returns the saved Email Reports recipients.
 	 *
 	 * @param  \WP_REST_Request  $request The REST Request
 	 * @return \WP_REST_Response          The response.
 	 */
 	public static function saveChanges( $request ) {
-		$body           = $request->get_json_params();
-		$options        = ! empty( $body['options'] ) ? $body['options'] : [];
-		$dynamicOptions = ! empty( $body['dynamicOptions'] ) ? $body['dynamicOptions'] : [];
-		$network        = ! empty( $body['network'] ) ? (bool) $body['network'] : false;
-		$networkOptions = ! empty( $body['networkOptions'] ) ? $body['networkOptions'] : [];
+		$body            = $request->get_json_params();
+		$options         = ! empty( $body['options'] ) ? $body['options'] : [];
+		$dynamicOptions  = ! empty( $body['dynamicOptions'] ) ? $body['dynamicOptions'] : [];
+		$network         = ! empty( $body['network'] ) ? (bool) $body['network'] : false;
+		$networkOptions  = ! empty( $body['networkOptions'] ) ? $body['networkOptions'] : [];
+		$redirectOptions = ! empty( $body['redirectOptions'] ) ? $body['redirectOptions'] : [];
+
+		// Strip the option groups the caller is not allowed to manage (mirrors resetSettings()), so a
+		// non-administrator cannot write privileged groups - e.g. the access-control matrix or the
+		// redirect engine - through this generic save route. Returns [] for admins and on Lite.
+		$notAllowedOptions = aioseo()->access->getNotAllowedOptions();
+		foreach ( $notAllowedOptions as $group ) {
+			unset( $options[ $group ], $dynamicOptions[ $group ] );
+		}
+
+		if ( in_array( 'redirects', $notAllowedOptions, true ) ) {
+			$redirectOptions = [];
+		}
 
 		// If this is the network admin, reset the options.
 		if ( $network ) {
+			// Network-wide options are merged into every site, so require the network-settings capability.
+			if ( ! is_multisite() || ! current_user_can( 'manage_network_options' ) ) {
+				return new \WP_REST_Response( [
+					'success' => false
+				], 403 );
+			}
+
 			aioseo()->networkOptions->sanitizeAndSave( $networkOptions );
 		} else {
 			aioseo()->options->sanitizeAndSave( $options );
 			aioseo()->dynamicOptions->sanitizeAndSave( $dynamicOptions );
+
+			if ( ! empty( aioseo()->redirects ) ) {
+				aioseo()->redirects->options->sanitizeAndSave( $redirectOptions );
+			}
 		}
 
 		// Re-initialize notices.
 		aioseo()->notices->init();
 
-		return new \WP_REST_Response( [
+		$response = [
 			'success'       => true,
 			'notifications' => Models\Notification::getNotifications()
-		], 200 );
+		];
+
+		// The recipients are deduplicated and validated on save, so send back what was stored.
+		if ( ! $network && isset( $options['advanced']['emailSummary']['recipients'] ) ) {
+			$response['emailSummaryRecipients'] = aioseo()->options->advanced->emailSummary->recipients;
+		}
+
+		return new \WP_REST_Response( $response, 200 );
 	}
 
 	/**
@@ -205,7 +318,13 @@ class Settings {
 		$notAllowedOptions = aioseo()->access->getNotAllowedOptions();
 
 		foreach ( $settings as $setting ) {
-			$optionAccess = in_array( $setting, [ 'robots', 'blocker' ], true ) ? 'tools' : $setting;
+			$optionAccess = $setting;
+			if ( in_array( $setting, [ 'robots', 'blocker' ], true ) ) {
+				$optionAccess = 'tools';
+			} elseif ( 'contentOptimization' === $setting ) {
+				// Content Optimization is its own tab, but its options are stored inside the `advanced` group.
+				$optionAccess = 'advanced';
+			}
 
 			if ( in_array( $optionAccess, $notAllowedOptions, true ) ) {
 				continue;
@@ -214,11 +333,33 @@ class Settings {
 			switch ( $setting ) {
 				case 'robots':
 					aioseo()->options->tools->robots->reset();
+					aioseo()->options->searchAppearance->advanced->unwantedBots->reset();
+					aioseo()->options->searchAppearance->advanced->searchCleanup->settings->preventCrawling = false;
 					break;
-				case 'blocker':
-					aioseo()->options->deprecated->tools->blocker->reset();
+				case 'advanced':
+					// The Content Optimization tab surfaces some of the `advanced` options as its own settings screen,
+					// so we reset everything else in the group to keep this scoped to what the Advanced tab shows.
+					$advancedKeys = array_values( array_diff( array_keys( aioseo()->options->advanced->all() ), self::CONTENT_OPTIMIZATION_OPTIONS ) );
+					if ( ! empty( $advancedKeys ) ) {
+						aioseo()->options->advanced->reset( $advancedKeys );
+					}
+					break;
+				case 'contentOptimization':
+					aioseo()->options->advanced->reset( self::CONTENT_OPTIMIZATION_OPTIONS );
+					if ( aioseo()->options->has( 'writingAssistant' ) ) {
+						aioseo()->options->writingAssistant->reset();
+					}
+					break;
+				case 'redirects':
+					if ( ! empty( aioseo()->redirects ) ) {
+						aioseo()->redirects->options->reset();
+					}
 					break;
 				default:
+					if ( 'searchAppearance' === $setting ) {
+						aioseo()->robotsTxt->resetSearchAppearanceRules();
+					}
+
 					if ( aioseo()->options->has( $setting ) ) {
 						aioseo()->options->$setting->reset();
 					}
@@ -240,7 +381,8 @@ class Settings {
 	/**
 	 * Import settings from external file.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.5 Return a 400 when the settings or robots rules are not arrays.
 	 *
 	 * @param  \WP_REST_Request  $request The REST Request.
 	 * @return \WP_REST_Response          The response.
@@ -289,6 +431,19 @@ class Settings {
 
 		// Import settings.
 		if ( ! empty( self::$importFile['settings'] ) ) {
+			if (
+				! is_array( self::$importFile['settings'] ) ||
+				(
+					isset( self::$importFile['settings']['tools']['robots']['rules'] ) &&
+					! is_array( self::$importFile['settings']['tools']['robots']['rules'] )
+				)
+			) {
+				return new \WP_REST_Response( [
+					'success' => false,
+					'message' => 'The import file contains settings in an invalid format.'
+				], 400 );
+			}
+
 			self::importSettingsFromFile( self::$importFile['settings'] );
 		}
 
@@ -352,6 +507,10 @@ class Settings {
 		if ( ! empty( $settings['dynamic'] ) ) {
 			aioseo()->dynamicOptions->sanitizeAndSave( $settings['dynamic'] );
 			unset( $settings['dynamic'] );
+		}
+
+		if ( ! empty( $settings['tools']['robots']['rules'] ) ) {
+			$settings['tools']['robots']['rules'] = array_merge( aioseo()->robotsTxt->extractSearchAppearanceRules(), $settings['tools']['robots']['rules'] );
 		}
 
 		aioseo()->options->sanitizeAndSave( $settings );
@@ -435,10 +594,10 @@ class Settings {
 			'postOptions' => null
 		];
 
-		$rows = str_getcsv( $fileContent, "\n" );
+		$rows = str_getcsv( $fileContent, "\n", '"', '\\' );
 
 		// Get the first row to check if the file has post_id or term_id.
-		$header = str_getcsv( $rows[0], ',' );
+		$header = str_getcsv( $rows[0], ',', '"', '\\' );
 		$header = aioseo()->helpers->sanitizeOption( $header );
 
 		// Check if the file has post_id or term_id.
@@ -453,6 +612,7 @@ class Settings {
 		unset( $rows[0] );
 
 		$jsonFields = [
+			'ai',
 			'keywords',
 			'keyphrases',
 			'page_analysis',
@@ -460,13 +620,12 @@ class Settings {
 			'og_article_tags',
 			'schema',
 			'options',
-			'open_ai',
 			'videos'
 		];
 
 		foreach ( $rows as $row ) {
 			$row = str_replace( '\\""', '\\"', $row );
-			$row = str_getcsv( $row, ',' );
+			$row = str_getcsv( $row, ',', '"', '\\' );
 
 			foreach ( $row as $key => $value ) {
 				$key = aioseo()->helpers->sanitizeOption( $key );
@@ -519,6 +678,17 @@ class Settings {
 			switch ( $setting ) {
 				case 'robots':
 					$allSettings['settings']['tools']['robots'] = $options->tools->robots->all();
+					// Search Appearance settings that are also found in the robots settings.
+					if ( empty( $allSettings['settings']['searchAppearance']['advanced'] ) ) {
+						$allSettings['settings']['searchAppearance']['advanced'] = [
+							'unwantedBots'  => $options->searchAppearance->advanced->unwantedBots->all(),
+							'searchCleanup' => [
+								'settings' => [
+									'preventCrawling' => $options->searchAppearance->advanced->searchCleanup->settings->preventCrawling
+								]
+							]
+						];
+					}
 					break;
 				default:
 					if ( $options->has( $setting ) ) {
@@ -547,7 +717,8 @@ class Settings {
 	/**
 	 * Export post data.
 	 *
-	 * @since 4.7.2
+	 * @since   4.7.2
+	 * @version 5.0.2 Restore the current blog before returning.
 	 *
 	 * @param  \WP_REST_Request  $request The REST Request.
 	 * @return \WP_REST_Response          The response.
@@ -559,6 +730,20 @@ class Settings {
 		$siteId          = (int) ( $body['siteId'] ?? get_current_blog_id() );
 		$contentPostType = null;
 		$return          = true;
+
+		// Ensure the user has access to the target site.
+		if (
+			is_multisite() &&
+			(
+				! is_user_member_of_blog( get_current_user_id(), $siteId ) &&
+				! is_super_admin()
+			)
+		) {
+			return new \WP_REST_Response( [
+				'success' => false,
+				'message' => 'You do not have permission to export data for this site.'
+			], 403 );
+		}
 
 		try {
 			aioseo()->helpers->switchToBlog( $siteId );
@@ -578,7 +763,7 @@ class Settings {
 					'link_suggestions_scan_date' => '',
 					'local_seo'                  => '',
 					'options'                    => '',
-					'open_ai'                    => ''
+					'ai'                         => ''
 				];
 
 				$notAllowed = array_merge( aioseo()->access->getNotAllowedPageFields(), $fieldsToExclude );
@@ -586,17 +771,35 @@ class Settings {
 
 				// Generate content to CSV or JSON.
 				if ( ! empty( $posts ) ) {
+					// Change the order of keys so the post_title shows up at the beginning.
+					$data = [];
+					foreach ( $posts as $p ) {
+						$item = [
+							'id'         => '',
+							'post_id'    => '',
+							'post_title' => '',
+							'title'      => ''
+						];
+
+						$p['title']      = aioseo()->helpers->decodeHtmlEntities( $p['title'] );
+						$p['post_title'] = aioseo()->helpers->decodeHtmlEntities( $p['post_title'] );
+
+						$data[] = array_merge( $item, $p );
+					}
+
 					if ( 'csv' === $typeFile ) {
-						$contentPostType = self::dataToCsv( $posts );
+						$contentPostType = self::dataToCsv( $data );
 					}
 
 					if ( 'json' === $typeFile ) {
-						$contentPostType['postOptions']['content']['posts'] = $posts;
+						$contentPostType['postOptions']['content']['posts'] = $data;
 					}
 				}
 			}
 		} catch ( \Throwable $th ) {
 			$return = false;
+		} finally {
+			aioseo()->helpers->restoreCurrentBlog();
 		}
 
 		return new \WP_REST_Response( [
@@ -616,7 +819,7 @@ class Settings {
 	 */
 	private static function getPostTypesData( $postOptions, $notAllowedFields = [] ) {
 		$posts = aioseo()->core->db->start( 'aioseo_posts as ap' )
-			->select( 'ap.*' )
+			->select( 'ap.*, p.post_title' )
 			->join( 'posts as p', 'ap.post_id = p.ID' )
 			->whereIn( 'p.post_type', $postOptions )
 			->orderBy( 'ap.id' )
@@ -667,7 +870,8 @@ class Settings {
 	/**
 	 * Import other plugin settings.
 	 *
-	 * @since 4.0.0
+	 * @since   4.0.0
+	 * @version 5.0.6 Returns an error response when an import fails or no importer matches.
 	 *
 	 * @param  \WP_REST_Request  $request The REST Request
 	 * @return \WP_REST_Response          The response.
@@ -676,8 +880,31 @@ class Settings {
 		$body    = $request->get_json_params();
 		$plugins = ! empty( $body['plugins'] ) ? $body['plugins'] : [];
 
+		if ( empty( $plugins ) ) {
+			return new \WP_REST_Response( [
+				'success' => false,
+				'message' => 'No plugins were provided to import.'
+			], 400 );
+		}
+
 		foreach ( $plugins as $plugin ) {
-			aioseo()->importExport->startImport( $plugin['plugin'], $plugin['settings'] );
+			$slug = ! empty( $plugin['plugin'] ) ? sanitize_text_field( $plugin['plugin'] ) : '';
+
+			try {
+				$imported = aioseo()->importExport->startImport( $slug, ! empty( $plugin['settings'] ) ? $plugin['settings'] : [] );
+			} catch ( \Throwable $e ) {
+				return new \WP_REST_Response( [
+					'success' => false,
+					'message' => $e->getMessage()
+				], 500 );
+			}
+
+			if ( ! $imported ) {
+				return new \WP_REST_Response( [
+					'success' => false,
+					'message' => 'No importer was found for plugin: ' . $slug
+				], 400 );
+			}
 		}
 
 		return new \WP_REST_Response( [
@@ -700,6 +927,20 @@ class Settings {
 		$network       = ! empty( $body['network'] ) ? boolval( $body['network'] ) : false;
 		$siteId        = ! empty( $body['siteId'] ) ? intval( $body['siteId'] ) : false;
 		$siteOrNetwork = empty( $siteId ) ? aioseo()->helpers->getNetworkId() : $siteId; // If we don't have a siteId, we will use the networkId.
+
+		// Ensure the user has access to the target site.
+		if (
+			$siteId &&
+			is_multisite() &&
+			(
+				! is_user_member_of_blog( get_current_user_id(), $siteId ) &&
+				! is_super_admin()
+		) ) {
+			return new \WP_REST_Response( [
+				'success' => false,
+				'message' => 'You do not have permission to access this site.'
+			], 403 );
+		}
 
 		// When on network admin page and no siteId, it is supposed to perform on network level.
 		if ( $network && 'clear-cache' === $action && empty( $siteId ) ) {
@@ -725,8 +966,7 @@ class Settings {
 				aioseo()->access->addCapabilities();
 				break;
 			case 'reset-data':
-				aioseo()->core->uninstallDb( true );
-				aioseo()->internalOptions->database->installedTables = '';
+				aioseo()->uninstall->dropData( true );
 				aioseo()->internalOptions->internal->lastActiveVersion = '4.0.0';
 				aioseo()->internalOptions->save( true );
 				aioseo()->updates->addInitialCustomTablesForV4();
@@ -737,9 +977,22 @@ class Settings {
 				break;
 			// Migrations
 			case 'rerun-migrations':
-				aioseo()->internalOptions->database->installedTables   = '';
+				aioseo()->core->cache->delete( 'db_schema' );
 				aioseo()->internalOptions->internal->lastActiveVersion = '4.0.0';
 				aioseo()->internalOptions->save( true );
+				break;
+			case 'rerun-addon-migrations':
+				aioseo()->core->cache->delete( 'db_schema' );
+
+				foreach ( $data as $sku ) {
+					$convertedSku = aioseo()->helpers->dashesToCamelCase( $sku );
+					if (
+						function_exists( $convertedSku ) &&
+						isset( $convertedSku()->internalOptions )
+					) {
+						$convertedSku()->internalOptions->internal->lastActiveVersion = '0.0';
+					}
+				}
 				break;
 			case 'restart-v3-migration':
 				Migration\Helpers::redoMigration();

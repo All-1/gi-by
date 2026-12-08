@@ -53,7 +53,7 @@ class Service {
 		}
 
 		if ( 'success' !== $reportRequest['status'] ) {
-			return new \WP_Error( 'service-error', $reportRequest['msg'] );
+			return new \WP_Error( 'service-error', $reportRequest['msg'] ?? __( 'Unknown error from service', 'all-in-one-seo-pack' ) );
 		}
 
 		return $reportRequest;
@@ -146,7 +146,9 @@ class Service {
 		$newAccessToken = $this->doRequest( 'waRefreshAccessToken' );
 		if (
 			is_wp_error( $newAccessToken ) ||
-			'success' !== $newAccessToken['status']
+			empty( $newAccessToken['status'] ) ||
+			'success' !== $newAccessToken['status'] ||
+			empty( $newAccessToken['token'] )
 		) {
 			aioseo()->writingAssistant->seoBoost->setAccessToken( '' );
 
@@ -179,20 +181,20 @@ class Service {
 		$requestData = [
 			'headers' => [
 				'X-SeoBoost-Access-Token' => aioseo()->writingAssistant->seoBoost->getAccessToken(),
-				'X-SeoBoost-Domain'       => aioseo()->helpers->getMultiSiteDomain(),
-				'Content-Type'            => 'application/json'
+				'X-SeoBoost-Domain'       => aioseo()->helpers->getMultiSiteDomain()
 			],
-			'timeout' => 60,
-			'method'  => 'GET'
+			'timeout' => 60
 		];
 
+		$path = trailingslashit( $this->getUrl() ) . trailingslashit( $path );
+
 		if ( ! empty( $requestBody ) ) {
-			$requestData['method'] = 'POST';
-			$requestData['body']   = wp_json_encode( $requestBody );
+			$requestData['body'] = wp_json_encode( $requestBody );
+			$response            = aioseo()->helpers->wpRemotePost( $path, $requestData );
+		} else {
+			$response = aioseo()->helpers->wpRemoteGet( $path, $requestData );
 		}
 
-		$path         = trailingslashit( $this->getUrl() ) . trailingslashit( $path );
-		$response     = wp_remote_request( $path, $requestData );
 		$responseBody = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( ! $responseBody ) {

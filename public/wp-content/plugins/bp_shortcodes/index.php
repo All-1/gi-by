@@ -5,6 +5,7 @@ Version: 1.0
 Author: Business Park*/
 
 add_shortcode('cities_window', 'cities_window');
+add_shortcode('salon_cities', 'salon_cities');
 add_shortcode('samples_cities_window', 'samples_cities_window');
 add_shortcode('open_full_map', 'open_full_map');
 add_shortcode('factoryvsip', 'factoryvsip');
@@ -2078,6 +2079,96 @@ function samples_cities_window()
 	
 	
 	</script>	
+	";
+	return $a;
+}
+
+function salon_cities()
+{
+	global $wpdb;
+	$a = "
+	<div class='salon-cities-list'>
+		<div id='salon-cities-tabs' class='c-tabs no-js'>
+			<div class='c-tabs-nav'>
+	";
+	$content = '';
+	$country_ip = "Беларусь";
+	$sqlCountry = "SELECT country, COUNT(*) as cntry_count
+	FROM gi_salons
+	WHERE moderate = 'yes'
+		AND country NOT IN ('Украина', 'Новый')
+	GROUP BY country
+	ORDER BY FIELD(country, 'ОАЭ', 'Польша', 'Казахстан', 'Россия', 'Беларусь') DESC";
+	$resultCountry = $wpdb->get_results($sqlCountry);
+	$rus = array(' ', 'А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ё', 'Ж', 'З', 'И', 'Й', 'К', 'Л', 'М', 'Н', 'О', 'П', 'Р', 'С', 'Т', 'У', 'Ф', 'Х', 'Ц', 'Ч', 'Ш', 'Щ', 'Ъ', 'Ы', 'Ь', 'Э', 'Ю', 'Я', 'а', 'б', 'в', 'г', 'д', 'е', 'ё', 'ж', 'з', 'и', 'й', 'к', 'л', 'м', 'н', 'о', 'п', 'р', 'с', 'т', 'у', 'ф', 'х', 'ц', 'ч', 'ш', 'щ', 'ъ', 'ы', 'ь', 'э', 'ю', 'я', ' ');
+	$lat = array('_', 'a', 'b', 'v', 'g', 'd', 'e', 'e', 'gh', 'z', 'i', 'y', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't', 'u', 'f', 'h', 'c', 'ch', 'sh', 'sch', 'y', 'y', 'y', 'e', 'yu', 'ya', 'a', 'b', 'v', 'g', 'd', 'e', 'e', 'gh', 'z', 'i', 'y', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't', 'u', 'f', 'h', 'c', 'ch', 'sh', 'sch', 'y', 'y', 'y', 'e', 'yu', 'ya', ' ');
+	$strannie_bukvi = array("Ą", "ą", "Ć", "ć", "Ę", "ę", "Ł", "ł", "Ń", "ń", "Ó", "ó", "Ś", "ś", "Ź", "ź", "Ż", "ż");
+	$normalnie_bukvi = array("A", "a", "C", "c", "E", "e", "L", "l", "N", "n", "O", "o", "S", "s", "Z", "z", "Z", "z");
+	foreach ($resultCountry as $rowCountry) {
+		$country = $rowCountry->country;
+		$cntry_count = (int) $rowCountry->cntry_count;
+		if ($country_ip == $country) {
+			$is_active = "is-active";
+		} else
+			$is_active = "";
+		$country_label = esc_html($country);
+		$a .= "
+				<a href='#' class='c-tabs-nav__link $is_active'>
+					<span>$country_label ($cntry_count)</span>
+				</a>
+		";
+		$b = "
+			<div class='c-tab $is_active'>
+				<p class='h2' style='margin:32px 0 32px 0;'>$country_label</p>
+				<div class='c-tab__content'>
+		";
+		$sqlCities = $wpdb->prepare(
+			"SELECT city, COUNT(*) AS count FROM gi_salons WHERE country = %s AND moderate = 'yes' GROUP BY city ORDER BY city ASC",
+			$country
+		);
+		$resultCities = $wpdb->get_results($sqlCities);
+		foreach ($resultCities as $rowCities) {
+			$city = $rowCities->city;
+			$count = (int) $rowCities->count;
+			if ($city == "Москва" or $city == "Минск" or $city == "Киев" or $city == "Санкт-Петербург") {
+				$weight = "font-weight:900;";
+			} else {
+				$weight = "font-weight:200;";
+			}
+			$alias = mb_strtolower(str_replace($strannie_bukvi, $normalnie_bukvi, $city));
+			$alias = str_replace($rus, $lat, $alias);
+			$city_label = esc_html($city);
+			$alias_attr = esc_attr($alias);
+			$b .= "<a href='/gde-zakazat/$alias_attr/' class='citiesRow' style='$weight'>$city_label ($count)</a>";
+		}
+		$b .= "
+				</div>
+			</div>
+		";
+		$content .= $b;
+	}
+	$a .= "</div>";
+	$a .= $content;
+	$a .= "
+			</div>
+	</div>
+	<style>
+	.salon-cities-list .c-tabs{height:auto; overflow:visible;}
+	.salon-cities-list .c-tab.is-active{height:auto;}
+	.salon-cities-list .citiesRow{font-size:16px; display:block;}
+	</style>
+	<script>
+	jQuery(function() {
+		if (!window.tabs || !document.getElementById('salon-cities-tabs')) {
+			return;
+		}
+		window.tabs({
+			el: '#salon-cities-tabs',
+			tabNavigationLinks: '.c-tabs-nav__link',
+			tabContentContainers: '.c-tab'
+		}).init();
+	});
+	</script>
 	";
 	return $a;
 }

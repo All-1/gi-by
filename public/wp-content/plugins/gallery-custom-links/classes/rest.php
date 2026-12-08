@@ -21,7 +21,7 @@ class Meow_MGCL_Rest
 			register_rest_route( $this->namespace, '/update_option', array(
 				'methods' => 'POST',
 				'permission_callback' => array( $this->core, 'can_access_settings' ),
-				'callback' => array( $this, 'rest_update_option' )
+				'callback' => array( $this, 'rest_update_options' )
 			) );
 			register_rest_route( $this->namespace, '/all_settings', array(
 				'methods' => 'GET',
@@ -47,31 +47,24 @@ class Meow_MGCL_Rest
 		], 200 );
 	}
 
-	function rest_update_option( $request ) {
+	function rest_update_options( $request ) {
 		$params = $request->get_json_params();
-		try {
-			$name = $params['name'];
-			$options = $this->admin->list_options();
-			if ( !array_key_exists( $name, $options ) ) {
-				return new WP_REST_Response([ 'success' => false, 'message' => 'This option does not exist.' ], 200 );
+		$options = $params;
+
+		foreach ( $options as $option => $value ) {
+			if ( !array_key_exists( $option, $this->admin->list_options()) ) {
+				return new WP_REST_Response( [ 'success' => false, 'message' => "The option $option does not exist." ], 400 );
 			}
-			$value = is_bool( $params['value'] ) ? ( $params['value'] ? '1' : '' ) : $params['value'];
-			$success = update_option( $name, $value );
-			if ( $success ) {
-				$res = $this->validate_updated_option( $name );
-				$result = $res['result'];
-				$message = $res['message'];
-				return new WP_REST_Response([ 'success' => $result, 'message' => $message ], 200 );
-			}
-			return new WP_REST_Response([ 'success' => false, 'message' => "Could not update option." ], 200 );
-		} 
-		catch (Exception $e) {
-			return new WP_REST_Response([
-				'success' => false,
-				'message' => $e->getMessage(),
-			], 500 );
 		}
+
+		foreach ( $options as $option => $value ) {
+			update_option( $option, $value );
+		}
+
+		return new WP_REST_Response( [ 'success' => true, 'data' => $this->admin->get_all_options() ], 200 );
 	}
+
+
 
 	function validate_updated_option( $option_name ) {
 		$obmode = get_option( 'mgcl_obmode', false );
@@ -79,6 +72,7 @@ class Meow_MGCL_Rest
 		$log = get_option( 'mgcl_log', false );
 		$button_enabled = get_option( 'mgcl_button_enabled', false );
 		$button_label = get_option( 'mgcl_button_label', "Click here" );
+		$skip_on_current_page = get_option( 'mgcl_skip_on_current_page', false );
 		if ( $obmode === '' )
 			update_option( 'mgcl_obmode', false );
 		if ( $parsing_engine === '' )
@@ -89,6 +83,8 @@ class Meow_MGCL_Rest
 			update_option( 'mgcl_button_enabled', false );
 		if ( $button_label === '' )
 			update_option( 'mgcl_button_label', "Click here" );
+		if ( $skip_on_current_page === '' )
+			update_option( 'mgcl_skip_on_current_page', false );
 		return $this->createValidationResult();
 	}
 
@@ -113,6 +109,9 @@ class Meow_MGCL_Rest
 			}
 			foreach ( $params as $key => $value ) {
 				if ( $key === 'post_id' ) continue;
+				if ( $key === '_gallery_link_page_links' ) {
+					$value = $this->sanitize_page_links( $value );
+				}
 				update_post_meta( $postId, $key, $value );
 			}
 			return new WP_REST_Response([ 'success' => true ], 200 );
@@ -123,5 +122,20 @@ class Meow_MGCL_Rest
 				'message' => $e->getMessage(),
 			], 500 );
 		}
+	}
+
+	private function sanitize_page_links( $value ) {
+		if ( !is_array( $value ) ) {
+			return array();
+		}
+		$clean = array();
+		foreach ( $value as $entry ) {
+			if ( !is_array( $entry ) ) continue;
+			$page = isset( $entry['page'] ) ? esc_url_raw( trim( $entry['page'] ) ) : '';
+			$target = isset( $entry['target'] ) ? esc_url_raw( trim( $entry['target'] ) ) : '';
+			if ( $page === '' && $target === '' ) continue;
+			$clean[] = array( 'page' => $page, 'target' => $target );
+		}
+		return $clean;
 	}
 }

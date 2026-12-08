@@ -1,5 +1,5 @@
 <?php
-class Meow_MGCL_Admin extends MeowCommon_Admin {
+class Meow_MGCL_Admin extends MeowKit_MGCL_Admin {
 
 	public $core;
 
@@ -18,8 +18,10 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 	function admin_enqueue_scripts() {
 
 		// Load the scripts
-		$physical_file = MGCL_PATH . '/app/index.js';
-		$cache_buster = file_exists( $physical_file ) ? filemtime( $physical_file ) : MGCL_VERSION;
+		// Both bundles share one version, so it follows whichever changed last: a change that only
+		// touches the vendor bundle (NekoUI) would otherwise keep its old copy in the browser cache.
+		$bundles = array_filter( array( MGCL_PATH . '/app/index.js', MGCL_PATH . '/app/vendor.js' ), 'file_exists' );
+		$cache_buster = $bundles ? max( array_map( 'filemtime', $bundles ) ) : MGCL_VERSION;
 		wp_register_script( 'mgcl_gallery_custom_links-vendor', MGCL_URL . 'app/vendor.js',
 			['wp-element', 'wp-i18n'], $cache_buster
 		);
@@ -30,7 +32,7 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 		wp_enqueue_script('mgcl_gallery_custom_links' );
 
 		// Load the fonts
-		// wp_register_style( 'meow-neko-ui-lato-font', '//fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
+		wp_register_style( 'meow-neko-ui-lato-font', '//fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
 		wp_enqueue_style( 'meow-neko-ui-lato-font' );
 
 		// Localize and options
@@ -41,6 +43,8 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 			'prefix' => MGCL_PREFIX,
 			'domain' => MGCL_DOMAIN,
 			'is_pro' => class_exists( 'MeowPro_MGCL_Core' ),
+			// Installed vs latest version for the header line (common/premium/renewal.php).
+			'version_info' => apply_filters( MGCL_PREFIX . '_meowapps_version_info', null ),
 			'is_registered' => !!$this->is_registered(),
 			'rest_nonce' => wp_create_nonce( 'wp_rest' )
 		], $this->get_all_options() ) );
@@ -79,7 +83,7 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 		);
 		// XXXX: Custom code for new aria-label field, Christoph Letmaier, 14.01.2020
 		$fields['gallery_link_aria'] = array(
-			'label' => __( 'Arial Label', 'gallery-custom-links' ),
+			'label' => __( 'Aria Label', 'gallery-custom-links' ),
 			'input' => 'text',
 			'value' => get_post_meta( $post->ID, '_gallery_link_aria', true )
 		);
@@ -89,14 +93,18 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 
 	function apply_filter_attachment_fields_to_save( $post, $attachment ) {
 		if ( isset( $attachment['gallery_link_url'] ) )
-			update_post_meta( $post['ID'], '_gallery_link_url', $attachment['gallery_link_url'] );
-		if ( isset( $attachment['gallery_link_target'] ) )
-			update_post_meta( $post['ID'], '_gallery_link_target', $attachment['gallery_link_target'] );
+			update_post_meta( $post['ID'], '_gallery_link_url', esc_url_raw( $attachment['gallery_link_url'] ) );
+		if ( isset( $attachment['gallery_link_target'] ) ) {
+			// Whitelist validation to prevent XSS via POST manipulation
+			$target = in_array( $attachment['gallery_link_target'], array( '_self', '_blank' ), true )
+				? $attachment['gallery_link_target'] : '_self';
+			update_post_meta( $post['ID'], '_gallery_link_target', $target );
+		}
 		if ( isset( $attachment['gallery_link_rel'] ) )
-			update_post_meta( $post['ID'], '_gallery_link_rel', $attachment['gallery_link_rel'] );
+			update_post_meta( $post['ID'], '_gallery_link_rel', sanitize_text_field( $attachment['gallery_link_rel'] ) );
 		// XXXX: Custom code for saving _gallery_link_aria, Christoph Letmaier, 14.01.2020
 		if ( isset( $attachment['gallery_link_aria'] ) )
-			update_post_meta( $post['ID'], '_gallery_link_aria', $attachment['gallery_link_aria'] );
+			update_post_meta( $post['ID'], '_gallery_link_aria', sanitize_text_field( $attachment['gallery_link_aria'] ) );
 		return $post;
 	}
 
@@ -116,6 +124,7 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 			'mgcl_log' => false,
 			'mgcl_button_enabled' => false,
 			'mgcl_button_label' => "Click here",
+			'mgcl_skip_on_current_page' => false,
 		);
 	}
 
@@ -125,6 +134,7 @@ class Meow_MGCL_Admin extends MeowCommon_Admin {
 			'_gallery_link_target' => '',
 			'_gallery_link_rel' => '',
 			'_gallery_link_aria' => '',
+			'_gallery_link_page_links' => array(),
 		);
 	}
 

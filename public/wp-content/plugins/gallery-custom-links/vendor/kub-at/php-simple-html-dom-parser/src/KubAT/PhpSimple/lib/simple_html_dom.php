@@ -494,6 +494,12 @@ class simple_html_dom_node
 					default: $quote = '';
 				}
 
+				// Meow Apps security patch: an unquoted value can never contain spaces, quotes or brackets.
+				if ($quote === '' && preg_match('/[\s"\'=<>`]/', $val)) {
+					$quote = '"';
+					$val = str_replace('"', '&quot;', $val);
+				}
+
 				$ret .= $key
 				. $this->_[HDOM_INFO_SPACE][$i][1]
 				. '='
@@ -1403,6 +1409,12 @@ class simple_html_dom
 	protected $cursor;
 	protected $parent;
 	protected $noise = array();
+	// Meow Apps security patch (2026-10, Wordfence reports on Meow Lightbox and Gallery Custom Links):
+	// placeholders used to be the predictable "___noise___ 1000", so page text such as a comment
+	// body or a display name could contain one and get another block's raw content (script, style,
+	// code) pasted in its place, including inside attributes. Each parse now uses a random token,
+	// and only the exact placeholders this parser created are restored. Keep this if vendor/ is updated.
+	protected $noise_token = '';
 	protected $token_blank = " \t\r\n";
 	protected $token_equal = ' =/>';
 	protected $token_slash = " />\r\n\t";
@@ -1635,6 +1647,7 @@ class simple_html_dom
 		$this->pos = 0;
 		$this->cursor = 1;
 		$this->noise = array();
+		$this->noise_token = '___mwnoise_' . bin2hex(random_bytes(12)) . '_';
 		$this->nodes = array();
 		$this->lowercase = $lowercase;
 		$this->default_br_text = $defaultBRText;
@@ -2035,17 +2048,26 @@ class simple_html_dom
 
 				if ($this->lowercase) { $name = strtolower($name); }
 
+				// Meow Apps security patch (keep when updating this library): a duplicate attribute must not
+				// push quote or space info, otherwise makeup() shifts them and writes the next value unquoted,
+				// which turns text inside it (onload=...) into live attributes (stored XSS).
+				$is_duplicate = isset($node->attr[$name]);
+
 				if ($this->char === '=') { // attribute with value
 					$this->char = (++$this->pos < $this->size) ? $this->doc[$this->pos] : null; // next
 					$this->parse_attr($node, $name, $space); // get attribute value
 				} else {
 					//no value attr: nowrap, checked selected...
-					$node->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_NO;
-					$node->attr[$name] = true;
+					if (!$is_duplicate) {
+						$node->_[HDOM_INFO_QUOTE][] = HDOM_QUOTE_NO;
+						$node->attr[$name] = true;
+					}
 					if ($this->char != '>') { $this->char = $this->doc[--$this->pos]; } // prev
 				}
 
-				$node->_[HDOM_INFO_SPACE][] = $space;
+				if (!$is_duplicate) {
+					$node->_[HDOM_INFO_SPACE][] = $space;
+				}
 
 				// prepare for next attribute
 				$space = array(
@@ -2204,7 +2226,7 @@ class simple_html_dom
 		);
 
 		for ($i = $count - 1; $i > -1; --$i) {
-			$key = '___noise___' . sprintf('% 5d', count($this->noise) + 1000);
+			$key = $this->noise_token . sprintf('%06d', count($this->noise)) . '___';
 
 			if (is_object($debug_object)) {
 				$debug_object->debug_log(2, 'key is: ' . $key);
@@ -2228,43 +2250,13 @@ class simple_html_dom
 		global $debug_object;
 		if (is_object($debug_object)) { $debug_object->debug_log_entry(1); }
 
-		while (($pos = strpos($text, '___noise___')) !== false) {
-			// Sometimes there is a broken piece of markup, and we don't GET the
-			// pos+11 etc... token which indicates a problem outside of us...
-
-			// todo: "___noise___1000" (or any number with four or more digits)
-			// in the DOM causes an infinite loop which could be utilized by
-			// malicious software
-			if (strlen($text) > $pos + 15) {
-				$key = '___noise___'
-				. $text[$pos + 11]
-				. $text[$pos + 12]
-				. $text[$pos + 13]
-				. $text[$pos + 14]
-				. $text[$pos + 15];
-
-				if (is_object($debug_object)) {
-					$debug_object->debug_log(2, 'located key of: ' . $key);
-				}
-
-				if (isset($this->noise[$key])) {
-					$text = substr($text, 0, $pos)
-					. $this->noise[$key]
-					. substr($text, $pos + 16);
-				} else {
-					// do this to prevent an infinite loop.
-					$text = substr($text, 0, $pos)
-					. 'UNDEFINED NOISE FOR KEY: '
-					. $key
-					. substr($text, $pos + 16);
-				}
-			} else {
-				// There is no valid key being given back to us... We must get
-				// rid of the ___noise___ or we will have a problem.
-				$text = substr($text, 0, $pos)
-				. 'NO NUMERIC NOISE KEY'
-				. substr($text, $pos + 11);
-			}
+		// Exact keys only: text that merely looks like a placeholder stays as it is. A few passes,
+		// because a removed block can hold another one (a script inside an HTML comment).
+		if (empty($this->noise) || $this->noise_token === '') {
+			return $text;
+		}
+		for ($i = 0; $i < 10 && strpos($text, $this->noise_token) !== false; $i++) {
+			$text = strtr($text, $this->noise);
 		}
 		return $text;
 	}

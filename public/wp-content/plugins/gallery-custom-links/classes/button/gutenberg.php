@@ -2,27 +2,31 @@
 
 class Meow_MGCL_Core_Button_Gutenberg {
 
+  private $core;
+
 	public function __construct( $core ) {
     $this->core = $core;
-    add_filter( 'mgcl_linkers', array( $this, 'linker' ), 100, 7 );
+    add_filter( 'mgcl_linkers', array( $this, 'linker' ), 100, 8 );
     add_filter( 'mgcl_button_linker', array( $this, 'button_linker' ), 100, 6 );
 	}
 
   function get_style( $id ) {
     return "<style>
-      #mgcl-${id} {
+      #mgcl-$id {
         width: 100%;
         height: 100%;
         position: absolute;
         display: flex;
         justify-content: end;
         padding: 5px;
+        box-sizing: border-box;
       }
-      #mgcl-${id} a {
+      #mgcl-$id a {
         height: auto !important;
         flex: none !important;
+        box-sizing: border-box;
       }
-      #mgcl-${id} a {
+      #mgcl-$id a {
         font-size: 15px;
         text-decoration: none;
         padding: 2px 10px;
@@ -32,7 +36,7 @@ class Meow_MGCL_Core_Button_Gutenberg {
         background: rgba(15, 115, 239, 0.80);
         color: white;
       }
-      #mgcl-${id} a:hover { 
+      #mgcl-$id a:hover { 
         background: rgba(15, 115, 239, 0.9);
       }
     </style>";
@@ -40,10 +44,10 @@ class Meow_MGCL_Core_Button_Gutenberg {
 
   function get_button_style( $id ) {
     return "<style>
-      #mgcl-${id} {
+      #mgcl-$id {
         position: relative;
       }
-      #mgcl-${id} a {
+      #mgcl-$id a {
         position: absolute; 
         bottom: 8px; left: 8px;
         height: auto !important;
@@ -60,13 +64,13 @@ class Meow_MGCL_Core_Button_Gutenberg {
         color: white;
         z-index: 100;
       }
-      #mgcl-${id} a:hover { 
+      #mgcl-$id a:hover {
         background: rgba(15, 115, 239, 0.9);
       }
     </style>";
   }
 
-	function linker( $handled, $element, $parent, $mediaId, $url, $rel, $target ) {
+	function linker( $handled, $element, $parent, $mediaId, $url, $rel, $aria, $target ) {
     // Let's look for the closest link tag enclosing the image
 
     $elemBlocksGalleryItem = $parent->parent();
@@ -87,9 +91,9 @@ class Meow_MGCL_Core_Button_Gutenberg {
     }
     $label = $value = get_option( 'mgcl_button_label', "Click here" );
     if ( $this->core->parsingEngine === 'HtmlDomParser' ) {
-      $elemBlocksGalleryItem->innertext = $elemBlocksGalleryItem->innertext . $style . '<div id="mgcl-' . $id . '"><a href="' . $url . 
-        '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . $target . '" rel="' . $rel . '">
-        ' . $label . '</a></div>';
+      $elemBlocksGalleryItem->innertext = $elemBlocksGalleryItem->innertext . $style . '<div id="mgcl-' . esc_attr( $id ) . '"><a href="' . esc_attr( $url ) .
+        '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . esc_attr( $target ) . '" rel="' . esc_attr( $rel ) . '">
+        ' . esc_html( $label ) . '</a></div>';
     }
     else {
       return false;
@@ -105,7 +109,7 @@ class Meow_MGCL_Core_Button_Gutenberg {
 
     $id = uniqid();
     $style = $this->get_button_style( $id );
-    return $style . '<div id="mgcl-' . $id . '"><a href="' . $url . '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . $target . '" rel="' . $rel . '">
-    ' . $label . '</a></div>';
+    return $style . '<div id="mgcl-' . esc_attr( $id ) . '"><a href="' . esc_attr( $url ) . '" class="custom-link-button no-lightbox" onclick="event.stopPropagation()" target="' . esc_attr( $target ) . '" rel="' . esc_attr( $rel ) . '">
+    ' . esc_html( $label ) . '</a></div>';
   }
 }
