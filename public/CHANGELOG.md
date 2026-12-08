@@ -6,6 +6,16 @@ This document tracks changes to the project. Entry format is defined in **Cursor
 
 ## Log
 
+### [2026-12-08] CI runs through the test stage
+**Author**: AI Assistant
+**Logic**:
+- The workflow only ran CLI tests. Lint, a whitespace check on the change, and a secret scan belong before those tests.
+- The scan covers `bp_*`, `wordpress_framework`, and `.github`. `wp-config.php`, WordPress core, and third-party plugins stay out of this job. Analytics field names and public reCAPTCHA site keys are allowlisted.
+**Changes**:
+- `.github/workflows/tests.yml`: lint, `git diff --check`, gitleaks, then CLI tests
+- `.gitleaks.toml`: [NEW] allowlist for the known false positives
+- `DEVELOPMENT_RULES.md` §4.2, `bp_knowledge_tests/tests/PROJECT_CONTEXT.md`
+
 ### [2026-12-08] Class paths must match namespace case
 **Author**: AI Assistant
 **Logic**:
